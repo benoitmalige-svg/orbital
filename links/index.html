@@ -15,7 +15,7 @@
 
   /* Who */
   header{text-align:center;padding-bottom:26px}
-  .portrait{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.05);border:1px solid #bbc4c4;display:block;margin:0 auto 12px}
+  .portrait{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:1px solid #bbc4c4;display:block;margin:0 auto 12px}
   h1{font:normal 28px/1.1 Georgia,serif;letter-spacing:-.4px;margin:0 0 8px}
   .bio{font:15px/1.55 Georgia,serif;color:#65747a;margin:0 auto;max-width:400px}
 
@@ -42,6 +42,9 @@
   .card h3{font:normal 20px/1.2 Georgia,serif;letter-spacing:-.3px;color:#35464f;margin:1px 0 4px}
   .card p{font:13px/1.55 Arial,sans-serif;color:#617078;margin:0}
   .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}
+  .thumb.seat{background:#303b43;display:flex;align-items:center;justify-content:center;gap:7px}
+  .thumb.seat i{width:11px;height:11px;border-radius:50%;border:1px solid #c9d0d0}
+  .thumb.seat i.f{background:#f3f0e8;border-color:#f3f0e8}
   .cta{font:10px/1.5 monospace;letter-spacing:.7px;color:#3e5b68;border-bottom:1px solid #81949a;padding-bottom:3px}
   .dots{display:inline-flex;gap:4px}
   .dots i{display:block;width:7px;height:7px;border:1px solid #8a9ba2;border-radius:50%}
@@ -60,7 +63,7 @@
 <div class="wrap">
 
   <header>
-    <img class="portrait" src="https://identity-tax.benoitmalige.com/img/author.webp" alt="Benoit Malige" width="84" height="84">
+    <img class="portrait" src="/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Benoit Malige" width="84" height="84">
     <h1>Benoit Malige</h1>
     <p class="bio">Identity, neuroscience, and the gap between who you are and who you've been performing as.</p>
   </header>
@@ -104,7 +107,7 @@
     </a>
 
     <a class="card" href="https://thesecondlife.eden.so/call/private-conversation" data-track="links_call">
-      <span class="thumb"><img src="https://identity-tax.benoitmalige.com/img/author.webp" alt="" loading="lazy" style="object-position:50% 20%;filter:grayscale(1)"></span>
+      <span class="thumb"><img src="/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="" style="object-position:50% 35%;transform:scale(1.25)"></span>
       <div>
         <h3>Private conversation</h3>
         <p>Thirty minutes with me. You bring your questions, I bring my brain.</p>
@@ -118,6 +121,15 @@
         <h3>The Double Entry Protocol</h3>
         <p>A 60-day process to close the gap between what you know and how you live. Start with the 15-minute video.</p>
         <span class="row"><span class="cta">WATCH THE VIDEO ↗</span><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></span>
+      </div>
+    </a>
+
+    <a class="card" href="/advisory/" data-track="links_advisory">
+      <span class="thumb seat" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <h3>Advisory Board</h3>
+        <p>A private advisory relationship. Three seats, never more.</p>
+        <span class="row"><span class="cta">READ THE LETTER ↗</span><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></span>
       </div>
     </a>
   </section>
