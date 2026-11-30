@@ -7,26 +7,28 @@
 <meta name="description" content="Identity, neuroscience, and the gap between who you are and who you've been performing as. Start with the free introduction to The Identity Tax.">
 <link rel="canonical" href="https://me.benoitmalige.com/links">
 <meta name="theme-color" content="#f3f0e8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0;background:#f3f0e8;color:#303b43;-webkit-font-smoothing:antialiased}
+  html,body{margin:0;background:#f3f0e8;color:#26363b;font-family:'Courier Prime','Courier New',monospace;-webkit-font-smoothing:antialiased}
   .wrap{max-width:520px;margin:0 auto;padding:30px 20px 56px}
-  .mono{font:10px/1.5 monospace;letter-spacing:1.2px;text-transform:uppercase;color:#77878c}
+  .mono{font:700 10.5px/1.5 'Courier Prime',monospace;letter-spacing:.16em;text-transform:uppercase;color:#77878c}
 
   /* Who */
   header{text-align:center;padding-bottom:26px}
   .portrait{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:1px solid #bbc4c4;display:block;margin:0 auto 12px}
-  h1{font:normal 28px/1.1 Georgia,serif;letter-spacing:-.4px;margin:0 0 8px}
-  .bio{font:15px/1.55 Georgia,serif;color:#65747a;margin:0 auto;max-width:400px}
+  h1{font:800 30px/1.05 Archivo,Arial,sans-serif;letter-spacing:-.045em;margin:0 0 8px}
+  .bio{font:14.5px/1.6 'Courier Prime',monospace;color:#52615d;margin:0 auto;max-width:400px}
 
   /* Step one: the only big button on the page */
   .start{border:1px solid #303b43;background:#f8f7f2;padding:20px 18px 18px}
   .start-top{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;align-items:center}
   .start img{width:78px;height:auto;display:block;filter:drop-shadow(0 10px 14px rgba(40,33,20,.22))}
-  .start h2{font:normal 23px/1.2 Georgia,serif;letter-spacing:-.3px;margin:6px 0 6px}
-  .start p{font:13.5px/1.6 Arial,sans-serif;color:#617078;margin:0}
-  .btn{display:block;margin-top:16px;background:#303b43;color:#f3f0e8;text-align:center;text-decoration:none;padding:16px 12px;font:11.5px/1.4 monospace;letter-spacing:1.4px}
-  .btn small{display:block;font:9.5px/1.4 monospace;letter-spacing:1px;color:#aeb8bd;margin-top:4px}
+  .start h2{font:800 23px/1.12 Archivo,Arial,sans-serif;letter-spacing:-.04em;margin:6px 0 6px}
+  .start p{font:14px/1.6 'Courier Prime',monospace;color:#52615d;margin:0}
+  .btn{display:block;margin-top:16px;background:#303b43;color:#f3f0e8;text-align:center;text-decoration:none;padding:16px 12px;font:700 12px/1.4 'Courier Prime',monospace;letter-spacing:.14em}
+  .btn small{display:block;font:400 10px/1.4 'Courier Prime',monospace;letter-spacing:1px;color:#aeb8bd;margin-top:4px}
 
   /* Go deeper: one identical card per offer */
   .deeper{margin-top:34px}
@@ -39,19 +41,19 @@
   .thumb.cover img{width:auto;height:84px;object-fit:contain}
   .thumb .play{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1px solid rgba(243,240,232,.9);background:rgba(20,20,22,.35)}
   .thumb .play::before{content:"";position:absolute;left:11px;top:8px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #f3f0e8}
-  .card h3{font:normal 20px/1.2 Georgia,serif;letter-spacing:-.3px;color:#35464f;margin:1px 0 4px}
-  .card p{font:13px/1.55 Arial,sans-serif;color:#617078;margin:0}
+  .card h3{font:800 20px/1.12 Archivo,Arial,sans-serif;letter-spacing:-.04em;color:#26363b;margin:1px 0 4px}
+  .card p{font:13.5px/1.6 'Courier Prime',monospace;color:#52615d;margin:0}
   .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}
   .thumb.table{background:#ebe7dc;border:1px solid #c9cfcd}
   .thumb.table svg{display:block}
-  .cta{font:10px/1.5 monospace;letter-spacing:.7px;color:#3e5b68;border-bottom:1px solid #81949a;padding-bottom:3px}
+  .cta{font:700 10.5px/1.5 'Courier Prime',monospace;letter-spacing:.1em;color:#3e5b68;border-bottom:1px solid #81949a;padding-bottom:3px}
   .dots{display:inline-flex;gap:4px}
   .dots i{display:block;width:7px;height:7px;border:1px solid #8a9ba2;border-radius:50%}
   .dots i.f{background:#667d89;border-color:#667d89}
 
   footer{padding-top:30px}
   .also{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:10px}
-  .also a,.social a{text-decoration:none;color:#3e5b68;border-bottom:1px solid #aeb8bd;padding-bottom:4px;font:10px/1.5 monospace;letter-spacing:.8px}
+  .also a,.social a{text-decoration:none;color:#3e5b68;border-bottom:1px solid #aeb8bd;padding-bottom:4px;font:700 10.5px/1.5 'Courier Prime',monospace;letter-spacing:.1em}
   .social{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:22px}
   .map{display:block;margin-top:22px;text-decoration:none}
 </style>
