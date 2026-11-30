@@ -16,8 +16,11 @@
   /* Who */
   header{text-align:center;padding-bottom:26px}
   .portrait{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:1px solid #bbc4c4;display:block;margin:0 auto 12px}
-  h1{font:400 18px/1.2 Arial,Helvetica,sans-serif;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px}
-  .bio{font:14.5px/1.7 Arial,Helvetica,sans-serif;color:#5a6870;margin:0 auto;max-width:400px}
+  h1{font:500 18px/1.2 'Helvetica Neue',Arial,Helvetica,sans-serif;letter-spacing:2px;text-transform:uppercase;margin:0 0 16px;color:#26323a}
+  .bio{text-align:left;max-width:440px;margin:0 auto}
+  .bio p{font:14px/1.55 Arial,Helvetica,sans-serif;color:#5a6870;margin:0 0 10px}
+  .bio p:last-child{margin-bottom:0}
+  .bio .hey{color:#303b43}
 
   /* Step one: the only big button on the page */
   .start{border:1px solid #303b43;background:#f8f7f2;padding:20px 18px 18px}
@@ -32,20 +35,20 @@
   .deeper{margin-top:34px}
   .deeper-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #bbc4c4;padding-bottom:10px}
   .legend{display:inline-flex;align-items:center;gap:7px}
-  .card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid #bbc4c4;text-decoration:none;color:inherit}
+  .card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:20px 0;border-bottom:1px solid #bbc4c4;text-decoration:none;color:inherit}
   .thumb{position:relative;width:84px;height:84px;overflow:hidden;background:#e6e1d5}
   .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .thumb.cover{background:transparent;display:flex;align-items:center;justify-content:center}
   .thumb.cover img{width:auto;height:84px;object-fit:contain}
   .thumb .play{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1px solid rgba(243,240,232,.9);background:rgba(20,20,22,.35)}
   .thumb .play::before{content:"";position:absolute;left:11px;top:8px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #f3f0e8}
-  .card h3{font:400 16px/1.3 Arial,Helvetica,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#303b43;margin:1px 0 4px}
-  .card p{font:14px/1.7 Arial,Helvetica,sans-serif;color:#5a6870;margin:0}
-  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}
+  .card h3{font:500 16px/1.3 'Helvetica Neue',Arial,Helvetica,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#303b43;margin:1px 0 4px}
+  .card p{font:14px/1.5 Arial,Helvetica,sans-serif;color:#5a6870;margin:0}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
   .thumb.table{background:#ebe7dc;border:1px solid #c9cfcd}
   .thumb.table svg{display:block}
-  .cta{font:10px/1.5 monospace;letter-spacing:2px;color:#3e5b68;border-bottom:1px solid #81949a;padding-bottom:3px}
-  .dots{display:inline-flex;gap:4px}
+  .cta{white-space:nowrap;min-width:0;font:10px/1.5 monospace;letter-spacing:1.6px;color:#3e5b68;border-bottom:1px solid #81949a;padding-bottom:3px}
+  .dots{display:inline-flex;gap:4px;flex:none}
   .dots i{display:block;width:7px;height:7px;border:1px solid #8a9ba2;border-radius:50%}
   .dots i.f{background:#667d89;border-color:#667d89}
 
@@ -64,7 +67,12 @@
   <header>
     <img class="portrait" src="/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Benoit Malige" width="84" height="84">
     <h1>Benoit Malige</h1>
-    <p class="bio">Identity, neuroscience, and the gap between who you are and who you've been performing as.</p>
+    <div class="bio">
+      <p class="hey">Hey, I'm Ben.</p>
+      <p>I spend about 97% of my time alone, thinking. Some of that thinking becomes writing. Some of that writing becomes videos, which is probably how you ended up here.</p>
+      <p>I make a living investigating things I want to understand for myself.</p>
+      <p>Below are the different ways to get closer to my work, and eventually, to me.</p>
+    </div>
   </header>
 
   <!-- Step one -->
@@ -84,7 +92,7 @@
   <section class="deeper">
     <div class="deeper-head">
       <span class="mono">Go deeper</span>
-      <span class="mono legend">Commitment <span class="dots"><i class="f"></i><i></i><i></i><i></i></span></span>
+      <span class="mono legend">Proximity <span class="dots"><i class="f"></i><i></i><i></i><i></i></span></span>
     </div>
 
     <a class="card" href="https://thesecondlife.eden.so/checkout/the-identity-tax" data-track="links_book_buy">
@@ -96,12 +104,21 @@
       </div>
     </a>
 
+    <a class="card" href="https://gap.benoitmalige.com/" data-track="links_protocol">
+      <span class="thumb"><img src="https://i.ytimg.com/vi/CiaUcPeIPDo/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+      <div>
+        <h3>The Double Entry Protocol</h3>
+        <p>A 60-day process to close the gap between what you know and how you live. Start with the 15-minute video.</p>
+        <span class="row"><span class="cta">WATCH THE VIDEO ↗</span><span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></span></span>
+      </div>
+    </a>
+
     <a class="card" href="/les-essais/" data-track="links_essais">
       <span class="thumb"><img src="/les-essais/montaigne-annotated-essais.jpg" alt="" loading="lazy" style="object-position:30% 20%;filter:saturate(.6)"></span>
       <div>
         <h3>Les Essais</h3>
         <p>A 400-year-old practice for the lost art of thinking for yourself. Private philosophical correspondence, delivered in print every 30 days. Never published online.</p>
-        <span class="row"><span class="cta">JOIN THE CORRESPONDENCE ↗</span><span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></span></span>
+        <span class="row"><span class="cta">JOIN LES ESSAIS ↗</span><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></span>
       </div>
     </a>
 
@@ -110,16 +127,7 @@
       <div>
         <h3>Private conversation</h3>
         <p>You bring your questions. I bring my brain. Thirty minutes, no ongoing commitment.</p>
-        <span class="row"><span class="cta">BOOK A TIME ↗</span><span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></span></span>
-      </div>
-    </a>
-
-    <a class="card" href="https://gap.benoitmalige.com/" data-track="links_protocol">
-      <span class="thumb"><img src="https://i.ytimg.com/vi/CiaUcPeIPDo/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
-      <div>
-        <h3>The Double Entry Protocol</h3>
-        <p>A 60-day process to close the gap between what you know and how you live. Start with the 15-minute video.</p>
-        <span class="row"><span class="cta">WATCH THE VIDEO ↗</span><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></span>
+        <span class="row"><span class="cta">BOOK A TIME ↗</span><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></span>
       </div>
     </a>
 
