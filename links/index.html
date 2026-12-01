@@ -23,9 +23,9 @@
   .marker .t{grid-column:3;grid-row:1}
 
   /* ---------- Dark: 01 + 02 ---------- */
-  .dark{background:#111111;color:#F2F0EB;padding:40px 0 56px}
+  .dark{background:#111111;color:#F2F0EB;padding:44px 0 56px}
   .dark .marker{color:#C4C4C4}
-  .portrait{display:block;width:128px;height:128px;border-radius:50%;object-fit:cover;object-position:50% 40%;filter:grayscale(1);margin:8px auto 16px}
+  .portrait{display:block;width:128px;height:128px;border-radius:50%;object-fit:cover;object-position:50% 40%;filter:grayscale(1);margin:0 auto 16px}
   .name{text-align:center;font:400 21px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.01em;margin:0 0 30px}
   .intro p{font-size:15.5px;line-height:1.58;color:#C4C4C4;margin:0 0 14px}
   .intro .hey{color:#F2F0EB}
@@ -40,8 +40,8 @@
   .figure-head,.figure-foot{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;color:#8f8f8f}
   .figure-head{border-bottom:1px solid #333}
   .figure-foot{border-top:1px solid #333}
-  .stage{position:relative;aspect-ratio:1/1;overflow:hidden;background:#111}
-  .stage iframe{position:absolute;left:0;top:0;width:820px;height:820px;border:0;transform-origin:0 0;pointer-events:none;filter:invert(1) grayscale(1) brightness(1.15);opacity:0;transition:opacity .8s ease}
+  .stage{position:relative;aspect-ratio:16/10;overflow:hidden;background:#111}
+  .stage iframe{position:absolute;left:0;top:0;width:900px;height:562px;border:0;transform-origin:0 0;pointer-events:none;filter:invert(1) grayscale(1) brightness(1.15);opacity:0;transition:opacity .8s ease}
   .stage iframe.ready{opacity:1}
   .launch{display:flex;justify-content:space-between;align-items:center;margin-top:16px;background:#F2F0EB;color:#111;padding:16px 18px;font-size:15px;white-space:nowrap}
   .launch span{font-size:16px}
@@ -56,10 +56,13 @@
   .start{margin-top:34px;border-top:1px solid #191919;padding-top:22px;display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;align-items:start}
   .start img{width:88px;height:auto;display:block}
   .start .mono{color:#555;margin-bottom:8px}
-  .start h3{font:400 22px/1.22 Georgia,"Times New Roman",serif;margin:0 0 8px;letter-spacing:-.01em}
+  .start .head{grid-column:1/-1}
+  .start .book{font:italic 400 16px/1.3 Georgia,"Times New Roman",serif;color:#191919!important;margin:0 0 6px!important}
+  .start h3{font:400 22px/1.25 Georgia,"Times New Roman",serif;margin:0 0 8px;letter-spacing:-.01em}
   .start p{font-size:15px;line-height:1.55;color:#555;margin:0}
   .send{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:#191919;color:#F8F7F4;padding:16px 18px;font-size:15px;white-space:nowrap}
-  .send-note{grid-column:1/-1;margin-top:-10px;color:#555}
+  .send-note{grid-column:1/-1;margin-top:-10px;color:#555;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .buy{color:#191919;border-bottom:1px solid #D8D6D1;padding-bottom:2px;white-space:nowrap}
 
   .work{margin-top:44px}
   .work-head{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:0;padding-bottom:10px;border-bottom:1px solid #D8D6D1;color:#555}
@@ -99,15 +102,14 @@
 
 <section class="dark">
   <div class="col">
-    <div class="marker mono"><span class="n">01</span><span class="t">Introduction</span></div>
     <div class="who">
       <div>
-        <img class="portrait" src="/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Benoit Malige" width="128" height="128">
-        <h1 class="name">Benoit Malige</h1>
+        <img class="portrait" src="/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Benoît Malige" width="128" height="128">
+        <h1 class="name">Benoît Malige</h1>
       </div>
       <div class="intro">
         <p class="hey">Hey, I'm Ben.</p>
-        <p>I spend most of my time alone, thinking. Some of that thinking becomes writing. Some of that writing becomes videos, which is probably how you ended up here.</p>
+        <p>I spend an absurd amount of my time alone, thinking. Some of that thinking becomes writing. Some of that writing becomes videos, which is probably how you ended up here.</p>
         <p class="selfish">Everything I do is a selfish act, made public.</p>
         <p>I investigate my own problems, question my own assumptions, and share what I discover along the way.</p>
         <p>Much of what you'll find here revolves around three questions: Who am I? How much of who I am did I actually choose? And what could my life look like if I trusted my own judgment?</p>
@@ -116,7 +118,7 @@
 
     <div class="ptt" id="proximity">
       <div>
-        <div class="marker mono"><span class="n">02</span><span class="t">Proximity to Thought</span></div>
+        <div class="marker mono"><span class="n">01</span><span class="t">Proximity to Thought</span></div>
         <h2>Proximity to Thought</h2>
         <p>I wanted to find a more interesting way to represent the relationship between my work, my time, and the people who engage with it.</p>
         <p>So I built something called Proximity to Thought. You're free to explore it as it was intended.</p>
@@ -136,7 +138,7 @@
 
 <section class="light" id="essentials">
   <div class="col">
-    <div class="marker mono"><span class="n">03</span><span class="t">The Essentials</span></div>
+    <div class="marker mono"><span class="n">02</span><span class="t">The Essentials</span></div>
     <div class="essentials">
       <div>
         <h2>The Essentials</h2>
@@ -144,31 +146,25 @@
       </div>
       <div>
         <div class="start">
-          <img src="https://identity-tax.benoitmalige.com/img/book-cover.webp" alt="The Identity Tax by Benoit Malige" width="88" height="141">
+          <div class="head">
+            <div class="mono">My latest book</div>
+            <h3>How much of your life are you sacrificing just to remain consistent with the person you think you are?</h3>
+          </div>
+          <img src="https://identity-tax.benoitmalige.com/img/book-cover.webp" alt="The Identity Tax by Benoît Malige" width="88" height="141">
           <div>
-            <div class="mono">Start here · Free</div>
-            <h3>Read the introduction to my new book</h3>
-            <p>If you recognize yourself in the first pages, the rest of The Identity Tax is for you.</p>
+            <p class="book">The Identity Tax</p>
+            <p>About the years we spend loyal to a version of ourselves built for a past that no longer exists, and how to stop paying for a self you never chose. Read the first pages and decide for yourself.</p>
           </div>
           <a class="send" href="https://identity-tax.benoitmalige.com/?utm_source=instagram&amp;utm_medium=linkinbio" data-track="links_intro">Send me the introduction <span>→</span></a>
-          <div class="send-note mono">Free · In your inbox in a minute</div>
+          <div class="send-note"><span class="mono">Free · In your inbox in a minute</span><a class="buy mono" href="https://thesecondlife.eden.so/checkout/the-identity-tax" data-track="links_book_buy">Or get the full book ↗</a></div>
         </div>
 
         <div class="work">
           <div class="work-head mono"><span>No.</span><span>The work</span><span>Proximity</span></div>
 
-          <a class="item" href="https://thesecondlife.eden.so/checkout/the-identity-tax" data-track="links_book_buy">
-            <span class="num mono">01</span>
-            <div>
-              <h3>The Identity Tax</h3>
-              <p>How to stop living according to an identity you never consciously chose.</p>
-              <span class="go mono">Get the book ↗</span>
-            </div>
-            <svg class="prox" data-level="1" width="34" height="34" viewBox="0 0 34 34" aria-label="Proximity 1 of 5"></svg>
-          </a>
 
           <a class="item" href="https://gap.benoitmalige.com/" data-track="links_protocol">
-            <span class="num mono">02</span>
+            <span class="num mono">01</span>
             <div>
               <h3>The Double-Entry Protocol</h3>
               <p>A 60-day process to close the gap between what you know and how you live. Start with the 15-minute video.</p>
@@ -178,7 +174,7 @@
           </a>
 
           <a class="item" href="/les-essais/" data-track="links_essais">
-            <span class="num mono">03</span>
+            <span class="num mono">02</span>
             <div>
               <h3>Les Essais</h3>
               <p>A 400-year-old practice for the lost art of thinking for yourself. Private philosophical correspondence, delivered in print every 30 days. Never published online.</p>
@@ -189,7 +185,7 @@
           </a>
 
           <a class="item" href="https://thesecondlife.eden.so/call/private-conversation" data-track="links_call">
-            <span class="num mono">04</span>
+            <span class="num mono">03</span>
             <div>
               <h3>Private Conversation</h3>
               <p>You bring your questions. I bring my brain. Thirty minutes, no ongoing commitment.</p>
@@ -199,7 +195,7 @@
           </a>
 
           <a class="item" href="/advisory/" data-track="links_advisory">
-            <span class="num mono">05</span>
+            <span class="num mono">04</span>
             <div>
               <h3>Advisory Board</h3>
               <p>I keep a small table. It does not fit many, on purpose. A private advisory relationship, no more than three people at a time.</p>
@@ -249,7 +245,7 @@
   (function () {
     var stage = document.getElementById('stage');
     if (!stage) return;
-    var VIRTUAL = 820;
+    var VIRTUAL = 900;
     var frame = document.createElement('iframe');
     frame.title = 'Proximity to Thought, live preview';
     frame.setAttribute('aria-hidden', 'true');
