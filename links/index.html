@@ -19,7 +19,7 @@
   .col{max-width:600px;margin:0 auto;padding:0 24px}
 
   /* Section markers: number, rule, name */
-  .marker{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-bottom:22px}
+  .marker{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;margin-bottom:22px}
   .marker::before{content:"";grid-column:2;grid-row:1;height:1px;background:currentColor;opacity:.25}
   .marker .n{grid-column:1;grid-row:1}
   .marker .t{grid-column:3;grid-row:1}
@@ -28,10 +28,11 @@
   .dark{background:#111111;color:#F2F0EB;padding:38px 0 46px}
   .dark .marker{color:#C4C4C4}
   .portrait{display:block;width:124px;height:124px;border-radius:50%;object-fit:cover;object-position:50% 40%;filter:grayscale(1);margin:0 auto 14px}
-  .name{text-align:center;font-size:18px;line-height:1.2;font-weight:500;letter-spacing:-.01em;margin:0 0 26px}
+  .name{text-align:center;font-size:18px;line-height:1.2;font-weight:500;letter-spacing:-.01em;margin:0 0 10px}
+  .quick{display:table;margin:0 auto 26px;color:#C4C4C4;border-bottom:1px solid #444;padding-bottom:3px}
   .intro p{font-size:14px;line-height:1.55;color:#C4C4C4;margin:0 0 11px}
   .intro .hey{color:#F2F0EB;font-weight:500}
-  .intro .selfish{font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.015em;color:#F2F0EB;margin:22px 0 18px;padding-top:14px;border-top:1px solid #333}
+  .intro .selfish{font-weight:600;color:#F2F0EB;margin:18px 0 11px}
   .intro p:last-child{margin-bottom:0}
 
   .ptt{margin-top:44px}
@@ -53,8 +54,9 @@
   .light h2{font-size:22px;line-height:1.15;font-weight:500;letter-spacing:-.02em;margin:0 0 8px}
   .light .lede{font-size:14px;line-height:1.55;color:#555;margin:0}
 
-  .start{margin-top:28px;border-top:1px solid #191919;padding-top:18px;display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:start}
+  .start{scroll-margin-top:16px;margin-top:28px;border-top:1px solid #191919;padding-top:18px;display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:start}
   .start img{width:80px;height:auto;display:block}
+  .start > div:not(.head){align-self:center}
   .start .mono{color:#555;margin-bottom:8px}
   .start .head{grid-column:1/-1}
   .start .book{font-size:14px;font-weight:500;color:#191919!important;margin:0 0 5px!important}
@@ -106,6 +108,7 @@
       <div>
         <img class="portrait" src="/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Benoît Malige" width="128" height="128">
         <h1 class="name">Benoît Malige</h1>
+        <a class="quick mono" href="#book" data-track="links_quick_book">New book · Read the first pages free ↓</a>
       </div>
       <div class="intro">
         <p class="hey">Hey, I'm Ben.</p>
@@ -118,7 +121,7 @@
 
     <div class="ptt" id="proximity">
       <div>
-        <div class="marker mono"><span class="n">01</span><span class="t">Proximity to Thought</span></div>
+        <div class="marker mono"><span class="n">01</span></div>
         <h2>Proximity to Thought</h2>
         <p>I wanted to find a more interesting way to represent the relationship between my work, my time, and the people who engage with it.</p>
         <p>So I built something called Proximity to Thought. You're free to explore it as it was intended.</p>
@@ -138,14 +141,14 @@
 
 <section class="light" id="essentials">
   <div class="col">
-    <div class="marker mono"><span class="n">02</span><span class="t">The Essentials</span></div>
+    <div class="marker mono"><span class="n">02</span></div>
     <div class="essentials">
       <div>
         <h2>The Essentials</h2>
         <p class="lede">For convenience, I've also listed below the resources I think you'll find most useful.</p>
       </div>
       <div>
-        <div class="start">
+        <div class="start" id="book">
           <div class="head">
             <div class="mono">My latest book</div>
             <h3>How much of your life are you sacrificing just to remain consistent with the person you think you are?</h3>
@@ -153,9 +156,9 @@
           <img src="https://identity-tax.benoitmalige.com/img/book-cover.webp" alt="The Identity Tax by Benoît Malige" width="88" height="141">
           <div>
             <p class="book">The Identity Tax</p>
-            <p>About the years we spend loyal to a version of ourselves built for a past that no longer exists, and how to stop paying for a self you never chose. Read the first pages and decide for yourself.</p>
+            <p>Three years of studying my own behavior, condensed into under 200 pages.</p>
           </div>
-          <a class="send" href="https://identity-tax.benoitmalige.com/?utm_source=instagram&amp;utm_medium=linkinbio" data-track="links_intro">Send me the introduction <span>→</span></a>
+          <a class="send" href="https://identity-tax.benoitmalige.com/?utm_source=instagram&amp;utm_medium=linkinbio" data-track="links_intro">Read the first pages <span>→</span></a>
           <div class="send-note"><span class="mono">Free · In your inbox in a minute</span><a class="buy mono" href="https://thesecondlife.eden.so/checkout/the-identity-tax" data-track="links_book_buy">Or get the full book ↗</a></div>
         </div>
 
@@ -170,7 +173,7 @@
               <p>A 60-day process to close the gap between what you know and how you live. Start with the 15-minute video.</p>
               <span class="go mono">Watch the video ↗</span>
             </div>
-            <svg class="prox" data-level="2" width="34" height="34" viewBox="0 0 34 34" aria-label="Proximity 2 of 5"></svg>
+            <svg class="prox" data-level="1" width="34" height="34" viewBox="0 0 34 34" aria-label="Proximity 1 of 4"></svg>
           </a>
 
           <a class="item" href="/les-essais/" data-track="links_essais">
@@ -181,7 +184,7 @@
               <img class="plate" src="/les-essais/les-essais-correspondence.jpg" alt="Les Essais printed correspondence" loading="lazy">
               <span class="go mono">Join Les Essais ↗</span>
             </div>
-            <svg class="prox" data-level="3" width="34" height="34" viewBox="0 0 34 34" aria-label="Proximity 3 of 5"></svg>
+            <svg class="prox" data-level="2" width="34" height="34" viewBox="0 0 34 34" aria-label="Proximity 2 of 4"></svg>
           </a>
 
           <a class="item" href="https://thesecondlife.eden.so/call/private-conversation" data-track="links_call">
@@ -191,7 +194,7 @@
               <p>You bring your questions. I bring my brain. Thirty minutes, no ongoing commitment.</p>
               <span class="go mono">Book a time ↗</span>
             </div>
-            <svg class="prox" data-level="4" width="34" height="34" viewBox="0 0 34 34" aria-label="Proximity 4 of 5"></svg>
+            <svg class="prox" data-level="3" width="34" height="34" viewBox="0 0 34 34" aria-label="Proximity 3 of 4"></svg>
           </a>
 
           <a class="item" href="/advisory/" data-track="links_advisory">
@@ -201,7 +204,7 @@
               <p>I keep a small table. It does not fit many, on purpose. A private advisory relationship, no more than three people at a time.</p>
               <span class="go mono">Read the letter ↗</span>
             </div>
-            <svg class="prox" data-level="5" width="34" height="34" viewBox="0 0 34 34" aria-label="Proximity 5 of 5"></svg>
+            <svg class="prox" data-level="4" width="34" height="34" viewBox="0 0 34 34" aria-label="Proximity 4 of 4"></svg>
           </a>
         </div>
 
@@ -228,14 +231,15 @@
     if (a) { try { window.va('event', { name: a.getAttribute('data-track') }); } catch (_) {} }
   });
 
-  // Proximity indicators: five orbits; the object sits closer to the centre as proximity increases.
+  // Proximity indicators: four orbits; the object sits closer to the centre as proximity increases.
   document.querySelectorAll('svg.prox').forEach(function (svg) {
     var level = +svg.getAttribute('data-level'), ns = 'http://www.w3.org/2000/svg', c = 17, html = '';
-    for (var i = 1; i <= 5; i++) {
-      var r = 2.6 * i + 2.4;
-      html += '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="currentColor" stroke-width="' + (6 - i === level ? .9 : .5) + '" opacity="' + (6 - i === level ? .9 : .28) + '"/>';
+    var N = 4;
+    for (var i = 1; i <= N; i++) {
+      var r = 3.2 * i + 2.6, on = (N + 1 - i === level);
+      html += '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="currentColor" stroke-width="' + (on ? .9 : .5) + '" opacity="' + (on ? .9 : .28) + '"/>';
     }
-    var rr = 2.6 * (6 - level) + 2.4, ang = -0.75;
+    var rr = 3.2 * (N + 1 - level) + 2.6, ang = -0.75;
     html += '<circle cx="' + c + '" cy="' + c + '" r="1.3" fill="currentColor"/>';
     html += '<circle cx="' + (c + rr * Math.cos(ang)).toFixed(2) + '" cy="' + (c + rr * Math.sin(ang)).toFixed(2) + '" r="2.1" fill="currentColor"/>';
     svg.innerHTML = html;
@@ -245,7 +249,7 @@
   (function () {
     var stage = document.getElementById('stage');
     if (!stage) return;
-    var VW = 760, VH = 475, ZOOM = 1.32; // render at a small desktop size, then zoom into the orbits
+    var VW = 760, VH = 475, ZOOM = 1.2; // render at a small desktop size, then zoom into the orbits
     var frame = document.createElement('iframe');
     frame.title = 'Proximity to Thought, live preview';
     frame.setAttribute('aria-hidden', 'true');
@@ -255,7 +259,7 @@
     frame.style.height = VH + 'px';
     function fit() {
       var s = stage.clientWidth / VW * ZOOM;
-      var x = (stage.clientWidth - VW * s) / 2, y = (stage.clientHeight - VH * s) / 2;
+      var x = (stage.clientWidth - VW * s) / 2 - stage.clientWidth * .06, y = (stage.clientHeight - VH * s) / 2;
       frame.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
     }
     frame.addEventListener('load', function () {
