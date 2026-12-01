@@ -29,7 +29,7 @@ import {
   DOMESTIC_COUNTRIES, INTL_SHIP_LOOKUP_KEY,
 } from './_intro-billing.js';
 
-export const BILLING_MODEL = 'edition-v1';
+export const BILLING_MODEL = 'edition-v1'; export const LATE_CLOSE = { '2026-12': 1 }; // Dec 1 2026 joiners still get the December edition (next charge Jan 1).
 
 // The membership price is whatever Stripe price STRIPE_MEMBERSHIP_PRICE_ID (or the
 // existing STRIPE_RECURRING_PRICE_ID) points to: the $49/month Les Essais price. Today's payment and all
@@ -39,7 +39,7 @@ export const MEMBERSHIP_PRICE_ID = process.env.STRIPE_MEMBERSHIP_PRICE_ID || pro
 
 function addMonths(year, month, n) {
   const total = (month - 1) + n;
-  return { year: year + Math.floor(total / 12), month: (total % 12) + 1 };
+  return { year: year + Math.floor(total / 12), month: (((total % 12) + 12) % 12) + 1 };
 }
 
 export function editionIso(year, month) { return isoMonth(year, month); }
@@ -56,7 +56,7 @@ export function editionLabel(iso) {
 
 // Enrollment during month M -> edition M+1, first recurring charge on the 1st of M+2.
 export function editionPlan(now = new Date(), timeZone = businessTimeZone()) {
-  const { year, month } = ymdIn(now, timeZone);
+  const ymd = ymdIn(now, timeZone); const lateDays = LATE_CLOSE[isoMonth(ymd.year, ymd.month)] || 0; const isLate = lateDays > 0 && ymd.day <= lateDays; const { year, month } = isLate ? addMonths(ymd.year, ymd.month, -1) : ymd;
   const edition = addMonths(year, month, 1);
   const billing = addMonths(year, month, 2);
   return {
@@ -69,7 +69,7 @@ export function editionPlan(now = new Date(), timeZone = businessTimeZone()) {
       label: MONTH_NAMES[billing.month - 1] + ' 1, ' + billing.year,
     },
     // The moment this plan stops being offered (enrollment cutoff for the edition).
-    cutoffUnix: firstOfMonthUnix(edition.year, edition.month, timeZone),
+    cutoffUnix: firstOfMonthUnix(edition.year, edition.month, timeZone) + (isLate ? lateDays * 86400 : 0), isLate,
   };
 }
 
@@ -155,7 +155,7 @@ export function buildCheckoutParams({ now = new Date(), siteUrl, recurringPriceI
   const edShort = MONTH_NAMES[parseIso(plan.firstEdition).month - 1];
   p.append('custom_text[submit][message]',
     'Today: ' + amount + ', which covers your first printed edition (' + edLabel + ') and gives you immediate access to the digital library and The Symposium. ' +
-    'No charge on ' + edShort + ' 1. Your next payment is ' + amount + ' on ' + plan.firstRecurring.label +
+    (plan.isLate ? '' : 'No charge on ' + edShort + ' 1. ') + 'Your next payment is ' + amount + ' on ' + plan.firstRecurring.label +
     ', then ' + amount + ' on the 1st of each month for that month\'s edition. ' +
     'The period shown as free is simply the time until your next billing date, already covered by today\'s payment. ' +
     'Outside the US, Canada and Mexico, shipping adds ' + ship + '/month starting ' + nextShort + ' (' + intlRecurring + '/month). ' +
