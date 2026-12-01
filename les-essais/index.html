@@ -476,13 +476,13 @@ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecti
  function tick(){
   const now=Date.now(),p=parts(now),y=p.year,m=p.month;
   let deadline=Date.UTC(y,m,1,0,0,0);deadline-=offset(deadline)*60000;
-  let cy=y,cm=m;
-  if(now>=deadline){cm++;if(cm>12){cm=1;cy++;}deadline=Date.UTC(cy,cm,1);deadline-=offset(deadline)*60000;}
+  let cy=y,cm=m;const late={'2026-12':1}[y+'-'+m],isLate=!!late&&p.day<=late;if(isLate){deadline=Date.UTC(y,m-1,1+late);deadline-=offset(deadline)*60000;cm=m-1;}
+  if(!isLate&&now>=deadline){cm++;if(cm>12){cm=1;cy++;}deadline=Date.UTC(cy,cm,1);deadline-=offset(deadline)*60000;}
   const secs=Math.max(0,Math.ceil((deadline-now)/1000)),pad=n=>String(n).padStart(2,'0');
   $('clock-days').textContent=pad(Math.floor(secs/86400));$('clock-hours').textContent=pad(Math.floor(secs%86400/3600));$('clock-minutes').textContent=pad(Math.floor(secs%3600/60));$('clock-seconds').textContent=pad(secs%60);
   const nextMonth=monthFmt.format(new Date(Date.UTC(cy,cm,1))),cutoffMonth=monthFmt.format(new Date(Date.UTC(cy,cm-1,1))),lastDay=new Date(Date.UTC(cy,cm,0)).getUTCDate();
-  $('clock-edition').textContent=`${nextMonth.toUpperCase()} ${cy} · ISSUE ${String((cy-2026)*12+cm-8).padStart(3,'0')}`;
-  $('clock-invitation').textContent=`Enroll by ${cutoffMonth} ${lastDay} for the ${nextMonth} edition.`;
+  $('clock-edition').textContent=`${nextMonth.toUpperCase()} ${new Date(Date.UTC(cy,cm,1)).getUTCFullYear()} · ISSUE ${String((cy-2026)*12+cm-8).padStart(3,'0')}`;
+  $('clock-invitation').textContent=isLate?`Join today to receive the ${nextMonth} edition.`:`Enroll by ${cutoffMonth} ${lastDay} for the ${nextMonth} edition.`;
  }
  tick();setInterval(tick,1000);
 })();
