@@ -54,9 +54,22 @@ export default async function handler(req, res) {
   // Honeypot: real people never fill this hidden field.
   if (body.company) return res.status(200).json({ ok: true });
 
+  // Tally webhook (the Protocol quiz): pull the email and name out of its fields.
+  if (body.eventType === 'FORM_RESPONSE' && body.data && Array.isArray(body.data.fields)) {
+    const fields = body.data.fields;
+    const emailField = fields.find((f) => f.type === 'INPUT_EMAIL' && f.value) ||
+      fields.find((f) => typeof f.value === 'string' && EMAIL_RE.test(f.value.trim()));
+    const nameField = fields.find((f) => f.type === 'INPUT_TEXT' && /name/i.test(f.label || '') && f.value);
+    body = {
+      email: emailField ? emailField.value : '',
+      name: nameField ? String(nameField.value) : undefined,
+      source: (req.query && req.query.source) || 'quiz',
+    };
+  }
+
   const email = String(body.email || '').trim().toLowerCase();
   const name = typeof body.name === 'string' ? body.name.trim().slice(0, 120) : undefined;
-  const source = String(body.source || 'newsletter');
+  const source = String(body.source || (req.query && req.query.source) || 'newsletter');
   if (email.length > 254 || !EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: 'invalid_email' });
   if (!Object.prototype.hasOwnProperty.call(SOURCES, source)) return res.status(400).json({ ok: false, error: 'unknown_source' });
 
