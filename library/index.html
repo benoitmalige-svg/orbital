@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Library · Benoit Malige</title>
+<meta name="description" content="Every letter Benoit Malige has written on identity, the brain, decisions, work and meaning. Search all of it.">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#F8F7F4;color:#191919;font-family:"Neue Haas Grotesk Text",Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:10px;line-height:1.4;letter-spacing:.04em;text-transform:uppercase}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  header{background:#111;color:#F2F0EB;padding:44px 0 40px}
+  header .mono{color:#9a9a9a}
+  header h1{font-size:34px;line-height:1.08;font-weight:500;letter-spacing:-.025em;margin:12px 0 12px;max-width:640px}
+  header p{color:#C4C4C4;font-size:15px;line-height:1.55;margin:0;max-width:560px}
+  .signup{display:flex;gap:8px;margin-top:24px;max-width:460px}
+  .signup input{flex:1;min-width:0;background:transparent;border:1px solid #444;color:#F2F0EB;padding:12px 14px;font:inherit;font-size:14px}
+  .signup input::placeholder{color:#777}
+  .signup button{background:#F2F0EB;color:#111;border:0;padding:12px 16px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+  .signup-msg{color:#9a9a9a;margin-top:8px;min-height:14px}
+
+  .tools{position:sticky;top:0;z-index:5;background:#F8F7F4;border-bottom:1px solid #D8D6D1;padding:16px 0 12px}
+  .search{width:100%;border:1px solid #191919;background:#fff;padding:14px 16px;font:inherit;font-size:16px;color:#191919;outline:none}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{border:1px solid #D8D6D1;background:transparent;color:#555;padding:7px 10px;cursor:pointer;font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+  .chip[aria-pressed="true"]{background:#191919;border-color:#191919;color:#F8F7F4}
+  .meta{display:flex;justify-content:space-between;gap:12px;color:#555;margin-top:12px}
+  .meta label{cursor:pointer}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 24px;padding:28px 0 64px}
+  .card{display:flex;flex-direction:column;border-top:1px solid #191919;padding-top:12px}
+  .thumb{aspect-ratio:16/9;background:#191919;overflow:hidden;margin-bottom:12px;display:flex;align-items:flex-end}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .plain{padding:16px;color:#F2F0EB;font-size:18px;line-height:1.2;font-weight:500;letter-spacing:-.015em}
+  .card .mono{color:#555;display:flex;justify-content:space-between;gap:8px}
+  .card h2{font-size:18px;line-height:1.22;font-weight:500;letter-spacing:-.015em;margin:8px 0 6px}
+  .card p{font-size:14px;line-height:1.5;color:#555;margin:0}
+  .card .hit{margin-top:8px;font-size:13px;line-height:1.5;color:#333;background:#EFEDE7;padding:8px 10px}
+  .card mark{background:#F5D76E;color:inherit;padding:0 1px}
+  .card .topics{margin-top:10px;color:#777}
+  @media(hover:hover){.card:hover h2{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}}
+  .empty{padding:48px 0;color:#555;font-size:15px}
+  footer{border-top:1px solid #D8D6D1;padding:22px 0 40px;color:#555}
+  footer a{border-bottom:1px solid #D8D6D1}
+  @media(max-width:600px){header h1{font-size:28px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="mono">The Library · Benoit Malige</div>
+    <h1>Everything I've written, in one place.</h1>
+    <p>Letters on identity, the brain, decisions, work and meaning. Search a word or a feeling, or pick a topic.</p>
+    <form class="signup" novalidate>
+      <input type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email address" required>
+      <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button type="submit">Get the letters</button>
+    </form>
+    <div class="signup-msg mono" role="status"></div>
+  </div>
+</header>
+
+<div class="tools">
+  <div class="wrap">
+    <input class="search" type="search" placeholder="Search every letter… (e.g. overthinking, burnout, identity)" aria-label="Search the letters" autocomplete="off">
+    <div class="chips" role="group" aria-label="Topics"></div>
+    <div class="meta mono"><span class="count"></span><label><input type="checkbox" class="hide-ann" checked> Hide announcements</label></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" aria-live="polite"></div>
+  <div class="empty" hidden>Nothing matches that yet. Try another word.</div>
+</main>
+
+<footer>
+  <div class="wrap mono">© Benoit Malige · <a href="https://thesecondlife.eden.so/newsletter">The full archive</a> · <a href="https://me.benoitmalige.com/links">Everything else</a></div>
+</footer>
+
+<script>
+(function(){
+  var ARCHIVE='https://thesecondlife.eden.so/newsletter/';
+  var ANN='Announcements & offers';
+  var data=[], active=null;
+  var $=function(s){return document.querySelector(s)};
+  var grid=$('.grid'), q=$('.search'), chips=$('.chips'), count=$('.count'), empty=$('.empty'), hideAnn=$('.hide-ann');
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'")}
+  function fmt(d){return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+
+  function snippet(text,terms){
+    var t=norm(text), i=-1;
+    for(var k=0;k<terms.length&&i<0;k++) i=t.indexOf(terms[k]);
+    if(i<0) return '';
+    var a=Math.max(0,i-90), b=Math.min(text.length,i+150);
+    var s=(a>0?'…':'')+text.slice(a,b)+(b<text.length?'…':'');
+    s=esc(s);
+    terms.forEach(function(term){ if(term.length<2) return;
+      s=s.replace(new RegExp('('+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>'); });
+    return s;
+  }
+
+  function render(){
+    var raw=q.value.trim(), terms=norm(raw).split(/\s+/).filter(Boolean);
+    var rows=data.filter(function(d){
+      if(active && d.topics.indexOf(active)<0) return false;
+      if(!active && hideAnn.checked && !raw && d.topics.length===1 && d.topics[0]===ANN) return false;
+      if(!terms.length) return true;
+      return terms.every(function(t){return d._all.indexOf(t)>=0});
+    });
+    if(terms.length){
+      rows.forEach(function(d){ var s=0; terms.forEach(function(t){ if(d._title.indexOf(t)>=0) s+=10; if(d._sum.indexOf(t)>=0) s+=4; s+=Math.min(5,d._text.split(t).length-1); }); d._score=s; });
+      rows.sort(function(a,b){return b._score-a._score||(a.date<b.date?1:-1)});
+    }
+    count.textContent=rows.length+(rows.length===1?' letter':' letters');
+    empty.hidden=rows.length>0;
+    grid.innerHTML=rows.map(function(d){
+      var hit=terms.length?snippet(d.text,terms):'';
+      return '<a class="card" href="'+ARCHIVE+d.slug+'">'+
+        '<div class="thumb">'+(d.cover?'<img loading="lazy" src="'+esc(d.cover)+'" alt="">':'<div class="plain">'+esc(d.title)+'</div>')+'</div>'+
+        '<div class="mono"><span>'+fmt(d.date)+'</span><span>'+(d.minutes||1)+' min read</span></div>'+
+        '<h2>'+esc(d.title)+'</h2><p>'+esc(d.summary||'')+'</p>'+
+        (hit?'<div class="hit">'+hit+'</div>':'')+
+        '<div class="topics mono">'+d.topics.map(esc).join(' · ')+'</div></a>';
+    }).join('');
+  }
+
+  function buildChips(){
+    var counts={}; data.forEach(function(d){d.topics.forEach(function(t){counts[t]=(counts[t]||0)+1})});
+    var names=Object.keys(counts).sort(function(a,b){ if(a===ANN) return 1; if(b===ANN) return -1; return counts[b]-counts[a]; });
+    chips.innerHTML='<button class="chip" aria-pressed="true" data-t="">All</button>'+names.map(function(n){return '<button class="chip" aria-pressed="false" data-t="'+esc(n)+'">'+esc(n)+' ('+counts[n]+')</button>'}).join('');
+    chips.addEventListener('click',function(e){ var b=e.target.closest('.chip'); if(!b) return;
+      active=b.getAttribute('data-t')||null;
+      [].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',String(c===b))}); render(); });
+  }
+
+  fetch('/library/library.json').then(function(r){return r.json()}).then(function(rows){
+    data=rows.map(function(d){ d._title=norm(d.title); d._sum=norm(d.summary); d._text=norm(d.text); d._all=d._title+' '+d._sum+' '+d._text+' '+norm(d.topics.join(' ')); return d; });
+    data.sort(function(a,b){return a.date<b.date?1:-1});
+    buildChips();
+    var p=new URLSearchParams(location.search).get('q'); if(p) q.value=p;
+    render();
+  });
+  var timer; q.addEventListener('input',function(){clearTimeout(timer); timer=setTimeout(render,120)});
+  hideAnn.addEventListener('change',render);
+
+  var f=document.querySelector('.signup'), msg=document.querySelector('.signup-msg');
+  f.addEventListener('submit',function(e){ e.preventDefault();
+    var email=f.email.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){msg.textContent='Please enter a valid email.';return}
+    msg.textContent='Sending…';
+    fetch('https://me.benoitmalige.com/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,source:'newsletter',company:f.company.value})})
+      .then(function(r){if(!r.ok)throw 0; msg.textContent='You\'re in. The next letter comes to your inbox.'; f.email.value='';})
+      .catch(function(){msg.textContent='Something went wrong. Please try again.'});
+  });
+})();
+</script>
+</body>
+</html>
