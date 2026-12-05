@@ -53,7 +53,7 @@ form.join button{background:#F2F0EB;color:#111;border:0;padding:0 18px;font:500 
 .ptt{padding:8px 0 64px}
 .ptt .marker{color:#C4C4C4}
 .ptt h2{font-size:22px;line-height:1.15;font-weight:500;letter-spacing:-.02em;margin:0 0 10px}
-.ptt p{font-size:14px;line-height:1.55;color:#C4C4C4;margin:0 0 10px}
+.ptt .below{display:inline-block;margin-top:8px;color:#C4C4C4;font-size:13px;border-bottom:1px solid #333;padding-bottom:3px}.ptt .below:hover{color:#F2F0EB}.ptt p{font-size:14px;line-height:1.55;color:#C4C4C4;margin:0 0 10px}
 .figure{display:block;margin:20px 0 0;border:1px solid #333}
 .figure-head,.figure-foot{display:flex;justify-content:space-between;gap:12px;padding:8px 11px;color:#9a9a9a}
 .figure-head{border-bottom:1px solid #333}.figure-foot{border-top:1px solid #333}
@@ -118,8 +118,10 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
   <div>
     <div class="marker mono"><span>01</span></div>
     <h2>Proximity to Thought</h2>
-    <p>I wanted to find a more interesting way to represent the relationship between my work, my time, and the people who engage with it.</p>
-    <p>So I built something called Proximity to Thought. You're free to explore it as it was intended.</p>
+    <p>I wanted to visualize the relationship between my work, my time, and the people who engage with it.</p>
+    <p>So I built a small universe.</p>
+    <p>You're free to explore it.</p>
+    <a class="below" href="#start">Otherwise, resources below ↓</a>
   </div>
   <div>
     <a class="figure" href="https://me.benoitmalige.com/" aria-label="Launch Proximity to Thought">
@@ -135,7 +137,7 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 
 <div class="light">
 <div class="col">
-<section class="block twocol">
+<section class="block twocol" id="start">
   <div><div class="marker mono"><span>02</span></div><h2>Start here</h2></div>
   <div>
     <div class="list">
