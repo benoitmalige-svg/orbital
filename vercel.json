@@ -1431,8 +1431,46 @@
    "destination": "/home/img/:f*"
   },
   {
-   "source": "/proximity",
-   "destination": "/index.html"
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "me\\.benoitmalige\\.com"
+    }
+   ],
+   "destination": "/proximity/"
+  },
+  {
+   "source": "/robots.txt",
+   "has": [
+    {
+     "type": "host",
+     "value": "me\\.benoitmalige\\.com"
+    }
+   ],
+   "destination": "/me-seo/robots.txt"
+  },
+  {
+   "source": "/sitemap.xml",
+   "has": [
+    {
+     "type": "host",
+     "value": "me\\.benoitmalige\\.com"
+    }
+   ],
+   "destination": "/me-seo/sitemap.xml"
+  },
+  {
+   "source": "/",
+   "destination": "/proximity/"
+  },
+  {
+   "source": "/robots.txt",
+   "destination": "/me-seo/robots.txt"
+  },
+  {
+   "source": "/sitemap.xml",
+   "destination": "/me-seo/sitemap.xml"
   }
  ]
 }
