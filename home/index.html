@@ -91,18 +91,18 @@ form.join button{background:#F2F0EB;color:#111;border:0;padding:0 18px;font:500 
 .direct{margin-top:44px}
 .direct-label{color:#555;margin-bottom:12px}
 .direct-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dpanel{display:flex;flex-direction:column;padding:36px 32px 30px;min-height:100%}
-.dpanel .prox.big{width:56px;height:56px;margin-bottom:34px}
-.dpanel .dk{margin-bottom:8px}
-.dpanel h3{font-size:19px;line-height:1.2;font-weight:500;letter-spacing:-.02em;margin:0 0 10px}
-.dpanel p{font-size:14px;line-height:1.55;margin:0 0 28px}
+.dpanel{position:relative;display:flex;flex-direction:column;padding:26px 28px 24px}
+.dpanel .prox.big{position:absolute;top:22px;right:24px;width:60px;height:60px;margin:0}
+.dpanel .dk{margin-bottom:6px;padding-right:76px}
+.dpanel h3{font-size:19px;line-height:1.2;font-weight:500;letter-spacing:-.02em;margin:0 0 10px;padding-right:76px}
+.dpanel p{font-size:14px;line-height:1.55;margin:0 0 16px}
 .dpanel .dcta{margin-top:auto;align-self:flex-start;border-bottom:1px solid transparent;padding-bottom:2px}
 .dpanel.stone{background:#E9E5DD;color:#191919}
 .dpanel.stone .prox{color:#191919}.dpanel.stone .dk{color:#6f6a62}.dpanel.stone p{color:#4a4741}
 .dpanel.ink{background:#111;color:#F1EFE9}
 .dpanel.ink .prox{color:#F1EFE9}.dpanel.ink .dk{color:#8f8c86}.dpanel.ink p{color:#B8B5AE}
 @media(hover:hover){.dpanel:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.dpanel:hover .dcta{border-color:currentColor}}
-@media(max-width:700px){.direct-grid{grid-template-columns:1fr}.dpanel{padding:30px 24px 26px}.dpanel .prox.big{margin-bottom:26px}}
+@media(max-width:700px){.direct-grid{grid-template-columns:1fr;gap:10px}.dpanel{padding:20px 24px 18px}.dpanel p{margin-bottom:12px}.dpanel h3{margin-bottom:8px}.dpanel .prox.big{top:20px;right:20px;width:56px;height:56px}.dpanel .dk,.dpanel h3{padding-right:68px}}
 .media{display:flex;justify-content:flex-end;align-items:center;position:relative}
 .media img{display:block;height:auto}
 .media .video,.media .photo{width:100%;max-width:240px;aspect-ratio:16/9;object-fit:cover}
