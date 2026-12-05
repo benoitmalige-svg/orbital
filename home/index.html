@@ -95,10 +95,10 @@ form.join button{background:#F2F0EB;color:#111;border:0;padding:0 18px;font:500 
 .media .video,.media .photo{width:100%;max-width:240px;aspect-ratio:16/9;object-fit:cover}
 .media .photo{aspect-ratio:auto;object-fit:contain}
 .media .cover{width:96px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
-.play{position:absolute;right:calc(min(100%,240px)/2 - 18px);top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:rgba(0,0,0,.6)}
+.vwrap{position:relative;display:block;width:100%;max-width:240px}.vwrap .video{max-width:none}.play{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:rgba(0,0,0,.6)}
 .play::after{content:"";position:absolute;left:14px;top:11px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
 @media(hover:hover){.offer:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.offer:hover .cta{border-color:#191919}.offer:hover .play{background:#000}}
-@media(max-width:560px){.feature-book{grid-template-columns:84px minmax(0,1fr);gap:16px}.feature-book img{width:84px}.offer{gap:16px}.offer.has-media{grid-template-columns:minmax(0,1fr) 112px}.media .cover{width:76px}.play{width:28px;height:28px;margin-top:-14px;right:calc(min(100%,240px)/2 - 14px)}.play::after{left:11px;top:8px;border-left-width:9px;border-top-width:6px;border-bottom-width:6px}}
+@media(max-width:560px){.feature-book{grid-template-columns:84px minmax(0,1fr);gap:16px}.feature-book img{width:84px}.offer{gap:16px}.offer.has-media{grid-template-columns:minmax(0,1fr) 112px}.media .cover{width:76px}.play{width:28px;height:28px;margin:-14px 0 0 -14px}.play::after{left:11px;top:8px;border-left-width:9px;border-top-width:6px;border-bottom-width:6px}}
 
 .arrow{color:#555;padding-left:8px}
 .aside{font-size:14px;line-height:1.5;color:#555;margin-top:10px}
@@ -197,7 +197,7 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
           <p>A 60-day process to close the gap between what you know and how you live.</p>
           <span class="cta mono">Watch the 15-minute video ↗</span>
         </div>
-        <div class="media"><img class="video" src="https://i.ytimg.com/vi/CiaUcPeIPDo/hqdefault.jpg" alt="Thumbnail of Benoît's 15-minute video on the Double-Entry Protocol" loading="lazy" width="240" height="135"><span class="play" aria-hidden="true"></span></div>
+        <div class="media"><span class="vwrap"><img class="video" src="https://i.ytimg.com/vi/CiaUcPeIPDo/hqdefault.jpg" alt="Thumbnail of Benoît's 15-minute video on the Double-Entry Protocol" loading="lazy" width="240" height="135"><span class="play" aria-hidden="true"></span></span></div>
       </a>
       <a class="offer has-media" href="https://me.benoitmalige.com/les-essais/">
         <div class="txt">
