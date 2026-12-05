@@ -1,1476 +1,1491 @@
 {
- "redirects": [
-  {
-   "source": "/les-essais/readers",
-   "destination": "/les-essais/",
-   "permanent": false
-  },
-  {
-   "source": "/les-essais/readers/",
-   "destination": "/les-essais/",
-   "permanent": false
-  },
-  {
-   "source": "/les-essais/readers/index.html",
-   "destination": "/les-essais/",
-   "permanent": false
-  },
-  {
-   "source": "/p/1-776-jelly-beans-explain-the-is-this-it-feeling",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/1-776-jelly-beans-explain-the-is-this-it-feeling",
-   "permanent": true
-  },
-  {
-   "source": "/p/10m-would-you-jump",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/10m-would-you-jump",
-   "permanent": true
-  },
-  {
-   "source": "/p/a-field-manual-for-self-authorization",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/a-field-manual-for-self-authorization",
-   "permanent": true
-  },
-  {
-   "source": "/p/a-quarter-of-the-year-is-already-gone",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/a-quarter-of-the-year-is-already-gone",
-   "permanent": true
-  },
-  {
-   "source": "/p/advice-paradox-cant-follow-wisdom",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-advice-paradox-why-we-can-t-follow-our-own-wisdom",
-   "permanent": true
-  },
-  {
-   "source": "/p/after-choose-me",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/after-choose-me",
-   "permanent": true
-  },
-  {
-   "source": "/p/ai-vs-creativity",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-creativity-crisis",
-   "permanent": true
-  },
-  {
-   "source": "/p/an-identity-worth-keeping-is-one-the-past-cannot-prove",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/an-identity-worth-keeping-is-one-the-past-cannot-prove",
-   "permanent": true
-  },
-  {
-   "source": "/p/are-you-missaligned",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/dear-america-i-m-breaking-up-with-you",
-   "permanent": true
-  },
-  {
-   "source": "/p/before-you-make-another-resolution",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/before-you-make-another-resolution",
-   "permanent": true
-  },
-  {
-   "source": "/p/being-stuck",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-illusion-of-being-stuck",
-   "permanent": true
-  },
-  {
-   "source": "/p/can-you-let-go",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/can-you-let-go",
-   "permanent": true
-  },
-  {
-   "source": "/p/colombian-lessons",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/what-three-months-in-colombia-taught-me-about-life",
-   "permanent": true
-  },
-  {
-   "source": "/p/comfort-has-a-cost-and-its-currency-is-regret",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/comfort-has-a-cost-and-its-currency-is-regret",
-   "permanent": true
-  },
-  {
-   "source": "/p/confidence-not-gift-skill",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/confidence-it-s-not-a-gift-it-s-a-skill",
-   "permanent": true
-  },
-  {
-   "source": "/p/creativity",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/from-business-mindset-to-creativity",
-   "permanent": true
-  },
-  {
-   "source": "/p/day-robot-helped-heal-37-years-emotional-pain",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-day-a-robot-helped-me-heal-37-years-of-emotional-pain",
-   "permanent": true
-  },
-  {
-   "source": "/p/decluttering",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/decluttering",
-   "permanent": true
-  },
-  {
-   "source": "/p/defiance",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/defiance",
-   "permanent": true
-  },
-  {
-   "source": "/p/desire-paths",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/desire-paths",
-   "permanent": true
-  },
-  {
-   "source": "/p/don-t-be-unique",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/being-unique-is-overrated-why-you-should-just-conform",
-   "permanent": true
-  },
-  {
-   "source": "/p/don-t-trust-the-new-year-feeling",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/don-t-trust-the-new-year-feeling",
-   "permanent": true
-  },
-  {
-   "source": "/p/education",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/school-is-dead-embrace-modern-education-instead",
-   "permanent": true
-  },
-  {
-   "source": "/p/finding-your-ikigai",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/finding-your-ikigai",
-   "permanent": true
-  },
-  {
-   "source": "/p/finishing-the-day-like-a-high-performer",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/finishing-the-day-like-a-high-performer",
-   "permanent": true
-  },
-  {
-   "source": "/p/follow-what-you-hate",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/why-follow-your-passion-is-the-worst-advice-you-ll-ever-get",
-   "permanent": true
-  },
-  {
-   "source": "/p/forget-perfection-just-don-t-disappear",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/forget-perfection-just-don-t-disappear",
-   "permanent": true
-  },
-  {
-   "source": "/p/fuck-it",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/f-ck-it",
-   "permanent": true
-  },
-  {
-   "source": "/p/give-me-eight-and-a-half-minutes-and-i-ll-show-you-why-you-re-still-living-beneath-your-potential-an",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/this-is-why-you-re-still-choosing-misery-over-the-life-you-know-you-deserve",
-   "permanent": true
-  },
-  {
-   "source": "/p/how-thinking-backwards-can-change-your-life",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/how-thinking-backwards-can-change-your-life",
-   "permanent": true
-  },
-  {
-   "source": "/p/how-to-become-unbreakable",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/how-to-become-unbreakable",
-   "permanent": true
-  },
-  {
-   "source": "/p/how-to-become-unf-ckwithable",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/how-to-become-unf-ckwithable",
-   "permanent": true
-  },
-  {
-   "source": "/p/how-to-become-unrecognizable-in-180-days",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/how-to-become-unrecognizable-in-180-days",
-   "permanent": true
-  },
-  {
-   "source": "/p/how-to-never-get-triggered-at-work-and-actually-enjoy-your-job",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/how-to-never-get-triggered-at-work-and-actually-enjoy-your-job",
-   "permanent": true
-  },
-  {
-   "source": "/p/how-to-say-no-without-feeling-like-an-asshole",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/how-to-say-no-without-feeling-like-an-asshole",
-   "permanent": true
-  },
-  {
-   "source": "/p/how-to-stop-being-a-doormat-and-start-living-for-yourself",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/how-to-stop-being-a-doormat-and-start-living-for-yourself",
-   "permanent": true
-  },
-  {
-   "source": "/p/how-to-stop-wasting-your-life-overthinking-every-tiny-decision",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/how-to-stop-wasting-your-life-overthinking-every-tiny-decision",
-   "permanent": true
-  },
-  {
-   "source": "/p/how-to-tell-if-you-re-about-to-make-a-bad-decision",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/how-to-tell-if-you-re-about-to-make-a-bad-decision",
-   "permanent": true
-  },
-  {
-   "source": "/p/how-to-win-arguments-without-losing-your-mind",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/how-to-win-arguments-without-losing-your-mind",
-   "permanent": true
-  },
-  {
-   "source": "/p/i-caught-myself",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/i-caught-myself",
-   "permanent": true
-  },
-  {
-   "source": "/p/i-don-t-watch-sports",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/why-watching-sports-is-a-waste-of-time",
-   "permanent": true
-  },
-  {
-   "source": "/p/i-duplicated-my-brain",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/i-duplicated-my-brain",
-   "permanent": true
-  },
-  {
-   "source": "/p/i-know-your-dark-secret",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/i-know-your-dark-secret",
-   "permanent": true
-  },
-  {
-   "source": "/p/i-ll-keep-it-a-secret",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/i-ll-keep-it-a-secret",
-   "permanent": true
-  },
-  {
-   "source": "/p/i-m-37-emotionally-immature-and-the-road-didn-t-fix-it",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/i-m-37-emotionally-immature-and-the-road-didn-t-fix-it",
-   "permanent": true
-  },
-  {
-   "source": "/p/i-spent-2-years-understanding-my-brain-it-wasn-t-enough",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/i-spent-2-years-understanding-my-brain-it-wasn-t-enough",
-   "permanent": true
-  },
-  {
-   "source": "/p/i-tried-being-a-good-boy-it-didn-t-end-well",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/i-tried-being-a-good-boy-it-didn-t-end-well",
-   "permanent": true
-  },
-  {
-   "source": "/p/if-i-had-a-son",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/if-i-had-a-son",
-   "permanent": true
-  },
-  {
-   "source": "/p/intuition",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/trust-your-gut-because-sometimes-your-brain-is-full-of-sh-t",
-   "permanent": true
-  },
-  {
-   "source": "/p/killing-linear-time",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/killing-linear-time",
-   "permanent": true
-  },
-  {
-   "source": "/p/killing-the-7-day-week",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/killing-the-7-day-week",
-   "permanent": true
-  },
-  {
-   "source": "/p/killing-your-personality",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/killing-your-personality",
-   "permanent": true
-  },
-  {
-   "source": "/p/know-less",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/know-less",
-   "permanent": true
-  },
-  {
-   "source": "/p/learn-anything-fast",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/how-to-learn-anything-fast",
-   "permanent": true
-  },
-  {
-   "source": "/p/let-s-have-a-chat-real-quick",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/let-s-have-a-chat-real-quick",
-   "permanent": true
-  },
-  {
-   "source": "/p/making-a-million-dollars-writing-online",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/my-plan-to-make-a-million-dollars-writing-online",
-   "permanent": true
-  },
-  {
-   "source": "/p/moving-new-emotional-home-inspired-conor-mcgregor",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/moving-to-a-new-emotional-home-inspired-by-conor-mcgregor",
-   "permanent": true
-  },
-  {
-   "source": "/p/new-stop-ending-your-day-like-a-jackass",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/stop-ending-your-day-like-a-jackass",
-   "permanent": true
-  },
-  {
-   "source": "/p/observant-living",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-quietest-in-the-room",
-   "permanent": true
-  },
-  {
-   "source": "/p/one-lesson-i-d-forgotten-i-wrote",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/one-lesson-i-d-forgotten-i-wrote",
-   "permanent": true
-  },
-  {
-   "source": "/p/optimizing-your-life-away",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/optimizing-your-life-away",
-   "permanent": true
-  },
-  {
-   "source": "/p/overthinking",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/lost-in-thoughts",
-   "permanent": true
-  },
-  {
-   "source": "/p/problem-solving",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/why-you-should-forget-everything-you-know-about-problem-solving",
-   "permanent": true
-  },
-  {
-   "source": "/p/real",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/is-this-real",
-   "permanent": true
-  },
-  {
-   "source": "/p/reflections-on-the-october-experience",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/reflections-on-the-october-experience",
-   "permanent": true
-  },
-  {
-   "source": "/p/rsvp-to-my-eulogy",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/rsvp-to-my-eulogy",
-   "permanent": true
-  },
-  {
-   "source": "/p/saying-yes-to-money-is-costing-you-money",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/saying-yes-to-money-is-costing-you-money",
-   "permanent": true
-  },
-  {
-   "source": "/p/scar-tissue",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/scar-tissue",
-   "permanent": true
-  },
-  {
-   "source": "/p/selfish-saturday",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/selfish-saturday",
-   "permanent": true
-  },
-  {
-   "source": "/p/shaping-reality-how-emotions-build-our-personalities",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/shaping-reality-how-emotions-build-our-personalities",
-   "permanent": true
-  },
-  {
-   "source": "/p/staying-calm-in-stressful-situations-6-proven-techniques",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/staying-calm-in-stressful-situations-6-proven-techniques",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-anti-guru-curiosity-gap",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-anti-guru-curiosity-gap",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-art-of-camouflaging-through-achievement",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-art-of-camouflaging-through-achievement",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-counterintuitive-law-of-success-focus-on-what-you-hate",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-counterintuitive-law-of-success-focus-on-what-you-hate",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-fastest-way-to-improve-is-closer-to-burnout-than-you-think",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-fastest-way-to-improve-is-closer-to-burnout-than-you-think",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-game-of-life",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/life-is-a-game",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-gift-of-limits",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-gift-of-limits",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-happiness-equation",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-flawed-equation-of-happiness-and-how-to-fix-it",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-hidden-messages-in-everyday-friction",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-hidden-messages-in-everyday-friction",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-neuroscience-of-i-don-t-feel-like-it",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-neuroscience-of-i-don-t-feel-like-it",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-one-word-that-turns-bad-luck-into-gold",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-one-word-that-turns-bad-luck-into-gold",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-paycheck-era-is-dying",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-paycheck-era-is-dying",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-prison-you-build-while-trying-to-prove-you-belong",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-prison-you-build-while-trying-to-prove-you-belong",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-problem-you-can-t-solve-because-it-has-no-solution",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-problem-you-can-t-solve-because-it-has-no-solution",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-procrastination-that-keeps-you-up-at-2-am",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-procrastination-that-keeps-you-up-at-2-am",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-smallest-lever",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-smallest-lever",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-undefeated-life",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-undefeated-life",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-weekend-that-didn-t-feel-like-a-weekend",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-weekend-that-didn-t-feel-like-a-weekend",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-window-you-never-open-at-the-right-time",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-window-you-never-open-at-the-right-time",
-   "permanent": true
-  },
-  {
-   "source": "/p/the-words-that-write-your-life",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/the-words-that-write-your-life",
-   "permanent": true
-  },
-  {
-   "source": "/p/think-sharper-decide-faster-stress-less",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/think-sharper-decide-faster-stress-less",
-   "permanent": true
-  },
-  {
-   "source": "/p/this-might-explain-why-you-still-feel-stuck",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/this-might-explain-why-you-still-feel-stuck",
-   "permanent": true
-  },
-  {
-   "source": "/p/unused-potential-does-not-carry-over-when-you-die-it-may-be-time-to-use-it",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/unused-potential-does-not-carry-over-when-you-die-it-may-be-time-to-use-it",
-   "permanent": true
-  },
-  {
-   "source": "/p/we-can-fix-this",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/we-can-fix-this",
-   "permanent": true
-  },
-  {
-   "source": "/p/we-re-starting-early",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/we-re-starting-early",
-   "permanent": true
-  },
-  {
-   "source": "/p/what-if-your-personality-started-as-a-decision",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/what-if-your-personality-started-as-a-decision",
-   "permanent": true
-  },
-  {
-   "source": "/p/what-if-your-problem-isn-t-the-problem",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/what-if-your-problem-isn-t-the-problem",
-   "permanent": true
-  },
-  {
-   "source": "/p/when-the-words-you-trust-betray-you",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/when-the-words-you-trust-betray-you",
-   "permanent": true
-  },
-  {
-   "source": "/p/why-dumb-people-outsmart-you-and-steal-your-success",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/why-dumb-people-outsmart-you-and-steal-your-success",
-   "permanent": true
-  },
-  {
-   "source": "/p/why-high-iq-people-live-in-mental-poverty",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/why-high-iq-people-live-in-mental-poverty",
-   "permanent": true
-  },
-  {
-   "source": "/p/why-laziness-is-a-superpower",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/why-laziness-is-a-superpower",
-   "permanent": true
-  },
-  {
-   "source": "/p/why-naps-don-t-rest-smart-people",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/why-naps-don-t-rest-smart-people",
-   "permanent": true
-  },
-  {
-   "source": "/p/why-they-ll-never-get-you-and-why-that-s-okay",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/why-they-ll-never-get-you-and-why-that-s-okay",
-   "permanent": true
-  },
-  {
-   "source": "/p/why-you-can-name-every-pattern-and-still-wake-up-trapped-in-them",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/why-you-can-name-every-pattern-and-still-wake-up-trapped-in-them",
-   "permanent": true
-  },
-  {
-   "source": "/p/why-you-know-what-to-do-and-still-don-t-do-it",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/why-you-know-what-to-do-and-still-don-t-do-it",
-   "permanent": true
-  },
-  {
-   "source": "/p/why-you-never-hit-your-own-deadlines-and-how-to-fix-it",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/why-you-never-hit-your-own-deadlines-and-how-to-fix-it",
-   "permanent": true
-  },
-  {
-   "source": "/p/you-are-not-a-noun",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/you-are-not-a-noun",
-   "permanent": true
-  },
-  {
-   "source": "/p/you-don-t-owe-your-potential-anything",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/you-don-t-owe-your-potential-anything-2",
-   "permanent": true
-  },
-  {
-   "source": "/p/you-don-t-owe-your-potential-anything-0909",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/you-don-t-owe-your-potential-anything-2",
-   "permanent": true
-  },
-  {
-   "source": "/p/you-have-3-brains-and-2-of-them-don-t-speak-english",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/you-have-3-brains-and-2-of-them-don-t-speak-english",
-   "permanent": true
-  },
-  {
-   "source": "/p/you-have-the-most-powerful-data-on-earth",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/you-have-the-most-powerful-data-on-earth",
-   "permanent": true
-  },
-  {
-   "source": "/p/you-re-asking-the-right-questions-in-the-wrong-order",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/you-re-asking-the-right-questions-in-the-wrong-order",
-   "permanent": true
-  },
-  {
-   "source": "/p/you-weren-t-supposed-to-buy-anything",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/you-weren-t-supposed-to-buy-anything-2",
-   "permanent": true
-  },
-  {
-   "source": "/p/you-weren-t-supposed-to-buy-anything-4dea",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/you-weren-t-supposed-to-buy-anything-2",
-   "permanent": true
-  },
-  {
-   "source": "/p/your-intelligence-is-getting-cheaper",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/your-intelligence-is-getting-cheaper",
-   "permanent": true
-  },
-  {
-   "source": "/p/your-life-won-t-change-until-the-ideas-are-yours",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/your-life-won-t-change-until-the-ideas-are-yours",
-   "permanent": true
-  },
-  {
-   "source": "/p/your-thinking-is-atrophying-here-s-what-i-m-doing-about-it",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://thesecondlife.eden.so/newsletter/your-thinking-is-atrophying-here-s-what-i-m-doing-about-it",
-   "permanent": true
-  },
-  {
-   "source": "/p/:slug*",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://me.benoitmalige.com/library",
-   "permanent": true
-  },
-  {
-   "source": "/archive",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://me.benoitmalige.com/library",
-   "permanent": true
-  },
-  {
-   "source": "/posts",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "https://me.benoitmalige.com/library",
-   "permanent": true
-  },
-  {
-   "source": "/subscribe",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/upgrade",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/login",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "/",
-   "permanent": false
-  }
- ],
- "rewrites": [
-  {
-   "source": "/robots.txt",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "/home/robots.txt"
-  },
-  {
-   "source": "/sitemap.xml",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "/home/sitemap.xml"
-  },
-  {
-   "source": "/",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "/home/"
-  },
-  {
-   "source": "/about",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "/home/about/"
-  },
-  {
-   "source": "/about/",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "/home/about/"
-  },
-  {
-   "source": "/img/:f*",
-   "has": [
-    {
-     "type": "host",
-     "value": "(www\\.)?benoitmalige\\.com"
-    }
-   ],
-   "destination": "/home/img/:f*"
-  },
-  {
-   "source": "/",
-   "has": [
-    {
-     "type": "host",
-     "value": "me\\.benoitmalige\\.com"
-    }
-   ],
-   "destination": "/proximity/"
-  },
-  {
-   "source": "/robots.txt",
-   "has": [
-    {
-     "type": "host",
-     "value": "me\\.benoitmalige\\.com"
-    }
-   ],
-   "destination": "/me-seo/robots.txt"
-  },
-  {
-   "source": "/sitemap.xml",
-   "has": [
-    {
-     "type": "host",
-     "value": "me\\.benoitmalige\\.com"
-    }
-   ],
-   "destination": "/me-seo/sitemap.xml"
-  },
-  {
-   "source": "/",
-   "destination": "/proximity/"
-  },
-  {
-   "source": "/robots.txt",
-   "destination": "/me-seo/robots.txt"
-  },
-  {
-   "source": "/sitemap.xml",
-   "destination": "/me-seo/sitemap.xml"
-  }
- ]
+  "redirects": [
+    {
+      "source": "/ig/",
+      "destination": "/ig",
+      "permanent": false
+    },
+    {
+      "source": "/les-essais/readers",
+      "destination": "/les-essais/",
+      "permanent": false
+    },
+    {
+      "source": "/les-essais/readers/",
+      "destination": "/les-essais/",
+      "permanent": false
+    },
+    {
+      "source": "/les-essais/readers/index.html",
+      "destination": "/les-essais/",
+      "permanent": false
+    },
+    {
+      "source": "/p/1-776-jelly-beans-explain-the-is-this-it-feeling",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/1-776-jelly-beans-explain-the-is-this-it-feeling",
+      "permanent": true
+    },
+    {
+      "source": "/p/10m-would-you-jump",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/10m-would-you-jump",
+      "permanent": true
+    },
+    {
+      "source": "/p/a-field-manual-for-self-authorization",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/a-field-manual-for-self-authorization",
+      "permanent": true
+    },
+    {
+      "source": "/p/a-quarter-of-the-year-is-already-gone",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/a-quarter-of-the-year-is-already-gone",
+      "permanent": true
+    },
+    {
+      "source": "/p/advice-paradox-cant-follow-wisdom",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-advice-paradox-why-we-can-t-follow-our-own-wisdom",
+      "permanent": true
+    },
+    {
+      "source": "/p/after-choose-me",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/after-choose-me",
+      "permanent": true
+    },
+    {
+      "source": "/p/ai-vs-creativity",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-creativity-crisis",
+      "permanent": true
+    },
+    {
+      "source": "/p/an-identity-worth-keeping-is-one-the-past-cannot-prove",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/an-identity-worth-keeping-is-one-the-past-cannot-prove",
+      "permanent": true
+    },
+    {
+      "source": "/p/are-you-missaligned",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/dear-america-i-m-breaking-up-with-you",
+      "permanent": true
+    },
+    {
+      "source": "/p/before-you-make-another-resolution",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/before-you-make-another-resolution",
+      "permanent": true
+    },
+    {
+      "source": "/p/being-stuck",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-illusion-of-being-stuck",
+      "permanent": true
+    },
+    {
+      "source": "/p/can-you-let-go",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/can-you-let-go",
+      "permanent": true
+    },
+    {
+      "source": "/p/colombian-lessons",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/what-three-months-in-colombia-taught-me-about-life",
+      "permanent": true
+    },
+    {
+      "source": "/p/comfort-has-a-cost-and-its-currency-is-regret",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/comfort-has-a-cost-and-its-currency-is-regret",
+      "permanent": true
+    },
+    {
+      "source": "/p/confidence-not-gift-skill",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/confidence-it-s-not-a-gift-it-s-a-skill",
+      "permanent": true
+    },
+    {
+      "source": "/p/creativity",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/from-business-mindset-to-creativity",
+      "permanent": true
+    },
+    {
+      "source": "/p/day-robot-helped-heal-37-years-emotional-pain",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-day-a-robot-helped-me-heal-37-years-of-emotional-pain",
+      "permanent": true
+    },
+    {
+      "source": "/p/decluttering",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/decluttering",
+      "permanent": true
+    },
+    {
+      "source": "/p/defiance",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/defiance",
+      "permanent": true
+    },
+    {
+      "source": "/p/desire-paths",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/desire-paths",
+      "permanent": true
+    },
+    {
+      "source": "/p/don-t-be-unique",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/being-unique-is-overrated-why-you-should-just-conform",
+      "permanent": true
+    },
+    {
+      "source": "/p/don-t-trust-the-new-year-feeling",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/don-t-trust-the-new-year-feeling",
+      "permanent": true
+    },
+    {
+      "source": "/p/education",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/school-is-dead-embrace-modern-education-instead",
+      "permanent": true
+    },
+    {
+      "source": "/p/finding-your-ikigai",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/finding-your-ikigai",
+      "permanent": true
+    },
+    {
+      "source": "/p/finishing-the-day-like-a-high-performer",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/finishing-the-day-like-a-high-performer",
+      "permanent": true
+    },
+    {
+      "source": "/p/follow-what-you-hate",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/why-follow-your-passion-is-the-worst-advice-you-ll-ever-get",
+      "permanent": true
+    },
+    {
+      "source": "/p/forget-perfection-just-don-t-disappear",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/forget-perfection-just-don-t-disappear",
+      "permanent": true
+    },
+    {
+      "source": "/p/fuck-it",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/f-ck-it",
+      "permanent": true
+    },
+    {
+      "source": "/p/give-me-eight-and-a-half-minutes-and-i-ll-show-you-why-you-re-still-living-beneath-your-potential-an",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/this-is-why-you-re-still-choosing-misery-over-the-life-you-know-you-deserve",
+      "permanent": true
+    },
+    {
+      "source": "/p/how-thinking-backwards-can-change-your-life",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/how-thinking-backwards-can-change-your-life",
+      "permanent": true
+    },
+    {
+      "source": "/p/how-to-become-unbreakable",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/how-to-become-unbreakable",
+      "permanent": true
+    },
+    {
+      "source": "/p/how-to-become-unf-ckwithable",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/how-to-become-unf-ckwithable",
+      "permanent": true
+    },
+    {
+      "source": "/p/how-to-become-unrecognizable-in-180-days",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/how-to-become-unrecognizable-in-180-days",
+      "permanent": true
+    },
+    {
+      "source": "/p/how-to-never-get-triggered-at-work-and-actually-enjoy-your-job",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/how-to-never-get-triggered-at-work-and-actually-enjoy-your-job",
+      "permanent": true
+    },
+    {
+      "source": "/p/how-to-say-no-without-feeling-like-an-asshole",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/how-to-say-no-without-feeling-like-an-asshole",
+      "permanent": true
+    },
+    {
+      "source": "/p/how-to-stop-being-a-doormat-and-start-living-for-yourself",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/how-to-stop-being-a-doormat-and-start-living-for-yourself",
+      "permanent": true
+    },
+    {
+      "source": "/p/how-to-stop-wasting-your-life-overthinking-every-tiny-decision",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/how-to-stop-wasting-your-life-overthinking-every-tiny-decision",
+      "permanent": true
+    },
+    {
+      "source": "/p/how-to-tell-if-you-re-about-to-make-a-bad-decision",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/how-to-tell-if-you-re-about-to-make-a-bad-decision",
+      "permanent": true
+    },
+    {
+      "source": "/p/how-to-win-arguments-without-losing-your-mind",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/how-to-win-arguments-without-losing-your-mind",
+      "permanent": true
+    },
+    {
+      "source": "/p/i-caught-myself",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/i-caught-myself",
+      "permanent": true
+    },
+    {
+      "source": "/p/i-don-t-watch-sports",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/why-watching-sports-is-a-waste-of-time",
+      "permanent": true
+    },
+    {
+      "source": "/p/i-duplicated-my-brain",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/i-duplicated-my-brain",
+      "permanent": true
+    },
+    {
+      "source": "/p/i-know-your-dark-secret",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/i-know-your-dark-secret",
+      "permanent": true
+    },
+    {
+      "source": "/p/i-ll-keep-it-a-secret",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/i-ll-keep-it-a-secret",
+      "permanent": true
+    },
+    {
+      "source": "/p/i-m-37-emotionally-immature-and-the-road-didn-t-fix-it",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/i-m-37-emotionally-immature-and-the-road-didn-t-fix-it",
+      "permanent": true
+    },
+    {
+      "source": "/p/i-spent-2-years-understanding-my-brain-it-wasn-t-enough",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/i-spent-2-years-understanding-my-brain-it-wasn-t-enough",
+      "permanent": true
+    },
+    {
+      "source": "/p/i-tried-being-a-good-boy-it-didn-t-end-well",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/i-tried-being-a-good-boy-it-didn-t-end-well",
+      "permanent": true
+    },
+    {
+      "source": "/p/if-i-had-a-son",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/if-i-had-a-son",
+      "permanent": true
+    },
+    {
+      "source": "/p/intuition",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/trust-your-gut-because-sometimes-your-brain-is-full-of-sh-t",
+      "permanent": true
+    },
+    {
+      "source": "/p/killing-linear-time",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/killing-linear-time",
+      "permanent": true
+    },
+    {
+      "source": "/p/killing-the-7-day-week",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/killing-the-7-day-week",
+      "permanent": true
+    },
+    {
+      "source": "/p/killing-your-personality",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/killing-your-personality",
+      "permanent": true
+    },
+    {
+      "source": "/p/know-less",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/know-less",
+      "permanent": true
+    },
+    {
+      "source": "/p/learn-anything-fast",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/how-to-learn-anything-fast",
+      "permanent": true
+    },
+    {
+      "source": "/p/let-s-have-a-chat-real-quick",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/let-s-have-a-chat-real-quick",
+      "permanent": true
+    },
+    {
+      "source": "/p/making-a-million-dollars-writing-online",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/my-plan-to-make-a-million-dollars-writing-online",
+      "permanent": true
+    },
+    {
+      "source": "/p/moving-new-emotional-home-inspired-conor-mcgregor",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/moving-to-a-new-emotional-home-inspired-by-conor-mcgregor",
+      "permanent": true
+    },
+    {
+      "source": "/p/new-stop-ending-your-day-like-a-jackass",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/stop-ending-your-day-like-a-jackass",
+      "permanent": true
+    },
+    {
+      "source": "/p/observant-living",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-quietest-in-the-room",
+      "permanent": true
+    },
+    {
+      "source": "/p/one-lesson-i-d-forgotten-i-wrote",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/one-lesson-i-d-forgotten-i-wrote",
+      "permanent": true
+    },
+    {
+      "source": "/p/optimizing-your-life-away",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/optimizing-your-life-away",
+      "permanent": true
+    },
+    {
+      "source": "/p/overthinking",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/lost-in-thoughts",
+      "permanent": true
+    },
+    {
+      "source": "/p/problem-solving",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/why-you-should-forget-everything-you-know-about-problem-solving",
+      "permanent": true
+    },
+    {
+      "source": "/p/real",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/is-this-real",
+      "permanent": true
+    },
+    {
+      "source": "/p/reflections-on-the-october-experience",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/reflections-on-the-october-experience",
+      "permanent": true
+    },
+    {
+      "source": "/p/rsvp-to-my-eulogy",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/rsvp-to-my-eulogy",
+      "permanent": true
+    },
+    {
+      "source": "/p/saying-yes-to-money-is-costing-you-money",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/saying-yes-to-money-is-costing-you-money",
+      "permanent": true
+    },
+    {
+      "source": "/p/scar-tissue",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/scar-tissue",
+      "permanent": true
+    },
+    {
+      "source": "/p/selfish-saturday",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/selfish-saturday",
+      "permanent": true
+    },
+    {
+      "source": "/p/shaping-reality-how-emotions-build-our-personalities",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/shaping-reality-how-emotions-build-our-personalities",
+      "permanent": true
+    },
+    {
+      "source": "/p/staying-calm-in-stressful-situations-6-proven-techniques",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/staying-calm-in-stressful-situations-6-proven-techniques",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-anti-guru-curiosity-gap",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-anti-guru-curiosity-gap",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-art-of-camouflaging-through-achievement",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-art-of-camouflaging-through-achievement",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-counterintuitive-law-of-success-focus-on-what-you-hate",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-counterintuitive-law-of-success-focus-on-what-you-hate",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-fastest-way-to-improve-is-closer-to-burnout-than-you-think",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-fastest-way-to-improve-is-closer-to-burnout-than-you-think",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-game-of-life",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/life-is-a-game",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-gift-of-limits",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-gift-of-limits",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-happiness-equation",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-flawed-equation-of-happiness-and-how-to-fix-it",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-hidden-messages-in-everyday-friction",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-hidden-messages-in-everyday-friction",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-neuroscience-of-i-don-t-feel-like-it",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-neuroscience-of-i-don-t-feel-like-it",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-one-word-that-turns-bad-luck-into-gold",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-one-word-that-turns-bad-luck-into-gold",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-paycheck-era-is-dying",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-paycheck-era-is-dying",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-prison-you-build-while-trying-to-prove-you-belong",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-prison-you-build-while-trying-to-prove-you-belong",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-problem-you-can-t-solve-because-it-has-no-solution",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-problem-you-can-t-solve-because-it-has-no-solution",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-procrastination-that-keeps-you-up-at-2-am",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-procrastination-that-keeps-you-up-at-2-am",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-smallest-lever",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-smallest-lever",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-undefeated-life",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-undefeated-life",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-weekend-that-didn-t-feel-like-a-weekend",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-weekend-that-didn-t-feel-like-a-weekend",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-window-you-never-open-at-the-right-time",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-window-you-never-open-at-the-right-time",
+      "permanent": true
+    },
+    {
+      "source": "/p/the-words-that-write-your-life",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/the-words-that-write-your-life",
+      "permanent": true
+    },
+    {
+      "source": "/p/think-sharper-decide-faster-stress-less",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/think-sharper-decide-faster-stress-less",
+      "permanent": true
+    },
+    {
+      "source": "/p/this-might-explain-why-you-still-feel-stuck",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/this-might-explain-why-you-still-feel-stuck",
+      "permanent": true
+    },
+    {
+      "source": "/p/unused-potential-does-not-carry-over-when-you-die-it-may-be-time-to-use-it",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/unused-potential-does-not-carry-over-when-you-die-it-may-be-time-to-use-it",
+      "permanent": true
+    },
+    {
+      "source": "/p/we-can-fix-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/we-can-fix-this",
+      "permanent": true
+    },
+    {
+      "source": "/p/we-re-starting-early",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/we-re-starting-early",
+      "permanent": true
+    },
+    {
+      "source": "/p/what-if-your-personality-started-as-a-decision",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/what-if-your-personality-started-as-a-decision",
+      "permanent": true
+    },
+    {
+      "source": "/p/what-if-your-problem-isn-t-the-problem",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/what-if-your-problem-isn-t-the-problem",
+      "permanent": true
+    },
+    {
+      "source": "/p/when-the-words-you-trust-betray-you",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/when-the-words-you-trust-betray-you",
+      "permanent": true
+    },
+    {
+      "source": "/p/why-dumb-people-outsmart-you-and-steal-your-success",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/why-dumb-people-outsmart-you-and-steal-your-success",
+      "permanent": true
+    },
+    {
+      "source": "/p/why-high-iq-people-live-in-mental-poverty",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/why-high-iq-people-live-in-mental-poverty",
+      "permanent": true
+    },
+    {
+      "source": "/p/why-laziness-is-a-superpower",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/why-laziness-is-a-superpower",
+      "permanent": true
+    },
+    {
+      "source": "/p/why-naps-don-t-rest-smart-people",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/why-naps-don-t-rest-smart-people",
+      "permanent": true
+    },
+    {
+      "source": "/p/why-they-ll-never-get-you-and-why-that-s-okay",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/why-they-ll-never-get-you-and-why-that-s-okay",
+      "permanent": true
+    },
+    {
+      "source": "/p/why-you-can-name-every-pattern-and-still-wake-up-trapped-in-them",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/why-you-can-name-every-pattern-and-still-wake-up-trapped-in-them",
+      "permanent": true
+    },
+    {
+      "source": "/p/why-you-know-what-to-do-and-still-don-t-do-it",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/why-you-know-what-to-do-and-still-don-t-do-it",
+      "permanent": true
+    },
+    {
+      "source": "/p/why-you-never-hit-your-own-deadlines-and-how-to-fix-it",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/why-you-never-hit-your-own-deadlines-and-how-to-fix-it",
+      "permanent": true
+    },
+    {
+      "source": "/p/you-are-not-a-noun",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/you-are-not-a-noun",
+      "permanent": true
+    },
+    {
+      "source": "/p/you-don-t-owe-your-potential-anything",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/you-don-t-owe-your-potential-anything-2",
+      "permanent": true
+    },
+    {
+      "source": "/p/you-don-t-owe-your-potential-anything-0909",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/you-don-t-owe-your-potential-anything-2",
+      "permanent": true
+    },
+    {
+      "source": "/p/you-have-3-brains-and-2-of-them-don-t-speak-english",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/you-have-3-brains-and-2-of-them-don-t-speak-english",
+      "permanent": true
+    },
+    {
+      "source": "/p/you-have-the-most-powerful-data-on-earth",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/you-have-the-most-powerful-data-on-earth",
+      "permanent": true
+    },
+    {
+      "source": "/p/you-re-asking-the-right-questions-in-the-wrong-order",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/you-re-asking-the-right-questions-in-the-wrong-order",
+      "permanent": true
+    },
+    {
+      "source": "/p/you-weren-t-supposed-to-buy-anything",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/you-weren-t-supposed-to-buy-anything-2",
+      "permanent": true
+    },
+    {
+      "source": "/p/you-weren-t-supposed-to-buy-anything-4dea",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/you-weren-t-supposed-to-buy-anything-2",
+      "permanent": true
+    },
+    {
+      "source": "/p/your-intelligence-is-getting-cheaper",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/your-intelligence-is-getting-cheaper",
+      "permanent": true
+    },
+    {
+      "source": "/p/your-life-won-t-change-until-the-ideas-are-yours",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/your-life-won-t-change-until-the-ideas-are-yours",
+      "permanent": true
+    },
+    {
+      "source": "/p/your-thinking-is-atrophying-here-s-what-i-m-doing-about-it",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://thesecondlife.eden.so/newsletter/your-thinking-is-atrophying-here-s-what-i-m-doing-about-it",
+      "permanent": true
+    },
+    {
+      "source": "/p/:slug*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://me.benoitmalige.com/library",
+      "permanent": true
+    },
+    {
+      "source": "/archive",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://me.benoitmalige.com/library",
+      "permanent": true
+    },
+    {
+      "source": "/posts",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://me.benoitmalige.com/library",
+      "permanent": true
+    },
+    {
+      "source": "/subscribe",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/upgrade",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/login",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/ig",
+      "destination": "/home/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "/home/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "/home/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "/home/"
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "/home/about/"
+    },
+    {
+      "source": "/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "/home/about/"
+    },
+    {
+      "source": "/img/:f*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "/home/img/:f*"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "me\\.benoitmalige\\.com"
+        }
+      ],
+      "destination": "/proximity/"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "me\\.benoitmalige\\.com"
+        }
+      ],
+      "destination": "/me-seo/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "me\\.benoitmalige\\.com"
+        }
+      ],
+      "destination": "/me-seo/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "destination": "/proximity/"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/me-seo/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/me-seo/sitemap.xml"
+    }
+  ]
 }

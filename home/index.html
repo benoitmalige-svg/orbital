@@ -144,6 +144,9 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
  .prose{max-width:640px}
 }
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","xcudcxad3b");
+(function(){try{var q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign'];k.forEach(function(n){var v=q.get(n);if(v){clarity('set',n,v);try{sessionStorage.setItem(n,v)}catch(_){}}else{try{v=sessionStorage.getItem(n);if(v)clarity('set',n,v)}catch(_){}}});if(location.pathname.indexOf('/ig')===0)clarity('set','entry','instagram-story');}catch(_){}})();</script>
 </head>
 <body>
 <div class="dark">
@@ -273,7 +276,7 @@ document.getElementById('join').addEventListener('submit',function(e){
   b.disabled=true;b.textContent='…';
   fetch('https://me.benoitmalige.com/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,company:f.company.value,source:'newsletter'})})
   .then(function(r){return r.json()}).then(function(d){
-    if(d.ok){f.style.display='none';n.textContent="You're in · Your first letter is on its way";}
+    if(d.ok){try{clarity('event','newsletter_signup')}catch(_){}f.style.display='none';n.textContent="You're in · Your first letter is on its way";}
     else{b.disabled=false;b.textContent='Read my letters';n.textContent='Something went wrong · Try again';}
   }).catch(function(){b.disabled=false;b.textContent='Read my letters';n.textContent='Something went wrong · Try again';});
 });
@@ -285,6 +288,33 @@ document.querySelectorAll('svg.prox').forEach(function(svg){
   h+='<circle cx="'+c+'" cy="'+c+'" r="1.3" fill="currentColor"/><circle cx="'+(c+rr*Math.cos(ang)).toFixed(2)+'" cy="'+(c+rr*Math.sin(ang)).toFixed(2)+'" r="1.9" fill="currentColor"/>';
   svg.innerHTML=h;
 });
+</script>
+<script>
+/* Click tracking: one listener, no markup changes. Events show in Clarity (Filters > Custom events). */
+(function(){
+  var map=[
+    ['identity-tax.benoitmalige.com','click_identity_tax_sample'],
+    ['eden.so/checkout/the-identity-tax','click_identity_tax_buy'],
+    ['book.benoitmalige.com','click_unfck_your_thinking'],
+    ['gap.benoitmalige.com','click_protocol_video'],
+    ['60days.benoitmalige.com','click_protocol_page'],
+    ['/les-essais','click_les_essais'],
+    ['eden.so/call/private-conversation','click_quickie'],
+    ['/advisory','click_private_advisory'],
+    ['eden.so/newsletter/','click_letter'],
+    ['/library','click_library'],
+    ['instagram.com','click_social'],['linkedin.com','click_social'],['youtube.com','click_social']
+  ];
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.href,name=null;
+    for(var i=0;i<map.length;i++){if(h.indexOf(map[i][0])>-1){name=map[i][1];break;}}
+    try{
+      if(name)clarity('event',name);
+      if(h.indexOf('eden.so')>-1)clarity('event','outbound_eden');
+    }catch(_){}
+  },true);
+})();
 </script>
 </body>
 </html>
