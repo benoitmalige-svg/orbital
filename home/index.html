@@ -88,6 +88,21 @@ form.join button{background:#F2F0EB;color:#111;border:0;padding:0 18px;font:500 
 .kindrow{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .kindrow .kind{margin:0}
 .prox{display:block;color:#555;flex:none}
+.direct{margin-top:44px}
+.direct-label{color:#555;margin-bottom:12px}
+.direct-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dpanel{display:flex;flex-direction:column;padding:36px 32px 30px;min-height:100%}
+.dpanel .prox.big{width:56px;height:56px;margin-bottom:34px}
+.dpanel .dk{margin-bottom:8px}
+.dpanel h3{font-size:19px;line-height:1.2;font-weight:500;letter-spacing:-.02em;margin:0 0 10px}
+.dpanel p{font-size:14px;line-height:1.55;margin:0 0 28px}
+.dpanel .dcta{margin-top:auto;align-self:flex-start;border-bottom:1px solid transparent;padding-bottom:2px}
+.dpanel.stone{background:#E9E5DD;color:#191919}
+.dpanel.stone .prox{color:#191919}.dpanel.stone .dk{color:#6f6a62}.dpanel.stone p{color:#4a4741}
+.dpanel.ink{background:#111;color:#F1EFE9}
+.dpanel.ink .prox{color:#F1EFE9}.dpanel.ink .dk{color:#8f8c86}.dpanel.ink p{color:#B8B5AE}
+@media(hover:hover){.dpanel:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.dpanel:hover .dcta{border-color:currentColor}}
+@media(max-width:700px){.direct-grid{grid-template-columns:1fr}.dpanel{padding:30px 24px 26px}.dpanel .prox.big{margin-bottom:26px}}
 .media{display:flex;justify-content:flex-end;align-items:center;position:relative}
 .media img{display:block;height:auto}
 .media .video,.media .photo{width:100%;max-width:240px;aspect-ratio:16/9;object-fit:cover}
@@ -215,24 +230,25 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
         </div>
         <div class="media"><img class="photo" src="img/unfck-your-thinking.jpg" alt="Unf*ck Your Thinking by Benoit Malige: the book beside the line 'Your brain wasn't built for the life you want.'" loading="lazy" width="240" height="149"></div>
       </a>
-      <a class="offer" href="https://thesecondlife.eden.so/call/private-conversation">
-        <div class="txt">
-          <div class="kindrow"><span class="kind mono">One-on-one</span><svg class="prox" data-level="2" width="18" height="18" viewBox="0 0 34 34" role="img" aria-label="Proximity 2 of 7"></svg></div>
+    </div>
+    <div class="direct">
+      <div class="direct-label mono">Direct access</div>
+      <div class="direct-grid">
+        <a class="dpanel stone" href="https://thesecondlife.eden.so/call/private-conversation">
+          <svg class="prox big" data-level="2" width="56" height="56" viewBox="0 0 34 34" role="img" aria-label="Proximity 2 of 7"></svg>
+          <span class="dk mono">One-on-one</span>
           <h3>A quickie</h3>
           <p>You bring your questions. I bring my brain. Thirty minutes, no ongoing commitment.</p>
-          <span class="cta mono">Book a time ↗</span>
-        </div>
-        
-      </a>
-      <a class="offer" href="https://me.benoitmalige.com/advisory/">
-        <div class="txt">
-          <div class="kindrow"><span class="kind mono">Private advisory</span><svg class="prox" data-level="1" width="18" height="18" viewBox="0 0 34 34" role="img" aria-label="Proximity 1 of 7"></svg></div>
+          <span class="dcta mono">Book a time ↗</span>
+        </a>
+        <a class="dpanel ink" href="https://me.benoitmalige.com/advisory/">
+          <svg class="prox big" data-level="1" width="56" height="56" viewBox="0 0 34 34" role="img" aria-label="Proximity 1 of 7"></svg>
+          <span class="dk mono">Three seats maximum</span>
           <h3>Private Advisory</h3>
           <p>I keep a small table. It does not fit many, on purpose. An ongoing private advisory relationship with no more than three people at a time.</p>
-          <span class="cta mono">By application ↗</span>
-        </div>
-        
-      </a>
+          <span class="dcta mono">By application ↗</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
