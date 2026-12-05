@@ -41,7 +41,7 @@ nav .links a{margin-left:20px}@media(max-width:560px){nav{flex-direction:column;
 .light nav .links a{color:#555}.light nav .links a:hover{color:#191919}
 .hero{padding:34px 0 60px}
 .portrait{display:block;width:152px;height:152px;border-radius:50%;object-fit:cover;object-position:50% 40%;filter:grayscale(1);margin:0 0 26px}
-.hero h1{font-size:clamp(28px,4.6vw,40px);line-height:1.1;font-weight:500;letter-spacing:-.03em;max-width:20ch}
+.hero h1{font-size:clamp(25px,7.4vw,40px);line-height:1.12;font-weight:500;letter-spacing:-.03em}.hero h1 span{display:block;white-space:nowrap}
 .hero .lede{color:#E6E4DF;font-size:17px;line-height:1.5;margin-top:18px;max-width:40ch}.odd{list-style:none;margin:22px 0 0;padding:0;color:#9a9a9a;font-size:14px;line-height:1.5}.odd li{position:relative;padding-left:20px;margin-bottom:7px}.odd li::before{content:"—";position:absolute;left:0;color:#555}.hero .sub{color:#C4C4C4;font-size:15px;line-height:1.6;margin-top:22px;max-width:48ch}.hero .sub p{margin:0 0 11px}.hero .sub .selfish{color:#F2F0EB;font-weight:600;margin-top:16px}
 form.join{display:flex;margin-top:28px;max-width:460px;border:1px solid #333}
 form.join input[type=email]{flex:1;min-width:0;background:transparent;border:0;color:#F2F0EB;padding:14px 16px;font:15px Geist,Helvetica,Arial,sans-serif}
@@ -72,6 +72,27 @@ form.join button{background:#F2F0EB;color:#111;border:0;padding:0 18px;font:500 
 .entry h3,.made h3{font-size:16px;line-height:1.25;font-weight:500;letter-spacing:-.015em;margin:0 0 4px}
 .entry p,.made p{font-size:14px;line-height:1.45;color:#555}
 .kind{color:#777;margin-bottom:6px}
+.feature{border-top:1px solid #191919;padding-top:18px}
+.feature .q{font-size:19px;line-height:1.25;font-weight:500;letter-spacing:-.02em;margin:0 0 20px;max-width:30ch}
+.feature-book{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:center;margin-bottom:20px}
+.feature-book img{width:104px;height:auto;display:block}
+.feature-book .title{font-size:16px;font-weight:500;color:#191919;margin-bottom:5px}
+.feature-book p{font-size:14px;line-height:1.5;color:#555}
+.send{display:flex;justify-content:space-between;align-items:center;background:#191919;color:#F8F7F4;padding:15px 16px;font-size:14px;font-weight:500;min-height:48px}
+.send:hover{background:#000}
+.send-note{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;color:#555}
+.buy{color:#191919;border-bottom:1px solid #D8D6D1;padding-bottom:2px}
+.offers{margin-top:40px;border-top:1px solid #D8D6D1}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid #D8D6D1}
+.offer h3{font-size:16px;line-height:1.25;font-weight:500;letter-spacing:-.015em;margin:0 0 4px}
+.offer p{font-size:14px;line-height:1.5;color:#555}
+.offer .plate{display:block;margin-top:14px;width:100%;aspect-ratio:3/1;object-fit:cover;object-position:50% 45%;filter:grayscale(1) contrast(1.02)}
+.offer .plate.video{aspect-ratio:16/7;object-position:50% 50%}
+.cta{display:inline-block;margin-top:12px;color:#191919;border-bottom:1px solid #D8D6D1;padding:4px 0 2px}
+.prox{display:block;color:#191919}
+@media(hover:hover){.offer:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.offer:hover .cta{border-color:#191919}}
+@media(max-width:560px){.feature-book{grid-template-columns:84px minmax(0,1fr);gap:16px}.feature-book img{width:84px}.prox{width:28px;height:28px}.offer{gap:12px}}
+
 .arrow{color:#555;padding-left:8px}
 .aside{font-size:14px;line-height:1.5;color:#555;margin-top:10px}
 @media(hover:hover){.entry:hover h3,.made:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.entry:hover .thumb{filter:none}}
@@ -111,7 +132,7 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 <header class="hero">
   <img class="portrait" src="https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Black and white portrait of Benoît Malige" width="152" height="152">
   <div>
-    <h1>I used to like rocks. I still like rocks. I also like patterns.</h1>
+    <h1><span>I used to like rocks.</span> <span>I still like rocks.</span> <span>I also like patterns.</span></h1>
     <div class="sub">
       <p>I spend an unreasonable amount of time investigating the latter.</p>
       <p>Some of my findings become books. Others become personal experiments. I've also revived a 450-year-old literary practice that brings my essays to your doorstep. On actual paper.</p>
@@ -147,8 +168,74 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 
 <div class="light">
 <div class="col">
+<section class="block twocol" id="work">
+  <div><div class="marker mono"><span>02</span></div><h2>Things you might find useful.</h2></div>
+  <div>
+    <div class="feature">
+      <div class="kind mono">My latest book</div>
+      <h3 class="q">How much of your life are you sacrificing just to remain consistent with the person you think you are?</h3>
+      <div class="feature-book">
+        <a href="https://identity-tax.benoitmalige.com/" aria-label="The Identity Tax"><img src="https://identity-tax.benoitmalige.com/img/book-cover.webp" alt="The Identity Tax by Benoît Malige, paperback cover" width="104" height="167" loading="lazy"></a>
+        <div><p class="title">The Identity Tax</p><p>Three years of studying my own behavior, condensed into under 200 pages.</p></div>
+      </div>
+      <a class="send" href="https://identity-tax.benoitmalige.com/">Read the first pages <span aria-hidden="true">→</span></a>
+      <div class="send-note"><span class="mono">Free · In your inbox in a minute</span><a class="buy mono" href="https://thesecondlife.eden.so/checkout/the-identity-tax">Or get the full book ↗</a></div>
+    </div>
+
+    <div class="offers">
+      <a class="offer" href="https://gap.benoitmalige.com/">
+        <div>
+          <div class="kind mono">Practical application</div>
+          <h3>The Double-Entry Protocol</h3>
+          <p>A 60-day process to close the gap between what you know and how you live.</p>
+          <img class="plate video" src="https://i.ytimg.com/vi/CiaUcPeIPDo/hqdefault.jpg" alt="Still from Benoît's 15-minute video introducing the Double-Entry Protocol" loading="lazy">
+          <span class="cta mono">Watch the 15-minute video ↗</span>
+        </div>
+        <svg class="prox" data-level="4" width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="Proximity 4 of 7"></svg>
+      </a>
+      <a class="offer" href="https://me.benoitmalige.com/les-essais/">
+        <div>
+          <div class="kind mono">Printed correspondence</div>
+          <h3>Les Essais</h3>
+          <p>A 450-year-old practice for the lost art of thinking for yourself. Private philosophical correspondence, delivered in print every 30 days. Never published online.</p>
+          <img class="plate" src="https://me.benoitmalige.com/les-essais/les-essais-correspondence.jpg" alt="Les Essais: printed essays, envelopes and annotated pages" loading="lazy">
+          <span class="cta mono">Explore Les Essais ↗</span>
+        </div>
+        <svg class="prox" data-level="3" width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="Proximity 3 of 7"></svg>
+      </a>
+      <a class="offer" href="https://book.benoitmalige.com/">
+        <div>
+          <div class="kind mono">Book</div>
+          <h3>Unf*ck Your Thinking</h3>
+          <p>What happens when understanding life becomes a substitute for living it.</p>
+          <span class="cta mono">Explore the book ↗</span>
+        </div>
+        <svg class="prox" data-level="5" width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="Proximity 5 of 7"></svg>
+      </a>
+      <a class="offer" href="https://thesecondlife.eden.so/call/private-conversation">
+        <div>
+          <div class="kind mono">One-on-one</div>
+          <h3>Private Conversation</h3>
+          <p>You bring your questions. I bring my brain. Thirty minutes, no ongoing commitment.</p>
+          <span class="cta mono">Book a time ↗</span>
+        </div>
+        <svg class="prox" data-level="2" width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="Proximity 2 of 7"></svg>
+      </a>
+      <a class="offer" href="https://me.benoitmalige.com/advisory/">
+        <div>
+          <div class="kind mono">Private advisory</div>
+          <h3>Private Advisory</h3>
+          <p>I keep a small table. It does not fit many, on purpose. An ongoing private advisory relationship with no more than three people at a time.</p>
+          <span class="cta mono">By application ↗</span>
+        </div>
+        <svg class="prox" data-level="1" width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="Proximity 1 of 7"></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="block twocol" id="start">
-  <div><div class="marker mono"><span>02</span></div><h2>A few things to think about.</h2></div>
+  <div><div class="marker mono"><span>03</span></div><h2>A few things to think about.</h2></div>
   <div>
     <div class="list">
       <a class="entry" href="https://thesecondlife.eden.so/newsletter/the-words-that-write-your-life"><img class="thumb" src="https://me.benoitmalige.com/files/archive/2f8e1e8b-3a63-4725-858f-bb0525af7643/Misalignment_Diagnostic__12_.png" alt="Artwork for the letter The words that write your life" loading="lazy" width="112" height="63"><div><h3>The words that write your life</h3><p>How a label like "introvert" stops describing you and starts deciding for you.</p></div><span class="arrow" aria-hidden="true">→</span></a>
@@ -156,19 +243,6 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
       <a class="entry" href="https://thesecondlife.eden.so/newsletter/desire-paths"><img class="thumb" src="https://me.benoitmalige.com/files/archive/662aaf38-3f7c-4c5b-b1f0-40e044a1ea69/Misalignment_Diagnostic__2_.png" alt="Artwork for the letter Desire paths" loading="lazy" width="112" height="63"><div><h3>Desire paths</h3><p>Why I left the life I built in America, and where people actually walk.</p></div><span class="arrow" aria-hidden="true">→</span></a>
     </div>
     <a class="go" href="https://me.benoitmalige.com/library">Explore the library →</a>
-  </div>
-</section>
-
-<section class="block twocol" id="work">
-  <div><div class="marker mono"><span>03</span></div><h2>Things I've made.</h2><p class="aside">My curiosity takes different forms.</p></div>
-  <div class="list">
-    <a class="made" href="https://identity-tax.benoitmalige.com/"><div><div class="kind mono">Book</div><h3>The Identity Tax</h3><p>How to stop paying for a self you never chose.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
-    <a class="made" href="https://book.benoitmalige.com/"><div><div class="kind mono">Book</div><h3>Unf*ck Your Thinking</h3><p>What happens when understanding life becomes a substitute for living it.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
-    <a class="made" href="https://me.benoitmalige.com/les-essais/"><div><div class="kind mono">Printed correspondence</div><h3>Les Essais</h3><p>One question. One month. One envelope. A practice in independent thought, delivered to your doorstep.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
-    <a class="made" href="https://gap.benoitmalige.com/"><div><div class="kind mono">Experiment in behavioral change</div><h3>The Double-Entry Protocol</h3><p>Born out of the frustration of being able to explain my own behavior without being able to change it.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
-    <!-- UNPUBLISHED: show when the advisory offer and application process are ready
-    <a class="made" href="https://me.benoitmalige.com/advisory/"><div><div class="kind mono">Private advisory</div><h3>Private Advisory</h3><p>Access to my judgment when the quality of yours matters most.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
-    -->
   </div>
 </section>
 
@@ -199,6 +273,14 @@ document.getElementById('join').addEventListener('submit',function(e){
     if(d.ok){f.style.display='none';n.textContent="You're in · Your first letter is on its way";}
     else{b.disabled=false;b.textContent='Read my letters';n.textContent='Something went wrong · Try again';}
   }).catch(function(){b.disabled=false;b.textContent='Read my letters';n.textContent='Something went wrong · Try again';});
+});
+
+document.querySelectorAll('svg.prox').forEach(function(svg){
+  var level=+svg.getAttribute('data-level'),c=17,N=7,h='';
+  for(var i=1;i<=N;i++){var r=2.2*i+1.6,on=(i===level);h+='<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="currentColor" stroke-width="'+(on?.9:.45)+'" opacity="'+(on?.95:.25)+'"/>';}
+  var rr=2.2*level+1.6,ang=-.75;
+  h+='<circle cx="'+c+'" cy="'+c+'" r="1.3" fill="currentColor"/><circle cx="'+(c+rr*Math.cos(ang)).toFixed(2)+'" cy="'+(c+rr*Math.sin(ang)).toFixed(2)+'" r="1.9" fill="currentColor"/>';
+  svg.innerHTML=h;
 });
 (function(){
   var stage=document.getElementById('stage');if(!stage)return;
