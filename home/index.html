@@ -148,7 +148,7 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 <body>
 <div class="dark">
 <div class="col">
-<nav><a class="home" href="./">Benoît Malige</a><div class="links mono"><a href="#work">Books</a><a href="https://me.benoitmalige.com/les-essais/">Les Essais</a><a href="#proximity">Experiments</a><a href="https://me.benoitmalige.com/advisory/">Private Advisory</a></div></nav>
+<nav><a class="home" href="./">Benoît Malige</a><div class="links mono"><a href="#work">Books</a><a href="https://me.benoitmalige.com/les-essais/">Les Essais</a><a href="https://me.benoitmalige.com/advisory/">Private Advisory</a></div></nav>
 <header class="hero">
   <img class="portrait" src="https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Black and white portrait of Benoît Malige" width="152" height="152">
   <div>
@@ -166,22 +166,6 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
     <p class="note mono" id="note">Free · Unsubscribe anytime</p>
   </div>
 </header>
-<div class="ptt" id="proximity">
-  <div>
-    <div class="marker mono"><span>01</span></div>
-    <h2>Proximity to Thought</h2>
-    <p>I wanted to visualize the relationship between my work, my time, and the people who engage with it.</p>
-    <p>So I built a small universe.</p>
-    <p>You're free to explore it.</p>
-    <a class="below" href="#start">Otherwise, resources below ↓</a>
-  </div>
-  <div>
-    <a class="figure" href="https://me.benoitmalige.com/" aria-label="Launch Proximity to Thought">
-      <div class="figure-head mono"><span>Fig. 001</span><span>Live</span></div>
-      <div class="stage" id="stage"></div>
-      <div class="figure-foot mono"><span>Closer orbit · greater influence</span><span>↗</span></div>
-    </a>
-  </div>
 </div>
 </div>
 </div>
@@ -189,7 +173,7 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 <div class="light">
 <div class="col">
 <section class="block twocol" id="work">
-  <div><div class="marker mono"><span>02</span></div><h2>Things you might find useful.</h2></div>
+  <div><div class="marker mono"><span>01</span></div><h2>Things you might find useful.</h2></div>
   <div>
     <div class="feature">
       <div class="kind mono">My latest book</div>
@@ -254,7 +238,7 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 </section>
 
 <section class="block twocol" id="start">
-  <div><div class="marker mono"><span>03</span></div><h2>A few things to think about.</h2></div>
+  <div><div class="marker mono"><span>02</span></div><h2>A few things to think about.</h2></div>
   <div>
     <div class="list">
       <a class="entry" href="https://thesecondlife.eden.so/newsletter/the-words-that-write-your-life"><img class="thumb" src="https://me.benoitmalige.com/files/archive/2f8e1e8b-3a63-4725-858f-bb0525af7643/Misalignment_Diagnostic__12_.png" alt="Artwork for the letter The words that write your life" loading="lazy" width="112" height="63"><div><h3>The words that write your life</h3><p>How a label like "introvert" stops describing you and starts deciding for you.</p></div><span class="arrow" aria-hidden="true">→</span></a>
@@ -266,7 +250,7 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 </section>
 
 <section class="block twocol" id="about">
-  <div><div class="marker mono"><span>04</span></div><h2>Who is this guy, anyway?</h2></div>
+  <div><div class="marker mono"><span>03</span></div><h2>Who is this guy, anyway?</h2></div>
   <div class="about">
     <p>I'm Benoît Malige, a French-American author and former entrepreneur.</p>
     <p>In 2011, I left France with one suitcase. I spent the following decade building a real estate business in the United States. By conventional standards, things went remarkably well: more than 550 homes bought, renovated and sold across the country, a partnership in a fund managing $250 million, and an investor network of 30,000 people across 30 cities.</p>
@@ -301,15 +285,6 @@ document.querySelectorAll('svg.prox').forEach(function(svg){
   h+='<circle cx="'+c+'" cy="'+c+'" r="1.3" fill="currentColor"/><circle cx="'+(c+rr*Math.cos(ang)).toFixed(2)+'" cy="'+(c+rr*Math.sin(ang)).toFixed(2)+'" r="1.9" fill="currentColor"/>';
   svg.innerHTML=h;
 });
-(function(){
-  var stage=document.getElementById('stage');if(!stage)return;
-  var VW=760,VH=475,ZOOM=1.2,frame=document.createElement('iframe');
-  frame.title='Proximity to Thought, live preview';frame.setAttribute('aria-hidden','true');frame.setAttribute('tabindex','-1');frame.setAttribute('scrolling','no');
-  frame.style.width=VW+'px';frame.style.height=VH+'px';
-  function fit(){var s=stage.clientWidth/VW*ZOOM,x=(stage.clientWidth-VW*s)/2-stage.clientWidth*.06,y=(stage.clientHeight-VH*s)/2;frame.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';}
-  frame.addEventListener('load',function(){try{var d=frame.contentDocument,st=d.createElement('style');st.textContent='.top,.view-toggle,.about,.hint,.zoom,.intro,.detail,.bottom,#orbitList,.source-study{display:none!important}html,body{cursor:default}';d.head.appendChild(st);}catch(_){}frame.classList.add('ready');});
-  frame.src='/proximity?preview=1';stage.appendChild(frame);fit();addEventListener('resize',fit);
-})();
 </script>
 </body>
 </html>

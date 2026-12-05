@@ -1,0 +1,29 @@
+<!-- Removed from the homepage on 2026-12-05. The Proximity to Thought app itself lives in /proximity/. CSS (.ptt, .figure, .stage) is still in home/index.html. -->
+<div class="ptt" id="proximity">
+  <div>
+    <div class="marker mono"><span>01</span></div>
+    <h2>Proximity to Thought</h2>
+    <p>I wanted to visualize the relationship between my work, my time, and the people who engage with it.</p>
+    <p>So I built a small universe.</p>
+    <p>You're free to explore it.</p>
+    <a class="below" href="#start">Otherwise, resources below ↓</a>
+  </div>
+  <div>
+    <a class="figure" href="https://me.benoitmalige.com/" aria-label="Launch Proximity to Thought">
+      <div class="figure-head mono"><span>Fig. 001</span><span>Live</span></div>
+      <div class="stage" id="stage"></div>
+      <div class="figure-foot mono"><span>Closer orbit · greater influence</span><span>↗</span></div>
+    </a>
+  </div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');if(!stage)return;
+  var VW=760,VH=475,ZOOM=1.2,frame=document.createElement('iframe');
+  frame.title='Proximity to Thought, live preview';frame.setAttribute('aria-hidden','true');frame.setAttribute('tabindex','-1');frame.setAttribute('scrolling','no');
+  frame.style.width=VW+'px';frame.style.height=VH+'px';
+  function fit(){var s=stage.clientWidth/VW*ZOOM,x=(stage.clientWidth-VW*s)/2-stage.clientWidth*.06,y=(stage.clientHeight-VH*s)/2;frame.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';}
+  frame.addEventListener('load',function(){try{var d=frame.contentDocument,st=d.createElement('style');st.textContent='.top,.view-toggle,.about,.hint,.zoom,.intro,.detail,.bottom,#orbitList,.source-study{display:none!important}html,body{cursor:default}';d.head.appendChild(st);}catch(_){}frame.classList.add('ready');});
+  frame.src='/proximity?preview=1';stage.appendChild(frame);fit();addEventListener('resize',fit);
+})();
+</script>
