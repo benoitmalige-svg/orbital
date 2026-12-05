@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://www.benoitmalige.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Benoit Malige">
-<meta property="og:description" content="For brilliant minds and curious souls. Essays by Benoit Malige about the patterns quietly running your life, and the questions that make some of them disappear.">
+<meta property="og:description" content="Benoit Malige investigates the patterns behind identity, success and judgment. Books, personal experiments, and Les Essais, essays delivered on paper.">
 <meta property="og:image" content="https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
@@ -35,14 +35,14 @@ h1,h2,h3,p{margin:0;font-family:inherit}
 .marker::after{content:"";height:1px;background:currentColor;opacity:.25}
 nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
 nav .home{font-size:15px;font-weight:500;letter-spacing:-.01em}
-nav .links a{margin-left:20px}
+nav .links a{margin-left:20px}@media(max-width:560px){nav{flex-direction:column;align-items:flex-start;gap:12px}nav .links a{margin:0 14px 0 0}}
 .dark{background:#111;color:#F2F0EB}
 .dark nav .links a{color:#9a9a9a}.dark nav .links a:hover{color:#F2F0EB}
 .light nav .links a{color:#555}.light nav .links a:hover{color:#191919}
 .hero{padding:34px 0 60px}
 .portrait{display:block;width:124px;height:124px;border-radius:50%;object-fit:cover;object-position:50% 40%;filter:grayscale(1);margin:0 0 26px}
-.hero h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;font-weight:500;letter-spacing:-.03em;max-width:17ch}
-.hero .lede{color:#E6E4DF;font-size:17px;line-height:1.5;margin-top:18px;max-width:40ch}.odd{list-style:none;margin:22px 0 0;padding:0;color:#9a9a9a;font-size:14px;line-height:1.5}.odd li{position:relative;padding-left:20px;margin-bottom:7px}.odd li::before{content:"—";position:absolute;left:0;color:#555}.hero .sub{color:#C4C4C4;font-size:15px;line-height:1.55;margin-top:20px;max-width:46ch}.hero .sub p{margin:0 0 11px}.hero .sub .selfish{color:#F2F0EB;font-weight:600;margin-top:16px}
+.hero h1{font-size:clamp(28px,4.6vw,40px);line-height:1.1;font-weight:500;letter-spacing:-.03em;max-width:20ch}
+.hero .lede{color:#E6E4DF;font-size:17px;line-height:1.5;margin-top:18px;max-width:40ch}.odd{list-style:none;margin:22px 0 0;padding:0;color:#9a9a9a;font-size:14px;line-height:1.5}.odd li{position:relative;padding-left:20px;margin-bottom:7px}.odd li::before{content:"—";position:absolute;left:0;color:#555}.hero .sub{color:#C4C4C4;font-size:15px;line-height:1.6;margin-top:22px;max-width:48ch}.hero .sub p{margin:0 0 11px}.hero .sub .selfish{color:#F2F0EB;font-weight:600;margin-top:16px}
 form.join{display:flex;margin-top:28px;max-width:460px;border:1px solid #333}
 form.join input[type=email]{flex:1;min-width:0;background:transparent;border:0;color:#F2F0EB;padding:14px 16px;font:15px Geist,Helvetica,Arial,sans-serif}
 form.join input::placeholder{color:#777}
@@ -96,26 +96,25 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 <body>
 <div class="dark">
 <div class="col">
-<nav><a class="home" href="./">Benoît Malige</a><div class="links mono"><a href="https://me.benoitmalige.com/library">Library</a><a href="#work">Work</a><a href="about/">About</a></div></nav>
+<nav><a class="home" href="./">Benoît Malige</a><div class="links mono"><a href="#work">Books</a><a href="https://me.benoitmalige.com/les-essais/">Les Essais</a><a href="#proximity">Experiments</a><a href="https://me.benoitmalige.com/advisory/">Private Advisory</a></div></nav>
 <header class="hero">
   <img class="portrait" src="https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Benoît Malige" width="124" height="124">
   <div>
-    <h1>For brilliant minds and curious souls.</h1>
-    <p class="lede">Essays about the patterns quietly running your life, and the questions that make some of them disappear.</p>
-    <ul class="odd">
-      <li>I spend an absurd amount of time alone, thinking. You get what survives.</li>
-      <li>I still send essays through the mail. Some ideas deserve paper.</li>
-      <li>I like patterns. (And rocks.)</li>
-    </ul>
+    <h1>I used to like rocks. I still like rocks. I also like patterns.</h1>
+    <div class="sub">
+      <p>I spend an unreasonable amount of time investigating the latter.</p>
+      <p>Some of my findings become books. Others become personal experiments. I've also revived a 450-year-old literary practice that brings my essays to your doorstep. On actual paper.</p>
+      <p>I make my judgment privately available to a handful of people.</p>
+    </div>
     <form class="join" id="join">
       <input type="email" name="email" placeholder="Your email" required aria-label="Your email">
       <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off">
-      <button type="submit">Read the letters</button>
+      <button type="submit">Read my letters</button>
     </form>
     <p class="note mono" id="note">Free · Unsubscribe anytime</p>
   </div>
 </header>
-<div class="ptt">
+<div class="ptt" id="proximity">
   <div>
     <div class="marker mono"><span>01</span></div>
     <h2>Proximity to Thought</h2>
@@ -168,7 +167,7 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 </section>
 
 <footer class="mono">
-  <div><a href="https://me.benoitmalige.com/library">Library</a><a href="about/">About</a><a href="https://me.benoitmalige.com/links">Links</a></div>
+  <div><a href="https://me.benoitmalige.com/library">Library</a><a href="about/">About</a><a href="https://me.benoitmalige.com/advisory/">Private Advisory</a><a href="https://me.benoitmalige.com/links">Links</a></div>
   <div><a href="https://www.instagram.com/benoit_malige/">Instagram</a><a href="https://www.youtube.com/@benoitmalige">YouTube</a><a href="https://www.linkedin.com/in/benoitmalige/">LinkedIn</a></div>
 </footer>
 </div>
@@ -180,8 +179,8 @@ document.getElementById('join').addEventListener('submit',function(e){
   fetch('https://me.benoitmalige.com/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,company:f.company.value,source:'newsletter'})})
   .then(function(r){return r.json()}).then(function(d){
     if(d.ok){f.style.display='none';n.textContent="You're in · Your first letter is on its way";}
-    else{b.disabled=false;b.textContent='Read the letters';n.textContent='Something went wrong · Try again';}
-  }).catch(function(){b.disabled=false;b.textContent='Read the letters';n.textContent='Something went wrong · Try again';});
+    else{b.disabled=false;b.textContent='Read my letters';n.textContent='Something went wrong · Try again';}
+  }).catch(function(){b.disabled=false;b.textContent='Read my letters';n.textContent='Something went wrong · Try again';});
 });
 (function(){
   var stage=document.getElementById('stage');if(!stage)return;
