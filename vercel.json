@@ -1371,6 +1371,26 @@
  ],
  "rewrites": [
   {
+   "source": "/robots.txt",
+   "has": [
+    {
+     "type": "host",
+     "value": "(www\\.)?benoitmalige\\.com"
+    }
+   ],
+   "destination": "/home/robots.txt"
+  },
+  {
+   "source": "/sitemap.xml",
+   "has": [
+    {
+     "type": "host",
+     "value": "(www\\.)?benoitmalige\\.com"
+    }
+   ],
+   "destination": "/home/sitemap.xml"
+  },
+  {
    "source": "/",
    "has": [
     {
