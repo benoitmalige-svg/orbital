@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Person","@id":"https://www.benoitmalige.com/#person","name":"Benoit Malige","alternateName":"Benoît Malige","url":"https://www.benoitmalige.com/","image":"https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg","jobTitle":"Writer and publisher","description":"Writer, author of The Identity Tax and Unf*ck Your Thinking, and publisher of Les Essais, a monthly printed philosophical correspondence.","knowsAbout":["identity","judgment","decision-making","psychology","philosophy","personal reinvention","thinking for yourself"],"sameAs":["https://www.instagram.com/benoit_malige/","https://www.youtube.com/@benoitmalige","https://www.linkedin.com/in/benoitmalige/","https://www.tiktok.com/@benoitmalige"]},
+ {"@type":"Person","@id":"https://www.benoitmalige.com/#person","name":"Benoit Malige","alternateName":"Benoît Malige","url":"https://www.benoitmalige.com/","image":"https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg","jobTitle":"Author and publisher","nationality":[{"@type":"Country","name":"France"},{"@type":"Country","name":"United States"}],"knowsLanguage":["en","fr"],"description":"French-American author and former real estate entrepreneur. Author of The Identity Tax and Unf*ck Your Thinking, publisher of Les Essais, a monthly printed philosophical correspondence, and writer of The Second Life.","knowsAbout":["human behavior","identity","language","independent thought","judgment","decision-making","philosophy"],"sameAs":["https://www.instagram.com/benoit_malige/","https://www.youtube.com/@benoitmalige","https://www.linkedin.com/in/benoitmalige/","https://www.tiktok.com/@benoitmalige"]},
  {"@type":"WebSite","@id":"https://www.benoitmalige.com/#website","url":"https://www.benoitmalige.com/","name":"Benoit Malige","publisher":{"@id":"https://www.benoitmalige.com/#person"}},
  {"@type":"Book","name":"The Identity Tax","alternativeHeadline":"How to Stop Paying for a Self You Never Chose","author":{"@id":"https://www.benoitmalige.com/#person"},"url":"https://identity-tax.benoitmalige.com/"},
  {"@type":"Book","name":"Unf*ck Your Thinking","author":{"@id":"https://www.benoitmalige.com/#person"},"url":"https://book.benoitmalige.com/"},
@@ -40,7 +40,7 @@ nav .links a{margin-left:20px}@media(max-width:560px){nav{flex-direction:column;
 .dark nav .links a{color:#9a9a9a}.dark nav .links a:hover{color:#F2F0EB}
 .light nav .links a{color:#555}.light nav .links a:hover{color:#191919}
 .hero{padding:34px 0 60px}
-.portrait{display:block;width:124px;height:124px;border-radius:50%;object-fit:cover;object-position:50% 40%;filter:grayscale(1);margin:0 0 26px}
+.portrait{display:block;width:152px;height:152px;border-radius:50%;object-fit:cover;object-position:50% 40%;filter:grayscale(1);margin:0 0 26px}
 .hero h1{font-size:clamp(28px,4.6vw,40px);line-height:1.1;font-weight:500;letter-spacing:-.03em;max-width:20ch}
 .hero .lede{color:#E6E4DF;font-size:17px;line-height:1.5;margin-top:18px;max-width:40ch}.odd{list-style:none;margin:22px 0 0;padding:0;color:#9a9a9a;font-size:14px;line-height:1.5}.odd li{position:relative;padding-left:20px;margin-bottom:7px}.odd li::before{content:"—";position:absolute;left:0;color:#555}.hero .sub{color:#C4C4C4;font-size:15px;line-height:1.6;margin-top:22px;max-width:48ch}.hero .sub p{margin:0 0 11px}.hero .sub .selfish{color:#F2F0EB;font-weight:600;margin-top:16px}
 form.join{display:flex;margin-top:28px;max-width:460px;border:1px solid #333}
@@ -63,8 +63,19 @@ form.join button{background:#F2F0EB;color:#111;border:0;padding:0 18px;font:500 
 .launch{display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:#F2F0EB;color:#111;padding:14px 16px;font-size:14px;font-weight:500}
 .light section,.block{padding:52px 0 8px}
 .block .marker{color:#555}
-.block h2{font-size:22px;line-height:1.15;font-weight:500;letter-spacing:-.02em}
+.block h2{font-size:22px;line-height:1.15;font-weight:500;letter-spacing:-.02em;margin-bottom:18px}@media(min-width:900px){.block h2{margin-bottom:0}}
 .list{border-top:1px solid #191919}
+.entry,.made{display:grid;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #D8D6D1}
+.entry{grid-template-columns:112px minmax(0,1fr) auto}
+.made{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.thumb{width:112px;aspect-ratio:16/9;height:auto;object-fit:cover;display:block;background:#ECEAE5;filter:grayscale(1) contrast(1.02)}
+.entry h3,.made h3{font-size:16px;line-height:1.25;font-weight:500;letter-spacing:-.015em;margin:0 0 4px}
+.entry p,.made p{font-size:14px;line-height:1.45;color:#555}
+.kind{color:#777;margin-bottom:6px}
+.arrow{color:#555;padding-left:8px}
+.aside{font-size:14px;line-height:1.5;color:#555;margin-top:10px}
+@media(hover:hover){.entry:hover h3,.made:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.entry:hover .thumb{filter:none}}
+@media(max-width:560px){.entry{grid-template-columns:84px minmax(0,1fr) auto;gap:12px}.thumb{width:84px}}
 .item{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:start;padding:16px 0;border-bottom:1px solid #D8D6D1}
 .item .num{color:#555;padding-top:5px}
 .item h3{font-size:16px;line-height:1.25;font-weight:500;letter-spacing:-.015em;margin:0 0 4px}
@@ -85,7 +96,7 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 .prose .portrait{width:104px;height:104px}
 @media(min-width:900px){
  .col{max-width:860px}
- .hero{display:grid;grid-template-columns:190px minmax(0,1fr);gap:52px;align-items:start;padding:52px 0 72px}
+ .hero{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;align-items:start;padding:52px 0 72px}
  .ptt{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:52px;align-items:start;padding-bottom:80px}
  .ptt .figure{margin-top:0}
  .twocol{display:grid;grid-template-columns:190px minmax(0,1fr);gap:52px}
@@ -98,7 +109,7 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 <div class="col">
 <nav><a class="home" href="./">Benoît Malige</a><div class="links mono"><a href="#work">Books</a><a href="https://me.benoitmalige.com/les-essais/">Les Essais</a><a href="#proximity">Experiments</a><a href="https://me.benoitmalige.com/advisory/">Private Advisory</a></div></nav>
 <header class="hero">
-  <img class="portrait" src="https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Benoît Malige" width="124" height="124">
+  <img class="portrait" src="https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Black and white portrait of Benoît Malige" width="152" height="152">
   <div>
     <h1>I used to like rocks. I still like rocks. I also like patterns.</h1>
     <div class="sub">
@@ -138,33 +149,39 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 <div class="light">
 <div class="col">
 <section class="block twocol" id="start">
-  <div><div class="marker mono"><span>02</span></div><h2>Start here</h2></div>
+  <div><div class="marker mono"><span>02</span></div><h2>A few things to think about.</h2></div>
   <div>
     <div class="list">
-      <a class="item" href="https://thesecondlife.eden.so/newsletter/the-words-that-write-your-life"><span class="num mono">01</span><div><h3>The words that write your life</h3><p>How a label like "introvert" stops describing you and starts deciding for you.</p></div><span class="arrow">→</span></a>
-      <a class="item" href="https://thesecondlife.eden.so/newsletter/you-are-not-a-noun"><span class="num mono">02</span><div><h3>You are not a noun</h3><p>Personality is a verb. Every room you walk into is still shaping it.</p></div><span class="arrow">→</span></a>
-      <a class="item" href="https://thesecondlife.eden.so/newsletter/desire-paths"><span class="num mono">03</span><div><h3>Desire paths</h3><p>Why I left the life I built in America, and where people actually walk.</p></div><span class="arrow">→</span></a>
+      <a class="entry" href="https://thesecondlife.eden.so/newsletter/the-words-that-write-your-life"><img class="thumb" src="https://me.benoitmalige.com/files/archive/2f8e1e8b-3a63-4725-858f-bb0525af7643/Misalignment_Diagnostic__12_.png" alt="Artwork for the letter The words that write your life" loading="lazy" width="112" height="63"><div><h3>The words that write your life</h3><p>How a label like "introvert" stops describing you and starts deciding for you.</p></div><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="entry" href="https://thesecondlife.eden.so/newsletter/you-are-not-a-noun"><img class="thumb" src="https://me.benoitmalige.com/files/archive/f8d29217-af88-4c73-9aac-c812a264198b/Misalignment_Diagnostic-22.png" alt="Artwork for the letter You are not a noun" loading="lazy" width="112" height="63"><div><h3>You are not a noun</h3><p>Personality is a verb. Every room you walk into is still shaping it.</p></div><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="entry" href="https://thesecondlife.eden.so/newsletter/desire-paths"><img class="thumb" src="https://me.benoitmalige.com/files/archive/662aaf38-3f7c-4c5b-b1f0-40e044a1ea69/Misalignment_Diagnostic__2_.png" alt="Artwork for the letter Desire paths" loading="lazy" width="112" height="63"><div><h3>Desire paths</h3><p>Why I left the life I built in America, and where people actually walk.</p></div><span class="arrow" aria-hidden="true">→</span></a>
     </div>
-    <a class="go" href="https://me.benoitmalige.com/library">Every letter in the Library →</a>
+    <a class="go" href="https://me.benoitmalige.com/library">Explore the library →</a>
   </div>
 </section>
 
 <section class="block twocol" id="work">
-  <div><div class="marker mono"><span>03</span></div><h2>The work</h2></div>
+  <div><div class="marker mono"><span>03</span></div><h2>Things I've made.</h2><p class="aside">My curiosity takes different forms.</p></div>
   <div class="list">
-    <a class="item" href="https://identity-tax.benoitmalige.com/"><span class="num mono">01</span><div><h3>The Identity Tax</h3><p>How to stop paying for a self you never chose. My latest book.</p></div><span class="arrow">↗</span></a>
-    <a class="item" href="https://book.benoitmalige.com/"><span class="num mono">02</span><div><h3>Unf*ck Your Thinking</h3><p>Overthinking, the machinery of the mind, and what happens when understanding replaces living.</p></div><span class="arrow">↗</span></a>
-    <a class="item" href="https://me.benoitmalige.com/les-essais/"><span class="num mono">03</span><div><h3>Les Essais</h3><p>A printed philosophical correspondence. One question, explored seriously, mailed each month.</p></div><span class="arrow">↗</span></a>
-    <a class="item" href="https://gap.benoitmalige.com/"><span class="num mono">04</span><div><h3>The Double-Entry Protocol</h3><p>A 60-day process to close the gap between what you know and how you live.</p></div><span class="arrow">↗</span></a>
+    <a class="made" href="https://identity-tax.benoitmalige.com/"><div><div class="kind mono">Book</div><h3>The Identity Tax</h3><p>How to stop paying for a self you never chose.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="made" href="https://book.benoitmalige.com/"><div><div class="kind mono">Book</div><h3>Unf*ck Your Thinking</h3><p>What happens when understanding life becomes a substitute for living it.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="made" href="https://me.benoitmalige.com/les-essais/"><div><div class="kind mono">Printed correspondence</div><h3>Les Essais</h3><p>One question. One month. One envelope. A practice in independent thought, delivered to your doorstep.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="made" href="https://gap.benoitmalige.com/"><div><div class="kind mono">Experiment in behavioral change</div><h3>The Double-Entry Protocol</h3><p>Born out of the frustration of being able to explain my own behavior without being able to change it.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+    <!-- UNPUBLISHED: show when the advisory offer and application process are ready
+    <a class="made" href="https://me.benoitmalige.com/advisory/"><div><div class="kind mono">Private advisory</div><h3>Private Advisory</h3><p>Access to my judgment when the quality of yours matters most.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+    -->
   </div>
 </section>
 
-<section class="block twocol">
-  <div><div class="marker mono"><span>04</span></div><h2>About</h2></div>
+<section class="block twocol" id="about">
+  <div><div class="marker mono"><span>04</span></div><h2>Who is this guy, anyway?</h2></div>
   <div class="about">
-    <p>In 2011 I left France with one suitcase and built a real estate business in the United States. Every box I was supposed to check, checked. I felt nothing. So I walked away.</p>
-    <p>Now I write books, publish essays, and investigate the questions that won't leave me alone. The point was never to get you to think like me. I'd rather you got better at thinking for yourself.</p>
-    <a class="go" href="about/">More about me →</a>
+    <p>I'm Benoît Malige, a French-American author and former entrepreneur.</p>
+    <p>In 2011, I left France with one suitcase. I spent the following decade building a real estate business in the United States. By conventional standards, things went remarkably well: more than 550 homes bought, renovated and sold across the country, a partnership in a fund managing $250 million, and an investor network of 30,000 people across 30 cities.</p>
+    <p>I became increasingly curious about why achieving the things I thought I wanted had so little effect on how I experienced my life.</p>
+    <p>Eventually, that curiosity became my occupation.</p>
+    <p>I've written two books, <em>Unf*ck Your Thinking</em> and <em>The Identity Tax</em>. I publish <em>Les Essais</em>, a monthly philosophical correspondence printed and mailed to readers, and write <em>The Second Life</em>, where my essays appear online. Most of what I investigate comes back to the same few things: human behavior, identity, language, independent thought, and judgment.</p>
+    <a class="go" href="about/">The longer version →</a>
   </div>
 </section>
 
