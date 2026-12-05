@@ -294,7 +294,7 @@ document.querySelectorAll('svg.prox').forEach(function(svg){
   frame.style.width=VW+'px';frame.style.height=VH+'px';
   function fit(){var s=stage.clientWidth/VW*ZOOM,x=(stage.clientWidth-VW*s)/2-stage.clientWidth*.06,y=(stage.clientHeight-VH*s)/2;frame.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';}
   frame.addEventListener('load',function(){try{var d=frame.contentDocument,st=d.createElement('style');st.textContent='.top,.view-toggle,.about,.hint,.zoom,.intro,.detail,.bottom,#orbitList,.source-study{display:none!important}html,body{cursor:default}';d.head.appendChild(st);}catch(_){}frame.classList.add('ready');});
-  frame.src='/?preview=1';stage.appendChild(frame);fit();addEventListener('resize',fit);
+  frame.src='/proximity?preview=1';stage.appendChild(frame);fit();addEventListener('resize',fit);
 })();
 </script>
 </body>
