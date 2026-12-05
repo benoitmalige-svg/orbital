@@ -11,14 +11,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Benoit Malige">
 <meta property="og:description" content="Writing about identity, judgment and thinking for yourself.">
-<meta property="og:image" content="https://identity-tax.benoitmalige.com/img/author.webp">
-<meta property="og:url" content="https://www.benoitmalige.com/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Person","@id":"https://www.benoitmalige.com/#person","name":"Benoit Malige","alternateName":"Benoît Malige","url":"https://www.benoitmalige.com/","image":"https://identity-tax.benoitmalige.com/img/author.webp","jobTitle":"Writer and publisher","description":"Writer, author of The Identity Tax and Unf*ck Your Thinking, and publisher of Les Essais, a monthly printed philosophical correspondence.","knowsAbout":["identity","judgment","decision-making","psychology","philosophy","personal reinvention","thinking for yourself"],"sameAs":["https://www.instagram.com/benoit_malige/","https://www.youtube.com/@benoitmalige","https://www.linkedin.com/in/benoitmalige/","https://www.tiktok.com/@benoitmalige"]},
+ {"@type":"Person","@id":"https://www.benoitmalige.com/#person","name":"Benoit Malige","alternateName":"Benoît Malige","url":"https://www.benoitmalige.com/","image":"https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg","jobTitle":"Writer and publisher","description":"Writer, author of The Identity Tax and Unf*ck Your Thinking, and publisher of Les Essais, a monthly printed philosophical correspondence.","knowsAbout":["identity","judgment","decision-making","psychology","philosophy","personal reinvention","thinking for yourself"],"sameAs":["https://www.instagram.com/benoit_malige/","https://www.youtube.com/@benoitmalige","https://www.linkedin.com/in/benoitmalige/","https://www.tiktok.com/@benoitmalige"]},
  {"@type":"WebSite","@id":"https://www.benoitmalige.com/#website","url":"https://www.benoitmalige.com/","name":"Benoit Malige","publisher":{"@id":"https://www.benoitmalige.com/#person"}},
  {"@type":"Book","name":"The Identity Tax","alternativeHeadline":"How to Stop Paying for a Self You Never Chose","author":{"@id":"https://www.benoitmalige.com/#person"},"url":"https://identity-tax.benoitmalige.com/"},
  {"@type":"Book","name":"Unf*ck Your Thinking","author":{"@id":"https://www.benoitmalige.com/#person"},"url":"https://book.benoitmalige.com/"},
@@ -26,53 +24,81 @@
 ]}
 </script>
 <style>
-:root{--paper:#f6f1e7;--ink:#1d1b18;--muted:#6b645a;--line:#ddd4c4;--accent:#9a3b26;}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font:18px/1.65 "Newsreader",Georgia,serif;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F8F7F4;color:#191919;font-family:"Neue Haas Grotesk Text",Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:680px;margin:0 auto;padding:0 24px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0;font:500 14px/1 "Inter",system-ui,sans-serif;letter-spacing:.01em}
-nav .name{font:500 17px/1 "Newsreader",serif;letter-spacing:0}
-nav .links a{margin-left:22px;color:var(--muted)}
-nav .links a:hover{color:var(--ink)}
-.hero{padding:96px 0 88px}
-.hero h1{font-weight:400;font-size:clamp(34px,6vw,48px);line-height:1.12;letter-spacing:-.015em;max-width:16ch}
-.hero p{color:var(--muted);margin-top:22px;max-width:34ch;font-size:19px}
-form.sub{display:flex;gap:8px;margin-top:34px;max-width:440px}
-form.sub input[type=email]{flex:1;min-width:0;background:#fffdf8;border:1px solid var(--line);border-radius:6px;padding:13px 14px;font:16px "Inter",system-ui,sans-serif;color:var(--ink)}
-form.sub input[type=email]:focus{outline:none;border-color:var(--ink)}
-form.sub button{background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:0 18px;font:500 15px "Inter",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-.fine{font:13px/1.5 "Inter",system-ui,sans-serif;color:var(--muted);margin-top:10px}
+h1,h2,h3,p{margin:0;font-family:inherit}
+.mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:10px;line-height:1.4;letter-spacing:.04em;text-transform:uppercase;font-weight:400}
+.col{max-width:600px;margin:0 auto;padding:0 24px}
+.marker{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;margin-bottom:22px}
+.marker::after{content:"";height:1px;background:currentColor;opacity:.25}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+nav .home{font-size:15px;font-weight:500;letter-spacing:-.01em}
+nav .links a{margin-left:20px}
+.dark{background:#111;color:#F2F0EB}
+.dark nav .links a{color:#9a9a9a}.dark nav .links a:hover{color:#F2F0EB}
+.light nav .links a{color:#555}.light nav .links a:hover{color:#191919}
+.hero{padding:34px 0 60px}
+.portrait{display:block;width:124px;height:124px;border-radius:50%;object-fit:cover;object-position:50% 40%;filter:grayscale(1);margin:0 0 26px}
+.hero h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;font-weight:500;letter-spacing:-.03em;max-width:15ch}
+.hero .sub{color:#C4C4C4;font-size:15px;line-height:1.55;margin-top:18px;max-width:40ch}
+form.join{display:flex;margin-top:28px;max-width:460px;border:1px solid #333}
+form.join input[type=email]{flex:1;min-width:0;background:transparent;border:0;color:#F2F0EB;padding:14px 16px;font:15px Geist,Helvetica,Arial,sans-serif}
+form.join input::placeholder{color:#777}
+form.join input:focus{outline:none}
+form.join button{background:#F2F0EB;color:#111;border:0;padding:0 18px;font:500 14px Geist,Helvetica,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.note{color:#777;margin-top:10px}
 .hp{position:absolute;left:-9999px}
-section{border-top:1px solid var(--line);padding:56px 0}
-.label{font:500 12px/1 "Inter",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
-.item{display:block;padding:18px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border-bottom:0}
-.item h3{font-weight:500;font-size:21px;line-height:1.3}
-.item p{color:var(--muted);font-size:17px;margin-top:4px}
-.item .meta{font:13px "Inter",system-ui,sans-serif;color:var(--muted);margin-top:6px}
-.item:hover h3{color:var(--accent)}
-.more{display:inline-block;margin-top:22px;font:500 14px "Inter",system-ui,sans-serif;border-bottom:1px solid var(--ink);padding-bottom:2px}
-.about{display:grid;grid-template-columns:96px 1fr;gap:26px;align-items:start}
-.about img{width:96px;height:96px;border-radius:50%;object-fit:cover;filter:grayscale(.15)}
-.about p+p{margin-top:14px}
-footer{border-top:1px solid var(--line);padding:36px 0 56px;font:14px/1.8 "Inter",system-ui,sans-serif;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer a{margin-right:18px}
-footer a:hover{color:var(--ink)}
-@media(max-width:560px){body{font-size:17px}.hero{padding:56px 0 64px}nav .links a{margin-left:14px}form.sub{flex-direction:column}form.sub button{padding:13px}.about{grid-template-columns:1fr}}
-.prose{padding:40px 0 64px}.prose h1{font-weight:400;font-size:clamp(32px,5.5vw,44px);line-height:1.15;letter-spacing:-.015em;margin-bottom:28px}.prose h2{font-weight:500;font-size:24px;margin:48px 0 14px}.prose p{margin-top:16px}.prose .lead{font-size:22px;line-height:1.45}.prose img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:28px}.prose a{border-bottom:1px solid var(--line)}
+.ptt{padding:8px 0 64px}
+.ptt .marker{color:#C4C4C4}
+.ptt h2{font-size:22px;line-height:1.15;font-weight:500;letter-spacing:-.02em;margin:0 0 10px}
+.ptt p{font-size:14px;line-height:1.55;color:#C4C4C4;margin:0 0 10px}
+.figure{display:block;margin:20px 0 0;border:1px solid #333}
+.figure-head,.figure-foot{display:flex;justify-content:space-between;gap:12px;padding:8px 11px;color:#9a9a9a}
+.figure-head{border-bottom:1px solid #333}.figure-foot{border-top:1px solid #333}
+.stage{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.stage iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;filter:invert(1) grayscale(1) brightness(1.8) contrast(1.25);opacity:0;transition:opacity .8s ease}
+.stage iframe.ready{opacity:1}
+.launch{display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:#F2F0EB;color:#111;padding:14px 16px;font-size:14px;font-weight:500}
+.light section,.block{padding:52px 0 8px}
+.block .marker{color:#555}
+.block h2{font-size:22px;line-height:1.15;font-weight:500;letter-spacing:-.02em}
+.list{border-top:1px solid #191919}
+.item{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:start;padding:16px 0;border-bottom:1px solid #D8D6D1}
+.item .num{color:#555;padding-top:5px}
+.item h3{font-size:16px;line-height:1.25;font-weight:500;letter-spacing:-.015em;margin:0 0 4px}
+.item p{font-size:14px;line-height:1.45;color:#555}
+.item .arrow{color:#555;padding-left:12px}
+@media(hover:hover){.item:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}}
+.go{display:inline-block;margin-top:16px;border-bottom:1px solid #191919;padding-bottom:2px;font-size:14px}
+.about p{font-size:15px;line-height:1.6;color:#333}
+.about p+p{margin-top:12px}
+footer{margin-top:56px;border-top:1px solid #D8D6D1;padding:22px 0 44px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 18px;color:#555}
+footer a{margin-right:16px}footer a:hover{color:#191919}
+.prose{padding:40px 0 20px}
+.prose h1{font-size:clamp(30px,5vw,40px);line-height:1.1;font-weight:500;letter-spacing:-.03em;margin:0 0 26px}
+.prose h2{font-size:20px;font-weight:500;letter-spacing:-.02em;margin:44px 0 6px}
+.prose p{font-size:16px;line-height:1.65;color:#333;margin-top:14px}
+.prose .lead{font-size:21px;line-height:1.4;color:#191919;font-weight:500;letter-spacing:-.015em}
+.prose a{border-bottom:1px solid #D8D6D1}
+.prose .portrait{width:104px;height:104px}
+@media(min-width:900px){
+ .col{max-width:860px}
+ .hero{display:grid;grid-template-columns:190px minmax(0,1fr);gap:52px;align-items:start;padding:52px 0 72px}
+ .ptt{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:52px;align-items:start;padding-bottom:80px}
+ .ptt .figure{margin-top:0}
+ .twocol{display:grid;grid-template-columns:190px minmax(0,1fr);gap:52px}
+ .prose{max-width:640px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav>
-  <a class="name" href="../">Benoit Malige</a>
-  <div class="links"><a href="https://me.benoitmalige.com/library">Library</a><a href="../#work">Books</a><a href="./">About</a></div>
-</nav>
+<div class="light"><div class="col">
+<nav><a class="home" href="../">Benoît Malige</a><div class="links mono"><a href="https://me.benoitmalige.com/library">Library</a><a href="../#work">Work</a><a href="./">About</a></div></nav>
 <article class="prose">
-<img src="https://identity-tax.benoitmalige.com/img/author.webp" alt="Benoit Malige" width="120" height="120">
-<h1>About Benoit Malige</h1>
+<img class="portrait" src="https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Benoît Malige" width="104" height="104">
+<h1>About Benoît Malige</h1>
 <p class="lead">Everything I do is a selfish act made public.</p>
 <p>I write about things I want to understand, investigate questions that won't leave me alone, and build things I wish existed. Mostly because I'm trying to figure out how to make the most of this rather strange experience of being alive.</p>
 <p>If any of it happens to improve your life along the way, even better.</p>
@@ -132,10 +158,10 @@ footer a:hover{color:var(--ink)}
 <p>Stay smart,</p>
 <p>Benoit</p>
 </article>
-<footer>
-  <div><a href="https://me.benoitmalige.com/library">Library</a><a href="./">About</a><a href="https://me.benoitmalige.com/links">Links</a></div>
+<footer class="mono">
+  <div><a href="https://me.benoitmalige.com/library">Library</a><a href="../">Home</a><a href="https://me.benoitmalige.com/links">Links</a></div>
   <div><a href="https://www.instagram.com/benoit_malige/">Instagram</a><a href="https://www.youtube.com/@benoitmalige">YouTube</a><a href="https://www.linkedin.com/in/benoitmalige/">LinkedIn</a></div>
 </footer>
-</div>
+</div></div>
 </body>
 </html>
