@@ -71,9 +71,10 @@ def ask_model(answers, feedback=None):
     for attempt in range(3):
         try:
             r = client.messages.create(model=MODEL, max_tokens=4000, system=SYSTEM_PROMPT, messages=messages)
-            raw = r.content[0].text.strip()
+            raw = ''.join(getattr(blk, 'text', '') for blk in r.content if getattr(blk, 'type', '') == 'text').strip()
             raw = re.sub(r'^```(json)?|```$', '', raw).strip()
-            return raw, json.loads(raw)
+            m = re.search(r'\{.*\}', raw, re.S)
+            return raw, json.loads(m.group(0) if m else raw)
         except Exception as e:  # overloaded or a JSON slip: try again
             last = e
             time.sleep(4 * (attempt + 1))
