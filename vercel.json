@@ -1487,5 +1487,12 @@
       "source": "/sitemap.xml",
       "destination": "/me-seo/sitemap.xml"
     }
-  ]
+  ],
+  "functions": {
+    "api/diagnosis.py": {
+      "maxDuration": 120,
+      "memory": 1024,
+      "includeFiles": "api/_diagnosis/**"
+    }
+  }
 }
