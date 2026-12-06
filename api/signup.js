@@ -9,7 +9,7 @@ import { addContact } from './_eden.js';
 
 const SOURCES = {
   'free-chapter': ['free chapter new'],
-  quiz: ['quiz protocol'],
+  quiz: ['quiz protocol', 'identity audit'],
   waitlist: ['waitlist'],
   newsletter: [],
 };
