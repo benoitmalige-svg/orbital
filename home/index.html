@@ -143,14 +143,17 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
  .twocol{display:grid;grid-template-columns:190px minmax(0,1fr);gap:52px}
  .prose{max-width:640px}
 }
-.audit{padding:40px 0 4px}
+.band{background:#ECE9E3;box-shadow:0 0 0 100vmax #ECE9E3;clip-path:inset(0 -100vmax)}
+.light section.band{padding:44px 0 40px}
 .audit .kind{color:#555;margin-bottom:12px}
 .audit h2{font-size:22px;line-height:1.15;font-weight:500;letter-spacing:-.02em;margin:0 0 8px}
 .audit .lede{font-size:14px;line-height:1.55;color:#555;margin:0 0 16px;max-width:52ch}
 .pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px;max-width:300px}
 .pages img{width:100%;height:auto;aspect-ratio:1000/1414;display:block;border:1px solid #D8D6D1;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.audit .send-note{display:block}
-@media(min-width:900px){.audit{display:grid;grid-template-columns:190px minmax(0,1fr);gap:52px;padding-top:40px}.audit-top{display:grid;grid-template-columns:minmax(0,1fr) 256px;gap:28px;align-items:end;margin-bottom:16px}.audit .lede{margin:0}.pages{margin:0}}
+.audit .send-note{display:block;margin-top:10px}
+.band .entry{border-bottom-color:#D2CEC6}
+#work{padding-bottom:56px}
+@media(min-width:900px){.light section.band{padding:56px 0 52px}.audit .lede{margin-top:2px}.pages{max-width:330px;gap:10px}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","xcudcxad3b");
@@ -183,16 +186,15 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 
 <div class="light">
 <div class="col">
-<section class="audit" id="audit">
-  <div><p class="mono kind">The Identity Audit · Free</p></div>
+<section class="audit band twocol" id="audit">
+  <div><p class="mono kind">The Identity Audit · Free</p><h2>Is the life you're living actually yours?</h2></div>
   <div>
-    <div class="audit-top"><div><h2>Is the life you're living actually yours?</h2>
-    <p class="lede">Twenty questions I first wrote for myself. Your answers come back as a personalized report revealing patterns and contradictions in your own life.</p></div>
+    <p class="lede">Twenty questions I first wrote for myself. Your answers come back as a personalized report revealing patterns and contradictions in your own life.</p>
     <div class="pages" aria-label="Sample pages from an Identity Audit report, with fictional data">
       <img src="https://me.benoitmalige.com/home/img/audit-p1.webp" alt="Sample report cover with a misalignment score" width="1000" height="1414" loading="lazy">
       <img src="https://me.benoitmalige.com/home/img/audit-p2.webp" alt="Sample misalignment map with a radar chart" width="1000" height="1414" loading="lazy">
       <img src="https://me.benoitmalige.com/home/img/audit-p3.webp" alt="Sample behavioral loop diagram" width="1000" height="1414" loading="lazy">
-    </div></div>
+    </div>
     <a class="send" href="https://tally.so/r/woXLQM?utm_source=homepage&amp;utm_medium=audit_band"><span>Take the Identity Audit</span><span aria-hidden="true">↗</span></a>
     <p class="send-note mono">Free · 20 questions · Personal report by email</p>
   </div>
@@ -263,7 +265,7 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
   </div>
 </section>
 
-<section class="block twocol" id="start">
+<section class="block twocol band" id="start">
   <div><div class="marker mono"><span>02</span></div><h2>A few things to think about.</h2></div>
   <div>
     <div class="list">
