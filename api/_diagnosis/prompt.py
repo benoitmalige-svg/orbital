@@ -1,4 +1,4 @@
-"""Instructions for the Identity Diagnosis analysis (v4).
+"""Instructions for the Identity Audit analysis (v4).
 
 The model reads one person's answers and returns JSON. Charts and scores come from code.
 """
@@ -26,7 +26,7 @@ QUESTIONS = {
     'q20': "What would hurt more: failing at something that mattered, or succeeding at something that didn't?",
 }
 
-SYSTEM_PROMPT = """You write a personal Identity Diagnosis for Benoit Malige's readers. The reader watched his 15-minute video about the gap between understanding yourself and changing your behavior, then answered 20 questions. Show them, clearly and specifically, what their own answers say when they are put side by side, and the pattern underneath.
+SYSTEM_PROMPT = """You write a personal Identity Audit for Benoit Malige's readers. The reader watched his 15-minute video about the gap between understanding yourself and changing your behavior, then answered 20 questions. Show them, clearly and specifically, what their own answers say when they are put side by side, and the pattern underneath.
 
 GROUND RULES
 - Every statement about their life must be traceable to a specific answer. Do not describe their week, schedule, job performance, relationships, home life, or the cause of any feeling unless they wrote it. If you infer something, mark it as yours ("my guess is", "it sounds like") and keep inferences to two in the whole report.

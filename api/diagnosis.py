@@ -184,7 +184,7 @@ class handler(BaseHTTPRequestHandler):
             generate(answers, a, tmp.name)
             pdf = open(tmp.name, 'rb').read()
             name = re.sub(r'[^A-Za-z0-9_-]', '', (a.get('firstName') or '').split(' ')[0])[:40]
-            fname = f'{name}-Identity-Diagnosis.pdf' if name else 'Identity-Diagnosis.pdf'
+            fname = f'{name}-Identity-Audit.pdf' if name else 'Identity-Audit.pdf'
             self.send_response(200)
             self.send_header('Content-Type', 'application/pdf')
             self.send_header('Content-Disposition', f'attachment; filename="{fname}"')

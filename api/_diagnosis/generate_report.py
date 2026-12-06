@@ -1,4 +1,4 @@
-"""Identity Diagnosis PDF (v3), styled like benoitmalige.com.
+"""Identity Audit PDF (v3), styled like benoitmalige.com.
 
 generate(answers, analysis, path)
   answers:  {'name', 'q1'..'q20'}  exactly what they submitted
@@ -99,7 +99,7 @@ def quote_ok(answers, q, quote):
 class Doc:
     def __init__(self, path, name):
         self.c = canvas.Canvas(path, pagesize=A4)
-        self.c.setTitle('Identity Diagnosis'); self.c.setAuthor('Benoit Malige')
+        self.c.setTitle("Identity Audit"); self.c.setAuthor('Benoit Malige')
         self.name, self.n, self.y, self.dark, self.title = name, 0, TOP, False, ''
 
     def lines(self, t, f, s, w): return simpleSplit(t or '', f, s, w)
@@ -122,7 +122,7 @@ class Doc:
         if self.n: self.footer(); self.c.showPage()
         self.n += 1; self.dark = dark
         self.c.setFillColor(INK if dark else PAPER); self.c.rect(0, 0, W, H, fill=1, stroke=0)
-        self.label('The Second Life · Identity Diagnosis', MAR, H - 12 * mm)
+        self.label('The Second Life · Identity Audit', MAR, H - 12 * mm)
         self.label(self.name + (' · ' + self.title if self.title else ''), W - MAR, H - 12 * mm, right=True)
         self.y = TOP
     def footer(self):
