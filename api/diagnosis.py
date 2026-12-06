@@ -178,6 +178,8 @@ class handler(BaseHTTPRequestHandler):
             if sum(1 for k in answers if k.startswith('q')) < 15:
                 return self._json(400, {'error': 'missing answers'})
             a = analyse(answers)
+            if self.headers.get('X-Debug') == 'json':
+                return self._json(200, {'answers': answers, 'analysis': a})
             tmp = tempfile.NamedTemporaryFile(suffix='.pdf', delete=False); tmp.close()
             generate(answers, a, tmp.name)
             pdf = open(tmp.name, 'rb').read()

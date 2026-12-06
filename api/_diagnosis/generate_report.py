@@ -179,10 +179,15 @@ def generate(answers, a, path):
     y -= 13 * mm
     y = d.text(a.get('headline', ''), MAR, y, TW, 'GeistMed', 15.5, ON_INK, 20.5) - 4 * mm
     y = d.text(a.get('shortVersion', ''), MAR, y, TW, 'Geist', 9.5, ON_INK_2, 14) - 9 * mm
-    d.rule(MAR, y, TW); y -= 7 * mm
-    d.label('Inside · About 8 minutes to read', MAR, y); y -= 6 * mm
-    toc = ['Your map', 'What your answers keep circling', 'The loop it creates', 'Where your answers disagree',
-           'Questions worth answering', 'Try this week', 'Where this leads']
+    if y - 52 * mm < 16 * mm:
+        d.c.setFont('Mono', 7); d.c.setFillColor(ON_INK_3)
+        d.c.drawString(MAR, 16 * mm, 'SEVEN SECTIONS · ABOUT 8 MINUTES TO READ')
+        toc = []
+    else:
+        d.rule(MAR, y, TW); y -= 7 * mm
+        d.label('Inside · About 8 minutes to read', MAR, y); y -= 6 * mm
+        toc = ['Your map', 'What your answers keep circling', 'The loop it creates', 'Where your answers disagree',
+               'Questions worth answering', 'Try this week', 'Where this leads']
     for i, t in enumerate(toc):
         c.setFont('Mono', 7); c.setFillColor(ON_INK_3); c.drawString(MAR, y, f'0{i+1}')
         c.setFont('Geist', 9); c.setFillColor(ON_INK_2); c.drawString(MAR + 8 * mm, y, t); y -= 5.2 * mm
