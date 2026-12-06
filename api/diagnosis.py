@@ -94,19 +94,59 @@ def bad_quotes(answers, a):
     return bad
 
 
+BANNED = ['resonate', 'sit with', 'journey', 'worthy', 'healing', 'trauma', 'authentic self', 'unlock', 'transform',
+          'empower', 'deep dive', 'game-changer', 'game changer', 'manifest', 'inner child', 'wound']
+STYLE = [
+    (re.compile(r'\u2014'), 'em dash'),
+    (re.compile(r"\b(?:it'?s|it is|this is|that'?s|is|was)\s+not\b[^.!?]{0,80},\s*(?:but\s+)?(?:it'?s|it is|this is|that'?s)\b", re.I), '"it\'s not X, it\'s Y"'),
+    (re.compile(r"\bnot\b[^.!?]{1,80},\s*but\b", re.I), '"not X, but Y"'),
+    (re.compile(r",\s+not\s+(?:a |an |the )?[\w']+[.!?]", re.I), '"X, not Y"'),
+    (re.compile(r"(?:^|[.!?]\s+)Not\b[^.!?]*[.!?]\s+Just\b"), '"Not X. Just Y"'),
+]
+
+def _strings(o):
+    if isinstance(o, str): yield o
+    elif isinstance(o, dict):
+        for v in o.values(): yield from _strings(v)
+    elif isinstance(o, list):
+        for v in o: yield from _strings(v)
+
+def style_issues(a):
+    out = []
+    for t in _strings(a):
+        for rx, name in STYLE:
+            m = rx.search(t)
+            if m: out.append(f'{name} in "{t[:90]}"')
+        low = t.lower()
+        for w in BANNED:
+            if re.search(r'\b' + re.escape(w) + r'\b', low): out.append(f'banned word "{w}" in "{t[:90]}"')
+    return out
+
+def _fix_dashes(o):
+    if isinstance(o, str): return o.replace(' \u2014 ', ', ').replace('\u2014', ', ')
+    if isinstance(o, dict): return {k: _fix_dashes(v) for k, v in o.items()}
+    if isinstance(o, list): return [_fix_dashes(v) for v in o]
+    return o
+
+
 def analyse(answers):
     raw, a = ask_model(answers)
-    bad = bad_quotes(answers, a)
-    if bad:
-        note = ('These quotes are not word for word from the answers they cite: '
-                + '; '.join(f"{b.get('q')}: \"{b.get('quote')}\"" for b in bad)
-                + '. Return the full JSON again with every quote copied exactly from the cited answer.')
+    bad, sty = bad_quotes(answers, a), style_issues(a)
+    if bad or sty:
+        parts = []
+        if bad:
+            parts.append('These quotes are not word for word from the answers they cite: '
+                         + '; '.join(f"{b.get('q')}: \"{b.get('quote')}\"" for b in bad) + '.')
+        if sty:
+            parts.append('These break the voice rules: ' + '; '.join(sty[:12]) + '.')
+        note = ' '.join(parts) + ' Return the full JSON again with these fixed and everything else kept.'
         try:
             raw2, a2 = ask_model(answers, (raw, note))
-            if len(bad_quotes(answers, a2)) < len(bad):
+            if len(bad_quotes(answers, a2)) + len(style_issues(a2)) < len(bad) + len(sty):
                 a = a2
         except Exception:
             pass
+    a = _fix_dashes(a)
     # Last line of defence: never print a quote the person didn't write.
     a['contradictions'] = [ct for ct in a.get('contradictions', [])
                            if all(quote_ok(answers, ct.get(s, {}).get('q', ''), ct.get(s, {}).get('quote', '')) for s in 'ab')]
@@ -141,10 +181,11 @@ class handler(BaseHTTPRequestHandler):
             tmp = tempfile.NamedTemporaryFile(suffix='.pdf', delete=False); tmp.close()
             generate(answers, a, tmp.name)
             pdf = open(tmp.name, 'rb').read()
-            name = re.sub(r'[^A-Za-z0-9_-]', '', (a.get('firstName') or 'report'))[:40] or 'report'
+            name = re.sub(r'[^A-Za-z0-9_-]', '', (a.get('firstName') or '').split(' ')[0])[:40]
+            fname = f'{name}-Identity-Diagnosis.pdf' if name else 'Identity-Diagnosis.pdf'
             self.send_response(200)
             self.send_header('Content-Type', 'application/pdf')
-            self.send_header('Content-Disposition', f'attachment; filename="diagnosis_{name}.pdf"')
+            self.send_header('Content-Disposition', f'attachment; filename="{fname}"')
             self.send_header('Content-Length', str(len(pdf)))
             self.end_headers(); self.wfile.write(pdf)
         except Exception as e:

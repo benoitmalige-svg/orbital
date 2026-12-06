@@ -53,5 +53,5 @@ def score(answers):
     vals = [v['misalignment'] for v in out.values() if v['misalignment'] is not None]
     overall = round(sum(vals) / len(vals)) if vals else None
     out['overall'] = overall
-    out['range'] = (max(0, overall - 4), min(100, overall + 4)) if overall is not None else None
+    out['used'] = sum(v['answered'] for k, v in out.items() if k in ORDER)
     return out
