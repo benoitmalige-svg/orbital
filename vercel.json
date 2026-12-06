@@ -1490,7 +1490,7 @@
   ],
   "functions": {
     "api/diagnosis.py": {
-      "maxDuration": 120,
+      "maxDuration": 280,
       "memory": 1024,
       "includeFiles": "api/_diagnosis/**",
       "excludeFiles": "{files,library,home,les-essais,links,proximity,purpose,archive,advisory,me-seo}/**"
