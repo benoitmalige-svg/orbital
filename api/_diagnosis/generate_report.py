@@ -126,8 +126,11 @@ class Doc:
         self.label(str(self.n), W - MAR, 9 * mm, s=6, right=True)
     def need(self, h):
         if self.y - h < BOTTOM: self.page(self.dark)
-    def section(self, num, title, deck=None):
-        self.page()
+    def section(self, num, title, deck=None, fresh=True, room=70 * mm):
+        if fresh or self.y - room < BOTTOM:
+            self.page()
+        else:
+            self.y -= 8 * mm
         self.label(num, MAR, self.y); self.rule(MAR + 7 * mm, self.y + 1.2, 20 * mm)
         self.y -= 9 * mm
         self.y = self.text(title, MAR, self.y, TW, 'GeistMed', 17, TEXT, 21) - 2 * mm
@@ -214,13 +217,13 @@ def generate(answers, a, path):
     # ============ 01 Map ============
     d.section('01', 'Your misalignment map',
               'Four sections of the questionnaire. Further out means a bigger gap between how you live and what your answers say you want.')
-    R = 21 * mm
-    radar(c, W / 2, d.y - R - 6 * mm, R, sc)
-    d.y -= 2 * R + 18 * mm
+    R = 17 * mm
+    radar(c, W / 2, d.y - R - 5 * mm, R, sc)
+    d.y -= 2 * R + 16 * mm
     for k in ORDER:
         v = sc[k]['misalignment'] or 0
         why = (a.get('axes') or {}).get(k, '')
-        d.need(13 * mm + d.h(why, 'Geist', 8.5, TW, 12))
+        if d.y - (11 * mm + d.h(why, 'Geist', 8.5, TW, 12)) < 13 * mm: d.page()
         c.setFont('GeistMed', 11); c.setFillColor(TEXT); c.drawString(MAR, d.y, sc[k]['label'])
         c.drawRightString(W - MAR, d.y, str(v))
         d.label(f"from {sc[k]['answered']} answers", MAR + 30 * mm, d.y + 0.5, s=6.5)
@@ -228,7 +231,7 @@ def generate(answers, a, path):
         c.setFillColor(RULE); c.rect(MAR, d.y, TW, 1.1, fill=1, stroke=0)
         c.setFillColor(TEXT); c.rect(MAR, d.y, TW * v / 100, 1.1, fill=1, stroke=0)
         d.y -= 5 * mm
-        d.y = d.text(why, MAR, d.y, TW, 'Geist', 8.5, TEXT_2, 12) - 4 * mm
+        d.y = d.text(why, MAR, d.y, TW, 'Geist', 8.5, TEXT_2, 12) - 3 * mm
 
     d.page()
     d.label('01 · Where you placed yourself', MAR, d.y); d.y -= 4 * mm
@@ -361,13 +364,13 @@ def generate(answers, a, path):
         d.y = d.text(cost, MAR, d.y - 13 * mm, TW, 'Geist', 12.5, TEXT, 17.5) - 4 * mm
 
     # ============ 05 Questions ============
-    d.section('05', 'Questions worth answering', 'Write the answers by hand, in one notebook. Not in your head. Write until you surprise yourself.')
+    d.section('05', 'Questions worth answering', 'Write the answers by hand, in one notebook. Not in your head. Write until you surprise yourself.', fresh=False, room=85 * mm)
     for i, q in enumerate((a.get('questions') or [])[:5]):
         qh = d.h(q, 'GeistMed', 11, TW - 9 * mm, 15.5)
-        d.need(qh + 14 * mm)
+        d.need(qh + 9 * mm)
         c.setFont('Mono', 7.5); c.setFillColor(TEXT_3); c.drawString(MAR, d.y + 0.5, f'{i+1:02d}')
         d.y = d.text(q, MAR + 9 * mm, d.y, TW - 9 * mm, 'GeistMed', 11, TEXT, 15.5) - 4 * mm
-        d.rule(MAR + 9 * mm, d.y, TW - 9 * mm, RULE, 0.4); d.y -= 8 * mm
+        d.rule(MAR + 9 * mm, d.y, TW - 9 * mm, RULE, 0.4); d.y -= 6.5 * mm
 
     # ============ 06 Experiments ============
     exps = list((a.get('experiments') or [])[:2])
