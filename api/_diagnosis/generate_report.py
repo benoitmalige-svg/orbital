@@ -13,6 +13,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.utils import simpleSplit
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import json, math, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -194,7 +195,7 @@ def generate(answers, a, path):
     name = (a.get('firstName') or answers.get('name') or 'You').strip()
     sc = score(answers)
     d = Doc(path, name); c = d.c
-    today = datetime.now().strftime('%B %-d, %Y')
+    today = datetime.now(ZoneInfo('America/Cancun')).strftime('%B %-d, %Y')
     lo, hi = sc['range'] or (0, 0)
 
     # ===================== Cover =====================
