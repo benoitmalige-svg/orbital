@@ -15,6 +15,9 @@ const SOURCES = {
   // Identity Audit, Discovery journey (website and every other entry point). Starts the
   // discovery automation instead; the theme tag is added later by /api/diagnosis.
   'quiz-discovery': ['identity audit - discovery'],
+  // 15-minute video page, third option ("send me the three ideas"). Starts the video
+  // variant of the evergreen Protocol sequence.
+  'video-notes': ['video notes'],
   waitlist: ['waitlist'],
   newsletter: [],
 };
