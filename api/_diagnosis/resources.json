@@ -13,8 +13,16 @@
       "url": "https://gap.benoitmalige.com/?from=audit",
       "format": "video",
       "free": true,
-      "subjects": ["The brain & neuroscience", "Habits & performance", "Identity & the self"],
-      "addresses": ["I understand my patterns but my behavior does not change", "why insight alone does not change habits", "why the body resists a new identity"],
+      "subjects": [
+        "The brain & neuroscience",
+        "Habits & performance",
+        "Identity & the self"
+      ],
+      "addresses": [
+        "I understand my patterns but my behavior does not change",
+        "why insight alone does not change habits",
+        "why the body resists a new identity"
+      ],
       "audience": "People with real self-awareness who keep repeating the same behavior",
       "prerequisites": [],
       "stage": "discover",
@@ -27,8 +35,14 @@
       "url": "https://identity-tax.benoitmalige.com/",
       "format": "book excerpt",
       "free": true,
-      "subjects": ["Identity & the self", "Purpose & meaning"],
-      "addresses": ["staying consistent with a version of yourself you no longer want to be", "the cost of an identity you never chose"],
+      "subjects": [
+        "Identity & the self",
+        "Purpose & meaning"
+      ],
+      "addresses": [
+        "staying consistent with a version of yourself you no longer want to be",
+        "the cost of an identity you never chose"
+      ],
       "audience": "People who suspect they are living a life built around an old self-image",
       "prerequisites": [],
       "stage": "discover",
@@ -41,8 +55,14 @@
       "url": "https://book.benoitmalige.com/",
       "format": "book excerpt",
       "free": true,
-      "subjects": ["Overthinking & decisions", "Identity & the self"],
-      "addresses": ["understanding life becoming a substitute for living it", "overthinking instead of acting"],
+      "subjects": [
+        "Overthinking & decisions",
+        "Identity & the self"
+      ],
+      "addresses": [
+        "understanding life becoming a substitute for living it",
+        "overthinking instead of acting"
+      ],
       "audience": "Thoughtful people who analyse more than they act",
       "prerequisites": [],
       "stage": "discover",
@@ -55,8 +75,15 @@
       "url": "https://me.benoitmalige.com/library",
       "format": "page",
       "free": true,
-      "subjects": ["Identity & the self", "Overthinking & decisions", "Purpose & meaning", "The brain & neuroscience"],
-      "addresses": ["finding essays by subject"],
+      "subjects": [
+        "Identity & the self",
+        "Overthinking & decisions",
+        "Purpose & meaning",
+        "The brain & neuroscience"
+      ],
+      "addresses": [
+        "finding essays by subject"
+      ],
       "audience": "Anyone",
       "prerequisites": [],
       "stage": "discover",
@@ -70,10 +97,17 @@
       "format": "book",
       "free": false,
       "price": "$29",
-      "subjects": ["Identity & the self", "Purpose & meaning"],
-      "addresses": ["how to stop paying for a self you never chose"],
+      "subjects": [
+        "Identity & the self",
+        "Purpose & meaning"
+      ],
+      "addresses": [
+        "how to stop paying for a self you never chose"
+      ],
       "audience": "People who read the introduction and want the full argument",
-      "prerequisites": ["excerpt-identity-tax"],
+      "prerequisites": [
+        "excerpt-identity-tax"
+      ],
       "stage": "explore",
       "available": true,
       "summary": "Three years of studying my own behavior, condensed into under 200 pages."
@@ -85,10 +119,18 @@
       "format": "book",
       "free": false,
       "price": "$39",
-      "subjects": ["Overthinking & decisions", "Identity & the self"],
-      "addresses": ["overthinking", "understanding as a substitute for living"],
+      "subjects": [
+        "Overthinking & decisions",
+        "Identity & the self"
+      ],
+      "addresses": [
+        "overthinking",
+        "understanding as a substitute for living"
+      ],
       "audience": "People who read the free chapter and want the rest",
-      "prerequisites": ["excerpt-ufyt"],
+      "prerequisites": [
+        "excerpt-ufyt"
+      ],
       "stage": "explore",
       "available": true,
       "summary": "What happens when understanding life becomes a substitute for living it."
@@ -100,8 +142,13 @@
       "format": "membership",
       "free": false,
       "price": "monthly",
-      "subjects": ["Purpose & meaning", "Identity & the self"],
-      "addresses": ["wanting a slower, deeper conversation about ideas"],
+      "subjects": [
+        "Purpose & meaning",
+        "Identity & the self"
+      ],
+      "addresses": [
+        "wanting a slower, deeper conversation about ideas"
+      ],
       "audience": "Readers who want long-form thinking in print",
       "prerequisites": [],
       "stage": "explore",
@@ -115,10 +162,19 @@
       "format": "course",
       "free": false,
       "price": "$247",
-      "subjects": ["Habits & performance", "Identity & the self", "The brain & neuroscience"],
-      "addresses": ["turning self-understanding into a different daily life", "practising a new identity every day for 60 days"],
+      "subjects": [
+        "Habits & performance",
+        "Identity & the self",
+        "The brain & neuroscience"
+      ],
+      "addresses": [
+        "turning self-understanding into a different daily life",
+        "practising a new identity every day for 60 days"
+      ],
       "audience": "People who understand the gap between knowing and doing and want a method",
-      "prerequisites": ["video-gap"],
+      "prerequisites": [
+        "video-gap"
+      ],
       "stage": "practice",
       "available": true,
       "summary": "One journal written from both ends, 60 days, self-directed."
@@ -130,8 +186,15 @@
       "format": "call",
       "free": false,
       "price": "$300",
-      "subjects": ["Work, money & business", "Overthinking & decisions", "Relationships & boundaries", "Identity & the self"],
-      "addresses": ["a specific decision or situation to think through with someone"],
+      "subjects": [
+        "Work, money & business",
+        "Overthinking & decisions",
+        "Relationships & boundaries",
+        "Identity & the self"
+      ],
+      "addresses": [
+        "a specific decision or situation to think through with someone"
+      ],
       "audience": "People who asked for direct help",
       "prerequisites": [],
       "stage": "work-with-me",
@@ -145,13 +208,34 @@
       "format": "advisory",
       "free": false,
       "price": "by application",
-      "subjects": ["Work, money & business", "Identity & the self"],
-      "addresses": ["an ongoing private advisory relationship"],
+      "subjects": [
+        "Work, money & business",
+        "Identity & the self"
+      ],
+      "addresses": [
+        "an ongoing private advisory relationship"
+      ],
       "audience": "A maximum of three people at a time",
       "prerequisites": [],
       "stage": "work-with-me",
       "available": false,
       "summary": "An ongoing private advisory relationship with no more than three people at a time. Hidden until the application flow is live."
     }
-  ]
+  ],
+  "exclude_essays": {
+    "_about": "Essays never recommended (they end with a paid pitch or are announcements). Remove a slug once its pitch is taken out of the newsletter archive.",
+    "slugs": [
+      "scar-tissue",
+      "you-are-not-a-noun",
+      "the-anti-guru-curiosity-gap",
+      "what-if-your-personality-started-as-a-decision",
+      "how-to-tell-if-you-re-about-to-make-a-bad-decision",
+      "the-neuroscience-of-i-don-t-feel-like-it",
+      "we-can-fix-this",
+      "what-if-your-problem-isn-t-the-problem",
+      "the-hidden-messages-in-everyday-friction",
+      "i-duplicated-my-brain",
+      "your-thinking-is-atrophying-here-s-what-i-m-doing-about-it"
+    ]
+  }
 }

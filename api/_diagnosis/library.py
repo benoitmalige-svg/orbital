@@ -17,7 +17,13 @@ SKIP_TOPICS = {'Announcements & offers'}
 MIN_DATE = '2026-01-01'  # older essays are not recommended (Benoit prefers the 2026 writing)
 
 
+def _excluded():
+    with open(os.path.join(_HERE, 'resources.json'), encoding='utf-8') as f:
+        return set((json.load(f).get('exclude_essays') or {}).get('slugs') or [])
+
+
 def _essays():
+    skip = _excluded()
     data = None
     try:
         req = urllib.request.Request(LIBRARY_URL, headers={'User-Agent': 'identity-audit'})
@@ -31,7 +37,7 @@ def _essays():
     out = []
     for e in data:
         topics = e.get('topics') or []
-        if not e.get('slug') or SKIP_TOPICS.intersection(topics) or str(e.get('date') or '') < MIN_DATE:
+        if not e.get('slug') or e['slug'] in skip or SKIP_TOPICS.intersection(topics) or str(e.get('date') or '') < MIN_DATE:
             continue
         out.append({
             'id': 'essay:' + e['slug'],
