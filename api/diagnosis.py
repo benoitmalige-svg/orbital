@@ -61,26 +61,34 @@ def answers_from(payload):
     return out
 
 
+LAST_LOOKUP = {}
+
+
 def eden_journey(email):
     """Fallback: the signup webhook records the journey on the Eden contact seconds after submission."""
     key = os.environ.get('EDEN_API_KEY')
+    LAST_LOOKUP.clear(); LAST_LOOKUP['has_key'] = bool(key)
     if not key or not email:
         return None
     import urllib.request, urllib.parse
     from datetime import datetime, timezone
     req = urllib.request.Request('https://api.eden.so/store-app/v1/email-contacts/' + urllib.parse.quote(email.strip().lower()),
-                                 headers={'Authorization': 'Bearer ' + key})
+                                 headers={'Authorization': 'Bearer ' + key, 'User-Agent': 'benoitmalige-audit/1.0',
+                                          'Accept': 'application/json'})
     try:
         with urllib.request.urlopen(req, timeout=8) as r:
             d = json.loads(r.read().decode() or '{}')
         c = d.get('contact') or d.get('data') or d
         f = c.get('fields') or {}
+        LAST_LOOKUP.update({'top_keys': list(d.keys())[:12], 'contact_keys': list(c.keys())[:20] if isinstance(c, dict) else str(type(c)),
+                            'fields': {k: v for k, v in f.items() if 'journey' in k} if isinstance(f, dict) else str(f)[:200]})
         j, at = f.get('audit_journey'), f.get('audit_journey_at')
         if j in ('practice', 'discovery') and at:
             age = (datetime.now(timezone.utc) - datetime.fromisoformat(str(at).replace('Z', '+00:00'))).total_seconds()
             if age < 30 * 60:
                 return j
     except Exception as e:
+        LAST_LOOKUP['error'] = repr(e)[:300]
         print('eden journey lookup:', repr(e))
     return None
 
@@ -299,7 +307,8 @@ def push_to_eden(email, tags):
     import urllib.request
     body = json.dumps({'email': email.strip().lower(), 'tags': tags}).encode()
     req = urllib.request.Request('https://api.eden.so/store-app/v1/email-contacts', data=body, method='POST',
-                                 headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
+                                 headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+                                          'User-Agent': 'benoitmalige-audit/1.0', 'Accept': 'application/json'})
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
             return 200 <= r.status < 300
@@ -336,7 +345,7 @@ class handler(BaseHTTPRequestHandler):
             if journey == 'discovery' and not debug:
                 push_to_eden(answers.get('email', ''), eden_tags(a))
             if debug:
-                return self._json(200, {'journey': journey, 'eden_tags': eden_tags(a) if journey == 'discovery' else [],
+                return self._json(200, {'journey': journey, 'lookup': LAST_LOOKUP, 'eden_tags': eden_tags(a) if journey == 'discovery' else [],
                                         'answers': answers, 'analysis': a})
             tmp = tempfile.NamedTemporaryFile(suffix='.pdf', delete=False); tmp.close()
             generate(answers, a, tmp.name)
