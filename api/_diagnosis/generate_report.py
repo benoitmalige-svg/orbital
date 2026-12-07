@@ -29,7 +29,7 @@ ON_INK, ON_INK_2, ON_INK_3, RULE_INK = HexColor('#F2F0EB'), HexColor('#A7A49D'),
 TEXT, TEXT_2, TEXT_3, RULE, STONE = HexColor('#191919'), HexColor('#555555'), HexColor('#8A8A8A'), HexColor('#D8D6D1'), HexColor('#ECE9E3')
 FAINT = HexColor('#BDBAB3')
 
-PROTOCOL_URL = 'https://60days.benoitmalige.com/?utm_source=diagnosis&utm_medium=pdf'
+PROTOCOL_URL = 'https://thesecondlife.eden.so/protocol/?utm_source=diagnosis&utm_medium=pdf'
 W, H = A4
 MAR = 18 * mm
 TW = W - 2 * MAR
