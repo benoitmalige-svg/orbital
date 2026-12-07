@@ -14,6 +14,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 LIBRARY_URL = 'https://me.benoitmalige.com/library/library.json'
 ESSAY_BASE = 'https://thesecondlife.eden.so/newsletter/'
 SKIP_TOPICS = {'Announcements & offers'}
+MIN_DATE = '2026-01-01'  # older essays are not recommended (Benoit prefers the 2026 writing)
 
 
 def _essays():
@@ -30,7 +31,7 @@ def _essays():
     out = []
     for e in data:
         topics = e.get('topics') or []
-        if not e.get('slug') or SKIP_TOPICS.intersection(topics):
+        if not e.get('slug') or SKIP_TOPICS.intersection(topics) or str(e.get('date') or '') < MIN_DATE:
             continue
         out.append({
             'id': 'essay:' + e['slug'],
