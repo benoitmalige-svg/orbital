@@ -273,18 +273,18 @@ def clean_explore(answers, items, cands):
 # recommended one, the matching email is skipped (tag "seen: <id>").
 EMAIL_RESOURCES = {  # resource id -> short tag code (Eden tag names must stay short)
     'video-gap': 'video',
-    'essay:why-you-know-what-to-do-and-still-don-t-do-it': 'know-do',
-    'essay:you-have-3-brains-and-2-of-them-don-t-speak-english': '3-brains',
-    'essay:killing-your-personality': 'personality',
-    'essay:what-if-your-personality-started-as-a-decision': 'decision-personality',
-    'essay:how-to-tell-if-you-re-about-to-make-a-bad-decision': 'bad-decision',
+    'essay:know-less': 'know-less',
+    'essay:the-undefeated-life': 'undefeated',
+    'essay:desire-paths': 'desire-paths',
+    'essay:the-art-of-camouflaging-through-achievement': 'camouflaging',
     'essay:you-re-asking-the-right-questions-in-the-wrong-order': 'wrong-order',
+    'essay:let-s-have-a-chat-real-quick': 'lets-chat',
     'essay:an-identity-worth-keeping-is-one-the-past-cannot-prove': 'identity-keeping',
     'essay:the-words-that-write-your-life': 'words',
-    'essay:the-prison-you-build-while-trying-to-prove-you-belong': 'prove-belong',
-    'essay:why-they-ll-never-get-you-and-why-that-s-okay': 'never-get-you',
+    'essay:the-problem-you-can-t-solve-because-it-has-no-solution': 'no-solution',
+    'essay:i-ll-keep-it-a-secret': 'secret',
     'essay:you-don-t-owe-your-potential-anything-2': 'potential',
-    'essay:the-gift-of-limits': 'limits',
+    'essay:unused-potential-does-not-carry-over-when-you-die-it-may-be-time-to-use-it': 'unused-potential',
 }
 
 
