@@ -223,19 +223,10 @@
     }
   ],
   "exclude_essays": {
-    "_about": "Essays never recommended (they end with a paid pitch or are announcements). Remove a slug once its pitch is taken out of the newsletter archive.",
+    "_about": "Never recommended: short announcements, not essays. Add a slug here to keep any essay out of recommendations.",
     "slugs": [
-      "scar-tissue",
-      "you-are-not-a-noun",
-      "the-anti-guru-curiosity-gap",
-      "what-if-your-personality-started-as-a-decision",
-      "how-to-tell-if-you-re-about-to-make-a-bad-decision",
-      "the-neuroscience-of-i-don-t-feel-like-it",
       "we-can-fix-this",
-      "what-if-your-problem-isn-t-the-problem",
-      "the-hidden-messages-in-everyday-friction",
-      "i-duplicated-my-brain",
-      "your-thinking-is-atrophying-here-s-what-i-m-doing-about-it"
+      "what-if-your-problem-isn-t-the-problem"
     ]
   }
 }
