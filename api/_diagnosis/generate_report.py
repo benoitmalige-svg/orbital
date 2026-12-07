@@ -66,6 +66,15 @@ HOW = [
     ('Built on my framework', 'The text is generated from your answers, following the patterns and rules I set: '
      'no invented facts or numbers, no diagnosis, and any guess is marked as one.'),
 ]
+NOTE_DISCOVERY = NOTE[:2] + [
+    "This report is generated from your answers, using what I've learned to look for. Think of it as a mirror built on "
+    "everything I've observed. The last page points to a few things worth exploring next, chosen from what you wrote.",
+]
+EXPLORE_CLOSE = ("Read what's useful, skip what isn't. "
+                 "If something in this report surprised you, reply to the email it came with and tell me.")
+FORMAT_LABEL = {'video': 'Video', 'essay': 'Essay', 'book excerpt': 'Book excerpt', 'page': 'Library',
+                'exercise': 'Exercise'}
+
 MECH = ("Understanding the pattern is the easy part. The hard part is a different morning, sixty times in a row. "
         "That is what the Double-Entry Protocol is for.")
 CLOSE = ("If this report named something true, you don't need to decide anything today. Start with tomorrow morning. "
@@ -240,7 +249,8 @@ def generate(answers, a, path):
 
     d.rule(MAR, y, TW); y -= 8 * mm
     d.label('A note from Benoit', MAR, y); y -= 6 * mm
-    for para in NOTE:
+    discovery = a.get('journey') == 'discovery'
+    for para in (NOTE_DISCOVERY if discovery else NOTE):
         y = d.text(para, MAR, y, TW * 0.74, 'Geist', 8.5, ON_INK_2, 13) - 3 * mm
     c.setFont('GeistMed', 8.5); c.setFillColor(ON_INK); c.drawString(MAR, y - 1 * mm, 'Benoit')
 
@@ -342,8 +352,10 @@ def generate(answers, a, path):
         d.text('Check whether it is true. And whether it has always been true.', bx + 5 * mm, yy, colw3 - 10 * mm, 'Geist', 7.5, TEXT_2, 11)
     d.y = top - max(ph, bh2) - 6 * mm
     d.need(12 * mm)
-    d.y = d.text('Seeing the loop is the first half. The second half is a different morning, repeated. '
-                 'The last section shows the practice I built for that.', MAR, d.y, TW * 0.9, 'Geist', 8, TEXT_3, 12) - 6 * mm
+    d.y = d.text(('Seeing the loop is the first half. The last section points to a few things worth exploring next.')
+                 if a.get('journey') == 'discovery' else
+                 ('Seeing the loop is the first half. The second half is a different morning, repeated. '
+                  'The last section shows the practice I built for that.'), MAR, d.y, TW * 0.9, 'Geist', 8, TEXT_3, 12) - 6 * mm
     if needs_care(answers):
         d.need(d.h(CARE, 'Geist', 8, TW, 12) + 8 * mm)
         d.rule(MAR, d.y + 2 * mm, TW); d.y -= 3 * mm
@@ -410,6 +422,59 @@ def generate(answers, a, path):
     d.y -= eh + 10 * mm
 
     # ===================== 07 Next =====================
+    if a.get('journey') == 'discovery':
+        explore_section(d, c, a)
+    else:
+        protocol_section(d, c, a)
+
+    # ===================== How it works + notice =====================
+    how_and_notice(d, c)
+    d.save()
+
+
+def explore_section(d, c, a):
+    """Discovery journey: up to three free resources chosen for this person, or a question to take away."""
+    items = (a.get('explore') or [])[:3]
+    fb = (a.get('fallback') or '').strip()
+    inner = TW - 16 * mm
+    rows = []
+    for ex in items:
+        fmt = FORMAT_LABEL.get(ex.get('format'), (ex.get('format') or '').capitalize())
+        if ex.get('minutes'):
+            fmt += f" · {ex['minutes']} min"
+        rows.append((fmt, ex.get('title', ''), ex.get('why', ''), ex.get('url', '')))
+    rows_h = sum(d.h(t, 'GeistMed', 10.5, inner, 14) + d.h(w, 'Geist', 8.5, inner, 12.5) + 17 * mm for _, t, w, _u in rows)
+    fb_label = 'A question to take with you' if not items else 'One more thing to try'
+    fb_h = (d.h(fb, 'GeistMed', 10, inner, 14) + 12 * mm) if fb and len(items) < 3 else 0
+    close = ({1: "It's free. ", 2: 'Both are free. ', 3: 'All of these are free. '}.get(len(items), '') + EXPLORE_CLOSE)
+    bh = rows_h + fb_h + d.h(close, 'Geist', 8.5, inner, 12.5) + 24 * mm
+    d.section('07', 'A few things worth exploring', bh)
+    top = d.y + 2 * mm
+    c.setFillColor(INK); c.rect(MAR, top - bh, TW, bh, fill=1, stroke=0)
+    x0 = MAR + 8 * mm
+    d.label('Chosen from your answers', x0, top - 8 * mm, HexColor('#8C8A85'))
+    yy = top - 14 * mm
+    for fmt, title, why, url in rows:
+        d.rule(x0, yy + 1 * mm, inner, RULE_INK); yy -= 4 * mm
+        d.label(fmt, x0, yy, HexColor('#8C8A85'), 5.8)
+        yy -= 5 * mm
+        y_title = yy
+        yy = d.text(title + '  \u2197', x0, yy, inner, 'GeistMed', 10.5, ON_INK, 14)
+        if url:
+            c.linkURL(url, (x0, yy + 2 * mm, x0 + inner, y_title + 4 * mm), relative=0)
+        yy = d.text(why, x0, yy - 1 * mm, inner, 'Geist', 8.5, ON_INK_2, 12.5) - 5 * mm
+    if fb_h:
+        d.rule(x0, yy + 1 * mm, inner, RULE_INK); yy -= 4 * mm
+        d.label(fb_label, x0, yy, HexColor('#8C8A85'), 5.8); yy -= 5 * mm
+        yy = d.text(fb, x0, yy, inner, 'GeistMed', 10, ON_INK, 14) - 5 * mm
+    d.rule(x0, yy + 1 * mm, inner, RULE_INK); yy -= 4 * mm
+    yy = d.text(close, x0, yy, inner, 'Geist', 8.5, ON_INK_2, 12.5)
+    c.setFont('GeistMed', 8.5); c.setFillColor(ON_INK); c.drawString(x0, yy - 2 * mm, 'Benoit')
+    d.y = top - bh - 10 * mm
+
+
+def protocol_section(d, c, a):
+    """Practice journey (from the 15-minute video): unchanged."""
     bridge = a.get('bridge', '')
     rows = [('Morning · 15 minutes', 'Write one specific day from your future as if you already lived it. Then what that person would do today. A few minutes of mental rehearsal.'),
             ('During the day', 'A running record of evidence that the future you wrote is starting to show up.'),
@@ -442,7 +507,8 @@ def generate(answers, a, path):
     c.setFont('GeistMed', 8.5); c.setFillColor(ON_INK); c.drawString(bx + bw + 6 * mm, cy2 - 1 * mm, 'Benoit')
     d.y = top - bh - 10 * mm
 
-    # ===================== How it works + notice =====================
+
+def how_and_notice(d, c):
     hw = (TW - 3 * 5 * mm) / 4
     hh = max(d.h(b, 'Geist', 7, hw, 10.5) for _, b in HOW) + 12 * mm
     dh = d.h(DISC, 'Geist', 6.5, TW, 9.5) + 8 * mm
@@ -456,7 +522,6 @@ def generate(answers, a, path):
     d.y -= hh + 4 * mm
     d.label('Important notice', MAR, d.y); d.y -= 4.5 * mm
     d.text(DISC, MAR, d.y, TW, 'Geist', 6.5, TEXT_3, 9.5)
-    d.save()
 
 
 if __name__ == '__main__':

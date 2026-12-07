@@ -76,8 +76,62 @@ OUTPUT: valid JSON only, no markdown, exactly this shape:
 The "axes" sentences explain four calculated scores (Surface = daily life vs values, Internal = connection to what they want, Next version = how close they are to acting, Deathbed = regret risk); never mention numbers. Exactly 3 evidence items, exactly 3 contradictions, 5 questions, 2 experiments. Every "quote" must be copied exactly, word for word, from the answer it cites (a short fragment is fine). For multiple-choice answers, quote the option text they chose."""
 
 
-def user_message(answers):
+def user_message(answers, catalog=None):
     out = [f"First name: {answers.get('name', '').strip()}", '']
     for k, q in QUESTIONS.items():
         out.append(f"{k.upper()}. {q}\nAnswer: {answers.get(k, '').strip() or '(no answer)'}")
+    if catalog:
+        out += ['', 'CATALOG (id | format | title | summary | subjects):', catalog]
     return '\n'.join(out)
+
+
+# ---------------------------------------------------------------------------
+# Discovery journey: same diagnosis, no product recommendation. The report ends
+# with "A few things worth exploring", chosen from the resource catalog.
+# The Practice journey (people arriving from the 15-minute video) keeps
+# SYSTEM_PROMPT above, unchanged.
+# ---------------------------------------------------------------------------
+
+# Email modules. The model picks the one theme closest to the person's answers;
+# only this theme name (never their answers) is stored in the email system.
+THEMES = {
+    'knowing-vs-doing': 'they understand their patterns well but keep repeating the behavior',
+    'inherited-ambition': 'they question whether what they chase is really theirs (inherited desires, approval, society)',
+    'decisions': 'a decision they keep postponing, or doubt about their own judgment',
+    'self-image': 'an identity or self-description they feel locked into',
+    'approval': 'needing to be seen, understood, or to prove they are enough',
+    'meaning': 'questioning what it is all for: purpose, time, regret',
+}
+
+_DISCOVERY_INTRO = ("You write a personal Identity Audit for Benoit Malige's readers. The reader found the audit "
+                    "on his website and answered 20 questions. Show them, clearly and specifically, what their own "
+                    "answers say when they are put side by side, and the pattern underneath.")
+
+_DISCOVERY_NEXT = """WHAT TO EXPLORE NEXT
+The report ends with "A few things worth exploring". This is help, never a sales pitch. From the CATALOG at the end of the user message, choose up to 3 resources that would be the most useful thing for THIS person to discover next, given what they wrote.
+- Only ids from the CATALOG, copied exactly. Never invent a resource, title or link.
+- For each, "why": 1-2 short sentences tying it to something specific they wrote. If you quote them, copy their words exactly.
+- If they show real self-awareness but keep repeating the same behavior (for example they "know what they want", name their loop clearly, yet are "gathering courage" or "just thinking about it"), include video-gap and say why it fits them.
+- If they question whether their ambitions are their own, prefer something on inherited desires. If they are stuck on a decision, prefer judgment and decision-making.
+- Vary the formats when it helps. Fewer is better than a weak match: return 0, 1 or 2 if that is all that genuinely fits.
+- If you return fewer than 3, write "fallback": one reflective question or one small practical experiment built from their answers (1-2 sentences). Otherwise fallback is "".
+
+OBSERVATIONS (never shown to the reader, never sent to any marketing system; contextual notes, not classifications)
+Write short neutral notes: what they struggle with, what they are trying to understand, what they seem to avoid, the gap between what they say they want and what they do, which areas it touches (any of: personal, professional, relational, existential), how ready they seem to act (low, medium, high, from Q15 and Q8), and up to 3 catalog subjects that seem to interest them. Never guess income, spending power or willingness to buy.
+Then pick the ONE theme closest to their answers, from this list only:
+""" + '\n'.join(f'- {k}: {v}' for k, v in THEMES.items())
+
+_DISCOVERY_SHAPE_OLD = ' "bridge": "exactly 2 short sentences"\n}'
+_DISCOVERY_SHAPE_NEW = (' "explore": [{"id": "catalog id", "why": "1-2 sentences"}],\n'
+                        ' "fallback": "one question or experiment, or empty",\n'
+                        ' "observations": {"struggle": "", "understanding": "", "avoiding": "", "gap": "", '
+                        '"areas": ["personal"], "readiness": "low|medium|high", "interests": ["subject"]},\n'
+                        ' "theme": "one theme name from the list"\n}')
+
+_start = SYSTEM_PROMPT.index('GROUND RULES')
+_next_s = SYSTEM_PROMPT.index('THE NEXT STEP')
+_out_s = SYSTEM_PROMPT.index('OUTPUT:')
+SYSTEM_PROMPT_DISCOVERY = (_DISCOVERY_INTRO + '\n\n' + SYSTEM_PROMPT[_start:_next_s] + _DISCOVERY_NEXT + '\n\n'
+                           + SYSTEM_PROMPT[_out_s:].replace(_DISCOVERY_SHAPE_OLD, _DISCOVERY_SHAPE_NEW)
+                           .replace('5 questions, 2 experiments.', '5 questions, 2 experiments, at most 3 explore items.'))
+assert _DISCOVERY_SHAPE_OLD in SYSTEM_PROMPT and 'bridge' not in SYSTEM_PROMPT_DISCOVERY

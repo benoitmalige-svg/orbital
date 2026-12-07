@@ -11,8 +11,9 @@ from http.server import BaseHTTPRequestHandler
 import json, os, re, sys, tempfile, time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '_diagnosis'))
-from prompt import SYSTEM_PROMPT, user_message          # noqa: E402
-from generate_report import generate, quote_ok           # noqa: E402
+from prompt import SYSTEM_PROMPT, SYSTEM_PROMPT_DISCOVERY, THEMES, user_message  # noqa: E402
+from generate_report import generate, quote_ok, norm      # noqa: E402
+import library                                            # noqa: E402
 
 MODEL = 'claude-sonnet-5-5'
 FORM_ID = 'woXLQM'
@@ -60,17 +61,78 @@ def answers_from(payload):
     return out
 
 
-def ask_model(answers, feedback=None):
+def eden_journey(email):
+    """Fallback: the signup webhook records the journey on the Eden contact seconds after submission."""
+    key = os.environ.get('EDEN_API_KEY')
+    if not key or not email:
+        return None
+    import urllib.request, urllib.parse
+    from datetime import datetime, timezone
+    req = urllib.request.Request('https://api.eden.so/store-app/v1/email-contacts/' + urllib.parse.quote(email.strip().lower()),
+                                 headers={'Authorization': 'Bearer ' + key})
+    try:
+        with urllib.request.urlopen(req, timeout=8) as r:
+            d = json.loads(r.read().decode() or '{}')
+        c = d.get('contact') or d.get('data') or d
+        f = c.get('fields') or {}
+        j, at = f.get('audit_journey'), f.get('audit_journey_at')
+        if j in ('practice', 'discovery') and at:
+            age = (datetime.now(timezone.utc) - datetime.fromisoformat(str(at).replace('Z', '+00:00'))).total_seconds()
+            if age < 30 * 60:
+                return j
+    except Exception as e:
+        print('eden journey lookup:', repr(e))
+    return None
+
+
+def journey_from(payload):
+    """'practice' when the person came from the 15-minute video (link carries ?journey=practice),
+    'discovery' for every other entry point (website, links page, anything without the marker)."""
+    p = payload.get('data', payload) if isinstance(payload.get('data'), dict) else payload
+    vals = []
+    if isinstance(payload.get('journey'), str):
+        vals.append(payload['journey'])
+    fields = p.get('fields') or {}
+    if isinstance(fields, list):
+        vals += [str(f.get('value') or '') for f in fields if str(f.get('label', '')).strip().lower() == 'journey']
+    elif isinstance(fields, dict):
+        vals += [str(v or '') for k, v in fields.items() if str(k).strip().lower() == 'journey']
+    for v in (p.get('fieldsById') or {}).values():
+        if isinstance(v, str) and v.strip().lower() in ('practice', 'discovery'):
+            vals.append(v)
+    vals = [v.strip().lower() for v in vals if v and v.strip()]
+    if 'practice' in vals:
+        return 'practice'
+    if 'discovery' in vals:
+        return 'discovery'
+    return None  # not in the payload: ask Eden, then default to discovery
+
+
+def resolve_journey(payload, email):
+    j = journey_from(payload)
+    if j:
+        return j
+    # Tally fires the signup webhook and Make at the same moment; give the webhook a few seconds.
+    for wait in (3, 5, 8):
+        time.sleep(wait)
+        j = eden_journey(email)
+        if j:
+            return j
+    return 'discovery'
+
+
+def ask_model(answers, feedback=None, journey='practice', catalog=None):
     import anthropic
     client = anthropic.Anthropic(api_key=os.environ['ANTHROPIC_API_KEY'], max_retries=4)
-    messages = [{'role': 'user', 'content': user_message(answers)}]
+    system = SYSTEM_PROMPT_DISCOVERY if journey == 'discovery' else SYSTEM_PROMPT
+    messages = [{'role': 'user', 'content': user_message(answers, catalog if journey == 'discovery' else None)}]
     if feedback:
         messages += [{'role': 'assistant', 'content': feedback[0]},
                      {'role': 'user', 'content': feedback[1]}]
     last = None
     for attempt in range(3):
         try:
-            r = client.messages.create(model=MODEL, max_tokens=16000, system=SYSTEM_PROMPT, messages=messages)
+            r = client.messages.create(model=MODEL, max_tokens=16000, system=system, messages=messages)
             raw = ''.join(getattr(blk, 'text', '') for blk in r.content if getattr(blk, 'type', '') == 'text').strip()
             raw = re.sub(r'^```(json)?|```$', '', raw).strip()
             m = re.search(r'\{.*\}', raw, re.S)
@@ -91,7 +153,21 @@ def bad_quotes(answers, a):
     for ev in a.get('evidence', []):
         if not quote_ok(answers, ev.get('q', ''), ev.get('quote', '')):
             bad.append(ev)
+    for ex in a.get('explore', []) or []:
+        for qt in quoted_spans(ex.get('why', '')):
+            if not any_answer_has(answers, qt):
+                bad.append({'q': 'explore ' + str(ex.get('id')), 'quote': qt})
     return bad
+
+
+_QUOTED = re.compile(r'[\u201c"]([^\u201d"]{3,})[\u201d"]')
+
+def quoted_spans(t):
+    return _QUOTED.findall(t or '')
+
+def any_answer_has(answers, quote):
+    n = norm(quote)
+    return bool(n) and any(n in norm(v) for k, v in answers.items() if k.startswith('q'))
 
 
 BANNED = ['resonate', 'sit with', 'journey', 'worthy', 'healing', 'trauma', 'authentic self', 'unlock', 'transform',
@@ -129,8 +205,10 @@ def _fix_dashes(o):
     return o
 
 
-def analyse(answers):
-    raw, a = ask_model(answers)
+def analyse(answers, journey='practice'):
+    cands = library.candidates(library.load()) if journey == 'discovery' else {}
+    catalog = library.catalog_text(cands) if cands else None
+    raw, a = ask_model(answers, journey=journey, catalog=catalog)
     bad, sty = bad_quotes(answers, a), style_issues(a)
     if bad or sty:
         parts = []
@@ -141,7 +219,7 @@ def analyse(answers):
             parts.append('These break the voice rules: ' + '; '.join(sty[:12]) + '.')
         note = ' '.join(parts) + ' Return the full JSON again with these fixed and everything else kept.'
         try:
-            raw2, a2 = ask_model(answers, (raw, note))
+            raw2, a2 = ask_model(answers, (raw, note), journey=journey, catalog=catalog)
             if len(bad_quotes(answers, a2)) + len(style_issues(a2)) < len(bad) + len(sty):
                 a = a2
         except Exception:
@@ -153,7 +231,81 @@ def analyse(answers):
     a['evidence'] = [e for e in a.get('evidence', []) if quote_ok(answers, e.get('q', ''), e.get('quote', ''))]
     if not a.get('firstName'):
         a['firstName'] = (answers.get('name') or '').strip().split(' ')[0]
+    a['journey'] = journey
+    if journey == 'discovery':
+        a['explore'] = clean_explore(answers, a.get('explore'), cands)
+        if len(a['explore']) < 3 and not (a.get('fallback') or '').strip():
+            exps = a.get('experiments') or []
+            a['fallback'] = exps[0].get('detail', '') if exps else ''
+        if a.get('theme') not in THEMES:
+            a['theme'] = None
     return a
+
+
+def clean_explore(answers, items, cands):
+    """Keep only real catalog ids, once each, at most 3, with checked quotes."""
+    out, seen = [], set()
+    for ex in items or []:
+        rid = str(ex.get('id', '')).strip()
+        why = (ex.get('why') or '').strip()
+        if rid not in cands or rid in seen or not why:
+            continue
+        if any(not any_answer_has(answers, q) for q in quoted_spans(why)):
+            continue  # never print words they didn't write
+        r = cands[rid]
+        out.append({'id': rid, 'why': why, 'title': r['title'], 'url': r['url'], 'format': r['format'],
+                    'minutes': r.get('minutes')})
+        seen.add(rid)
+        if len(out) == 3:
+            break
+    return out
+
+
+# Resources that also appear in the discovery emails. When the report already
+# recommended one, the matching email is skipped (tag "seen: <id>").
+EMAIL_RESOURCES = {  # resource id -> short tag code (Eden tag names must stay short)
+    'video-gap': 'video',
+    'essay:why-you-know-what-to-do-and-still-don-t-do-it': 'know-do',
+    'essay:you-have-3-brains-and-2-of-them-don-t-speak-english': '3-brains',
+    'essay:killing-your-personality': 'personality',
+    'essay:what-if-your-personality-started-as-a-decision': 'decision-personality',
+    'essay:how-to-tell-if-you-re-about-to-make-a-bad-decision': 'bad-decision',
+    'essay:you-re-asking-the-right-questions-in-the-wrong-order': 'wrong-order',
+    'essay:an-identity-worth-keeping-is-one-the-past-cannot-prove': 'identity-keeping',
+    'essay:the-words-that-write-your-life': 'words',
+    'essay:the-prison-you-build-while-trying-to-prove-you-belong': 'prove-belong',
+    'essay:why-they-ll-never-get-you-and-why-that-s-okay': 'never-get-you',
+    'essay:you-don-t-owe-your-potential-anything-2': 'potential',
+    'essay:the-gift-of-limits': 'limits',
+}
+
+
+def eden_tags(a):
+    """Only these go to the email system: the theme, and which email resources the report already gave.
+    Never the answers, quotes or observations."""
+    tags = []
+    if a.get('theme'):
+        tags.append('audit theme: ' + a['theme'])
+    for ex in a.get('explore') or []:
+        if ex['id'] in EMAIL_RESOURCES:
+            tags.append('seen: ' + EMAIL_RESOURCES[ex['id']])
+    return tags
+
+
+def push_to_eden(email, tags):
+    key = os.environ.get('EDEN_API_KEY')
+    if not key or not email or not tags:
+        return False
+    import urllib.request
+    body = json.dumps({'email': email.strip().lower(), 'tags': tags}).encode()
+    req = urllib.request.Request('https://api.eden.so/store-app/v1/email-contacts', data=body, method='POST',
+                                 headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return 200 <= r.status < 300
+    except Exception as e:
+        print('eden tag error:', repr(e))
+        return False
 
 
 class handler(BaseHTTPRequestHandler):
@@ -177,9 +329,15 @@ class handler(BaseHTTPRequestHandler):
             answers = answers_from(payload)
             if sum(1 for k in answers if k.startswith('q')) < 15:
                 return self._json(400, {'error': 'missing answers'})
-            a = analyse(answers)
-            if self.headers.get('X-Debug') == 'json':
-                return self._json(200, {'answers': answers, 'analysis': a})
+            journey = (payload.get('journey') if self.headers.get('X-Debug') == 'json' and payload.get('journey')
+                       in ('practice', 'discovery') else resolve_journey(payload, answers.get('email', '')))
+            a = analyse(answers, journey)
+            debug = self.headers.get('X-Debug') == 'json'
+            if journey == 'discovery' and not debug:
+                push_to_eden(answers.get('email', ''), eden_tags(a))
+            if debug:
+                return self._json(200, {'journey': journey, 'eden_tags': eden_tags(a) if journey == 'discovery' else [],
+                                        'answers': answers, 'analysis': a})
             tmp = tempfile.NamedTemporaryFile(suffix='.pdf', delete=False); tmp.close()
             generate(answers, a, tmp.name)
             pdf = open(tmp.name, 'rb').read()

@@ -5,11 +5,16 @@
 // Only these free tags can be set here (paid tags are set by the Stripe webhook only).
 // Called by: book/manuscript pages (free chapter), the letter waitlist page, and
 // the Make scenario behind the Tally quiz. Needs EDEN_API_KEY.
-import { addContact } from './_eden.js';
+import { addContact, setFields } from './_eden.js';
 
 const SOURCES = {
   'free-chapter': ['free chapter new'],
+  // Identity Audit, Practice journey (arrived from the 15-minute video: link carries ?journey=practice).
+  // 'identity audit' starts the existing follow-up series. Unchanged.
   quiz: ['quiz protocol', 'identity audit'],
+  // Identity Audit, Discovery journey (website and every other entry point). Starts the
+  // discovery automation instead; the theme tag is added later by /api/diagnosis.
+  'quiz-discovery': ['identity audit - discovery'],
   waitlist: ['waitlist'],
   newsletter: [],
 };
@@ -60,10 +65,15 @@ export default async function handler(req, res) {
     const emailField = fields.find((f) => f.type === 'INPUT_EMAIL' && f.value) ||
       fields.find((f) => typeof f.value === 'string' && EMAIL_RE.test(f.value.trim()));
     const nameField = fields.find((f) => f.type === 'INPUT_TEXT' && /name/i.test(f.label || '') && f.value);
+    const journeyField = fields.find((f) => String(f.label || '').trim().toLowerCase() === 'journey');
+    const journey = String((journeyField && journeyField.value) || '').trim().toLowerCase();
+    let source = (req.query && req.query.source) || 'quiz';
+    if (source === 'quiz' && journey !== 'practice') source = 'quiz-discovery';
     body = {
       email: emailField ? emailField.value : '',
       name: nameField ? String(nameField.value) : undefined,
-      source: (req.query && req.query.source) || 'quiz',
+      source,
+      auditJourney: source === 'quiz' ? 'practice' : 'discovery',
     };
   }
 
@@ -78,6 +88,11 @@ export default async function handler(req, res) {
 
   try {
     await addContact(email, { name: name || undefined, tags: SOURCES[source] });
+    if (body.auditJourney) {
+      // Lets /api/diagnosis pick the right report even if Make doesn't pass the hidden field.
+      try { await setFields(email, { audit_journey: body.auditJourney, audit_journey_at: new Date().toISOString() }); }
+      catch (e) { console.error('audit journey field', e.message); }
+    }
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('signup: eden failed', source, err);
