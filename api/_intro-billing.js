@@ -1,8 +1,8 @@
 // api/_intro-billing.js
-// LEGACY + shared helpers. The introductory flow ($15 today, $34 on the next
-// calendar 1st, then $49 on every 1st) is no longer sold; finalizeIntroSubscription
-// stays so existing intro-15 subscriptions keep the terms they signed up for.
-// New enrollments use api/_billing.js.
+// Intro offer + shared helpers. The introductory flow ($15 today, $34 on the next
+// calendar 1st, then $49 on every 1st) is sold again from Dec 7, 2026 via
+// api/enroll-intro.js (page /les-essais/readers/); finalizeIntroSubscription
+// handles every intro-15 subscription. Full-price enrollments use api/_billing.js.
 
 export const INTRO_OFFER = 'intro-15';
 export const INTRO_AMOUNT_CENTS = 1500;

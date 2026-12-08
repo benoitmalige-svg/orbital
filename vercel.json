@@ -28,21 +28,6 @@
       "permanent": false
     },
     {
-      "source": "/les-essais/readers",
-      "destination": "/les-essais/",
-      "permanent": false
-    },
-    {
-      "source": "/les-essais/readers/",
-      "destination": "/les-essais/",
-      "permanent": false
-    },
-    {
-      "source": "/les-essais/readers/index.html",
-      "destination": "/les-essais/",
-      "permanent": false
-    },
-    {
       "source": "/p/1-776-jelly-beans-explain-the-is-this-it-feeling",
       "has": [
         {

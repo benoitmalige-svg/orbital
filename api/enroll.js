@@ -10,8 +10,8 @@
 //   - International shipping ($8/month outside US/CA/MX) is added by the webhook
 //     after checkout and first billed on the first recurring date.
 //
-// The introductory $15 / $34 offer is no longer sold. Members who joined under it
-// keep their subscriptions; api/enroll-webhook.js still finalizes those.
+// The introductory $15 / $34 offer is sold separately by api/enroll-intro.js
+// (/les-essais/readers/); api/enroll-webhook.js finalizes those subscriptions.
 //
 // Fulfillment is unchanged: session metadata business=les-essais triggers the
 // existing Stripe webhook (tax project) -> Beehiiv "Les Essais - Member Welcome".
