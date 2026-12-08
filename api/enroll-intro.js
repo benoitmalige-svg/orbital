@@ -1,5 +1,6 @@
 // api/enroll-intro.js
-// Les Essais introductory offer for readers (page: /les-essais/readers/).
+// Les Essais introductory offer: how every new member starts, on /les-essais/
+// and /les-essais/readers/ (?from=readers sends a cancelled checkout back there).
 //
 //   - Today: $15 (one-time line item), immediate access to The Symposium,
 //     the Essay Archive and the monthly live gathering.
@@ -25,7 +26,7 @@ import { allowedShippingCountries } from './enroll.js';
 
 const money = (cents) => '$' + (cents % 100 ? (cents / 100).toFixed(2) : String(cents / 100));
 
-export function buildIntroParams({ now = new Date(), siteUrl, introPriceId, introRateCents, couponId, allowedCountries, intlShippingCents, timeZone = businessTimeZone() }) {
+export function buildIntroParams({ now = new Date(), siteUrl, backPath = '/les-essais/', introPriceId, introRateCents, couponId, allowedCountries, intlShippingCents, timeZone = businessTimeZone() }) {
   const nowSec = Math.floor(now.getTime() / 1000);
   const first = nextFirst(now, timeZone); // first renewal: the next calendar 1st
   // Checkout needs a trial at least 48h out; the webhook moves it back to the 1st.
@@ -67,7 +68,7 @@ export function buildIntroParams({ now = new Date(), siteUrl, introPriceId, intr
   allowedCountries.forEach((c, i) => p.append('shipping_address_collection[allowed_countries][' + i + ']', c));
 
   p.append('success_url', siteUrl + '/api/enroll-complete?session_id={CHECKOUT_SESSION_ID}');
-  p.append('cancel_url', siteUrl + '/les-essais/readers/?checkout=cancelled#join');
+  p.append('cancel_url', siteUrl + backPath + '?checkout=cancelled#join');
 
   p.append('custom_text[submit][message]',
     'Today: ' + money(INTRO_AMOUNT_CENTS) + ' for immediate access to The Symposium, the Essay Archive and the monthly live gathering. ' +
@@ -87,7 +88,9 @@ export default async function handler(req, res) {
   const KEY = process.env.STRIPE_SECRET_KEY;
   const SITE_URL = siteUrlFromRequest(req);
   res.setHeader('Cache-Control', 'no-store');
-  const fail = () => { res.writeHead(302, { Location: SITE_URL + '/les-essais/readers/?checkout=error#join' }); res.end(); };
+  const fromReaders = /[?&]from=readers(&|$)/.test(req.url || '');
+  const backPath = fromReaders ? '/les-essais/readers/' : '/les-essais/';
+  const fail = () => { res.writeHead(302, { Location: SITE_URL + backPath + '?checkout=error#join' }); res.end(); };
 
   try {
     if (!KEY) throw new Error('Missing STRIPE_SECRET_KEY');
@@ -106,6 +109,7 @@ export default async function handler(req, res) {
 
     const { params } = buildIntroParams({
       siteUrl: SITE_URL,
+      backPath,
       introPriceId: price.id,
       introRateCents: price.unit_amount,
       couponId: coupon.id,
