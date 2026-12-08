@@ -1,6 +1,28 @@
 {
   "redirects": [
     {
+      "source": "/quiz/",
+      "has": [
+        {
+          "type": "host",
+          "value": "me\\.benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://tally.so/r/woXLQM?utm_source=ufyt-book&utm_medium=qr&utm_campaign=book-quiz",
+      "permanent": false
+    },
+    {
+      "source": "/quiz",
+      "has": [
+        {
+          "type": "host",
+          "value": "me\\.benoitmalige\\.com"
+        }
+      ],
+      "destination": "https://tally.so/r/woXLQM?utm_source=ufyt-book&utm_medium=qr&utm_campaign=book-quiz",
+      "permanent": false
+    },
+    {
       "source": "/ig/",
       "destination": "/ig",
       "permanent": false
