@@ -91,6 +91,11 @@ export default async function handler(req, res) {
 
   try {
     await addContact(email, { name: name || undefined, tags: SOURCES[source] });
+    if (body.origin) {
+      // Attribution: where this lead first came from (utm source-campaign, or referrer).
+      try { await setFields(email, { lead_source: String(body.origin).slice(0, 120), lead_source_at: new Date().toISOString(), lead_entry: source }); }
+      catch (e) { console.error('lead source field', e.message); }
+    }
     if (body.auditJourney) {
       // Lets /api/diagnosis pick the right report even if Make doesn't pass the hidden field.
       try { await setFields(email, { audit_journey: body.auditJourney, audit_journey_at: new Date().toISOString() }); }
