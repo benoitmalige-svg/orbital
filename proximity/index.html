@@ -509,7 +509,7 @@ listOrder.forEach((i,n)=>{
   }else if(i===6){
     const note=document.createElement('span');note.className='list-kind';note.textContent=info.cta;actions.appendChild(note);
   }else if(i===3){
-    [['THE IDENTITY TAX','https://identity-tax.benoitmalige.com/'],['UNF*CK YOUR THINKING','https://book.benoitmalige.com']].forEach(([name,url])=>{
+    [['THE IDENTITY TAX','https://identity-tax.benoitmalige.com/?v=b'],['UNF*CK YOUR THINKING','https://book.benoitmalige.com']].forEach(([name,url])=>{
       const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=name+' ↗';actions.appendChild(a);
     });
   }else if(i===0){
