@@ -107,6 +107,18 @@
   </footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+    // Readers arriving from the essay "Your Intelligence Is Getting Cheaper" (?from=essay)
+    // see a version that doesn't assume they've read The Identity Tax.
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var from = (params.get("from") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40);
+      window.__purposeFrom = from || "book";
+      if (from !== "essay") return;
+      var note = document.querySelector(".nav-note");
+      if (note) note.textContent = "Issue 002 of Les Essais";
+      var first = document.querySelector(".hero .copy");
+      if (first) first.innerHTML = "In the essay you just read, I described taking one question and staying with it for thirty days. <em>Purpose</em> is what that looks like: one word, a month of investigation, and wherever it led.";
+    })();
 
     /*
       INTEGRATION REQUIRED:
@@ -139,7 +151,7 @@
         const response = await fetch(SUBSCRIBE_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: form.email.value.trim(), source: "identity-tax-purpose" })
+          body: JSON.stringify({ email: form.email.value.trim(), source: "identity-tax-purpose", from: window.__purposeFrom })
         });
         if (!response.ok) throw new Error("Signup failed");
         const data = await response.json();

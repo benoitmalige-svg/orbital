@@ -2,7 +2,7 @@
 // Signup endpoint for the free Purpose essay (me.benoitmalige.com/purpose).
 // Adds the email to Eden with the "identity-tax-purpose" tag, which starts the
 // Eden "Purpose – essay delivery" email (the PDF). Needs EDEN_API_KEY.
-import { addContact, getContact, removeTags, tagNames } from './_eden.js';
+import { addContact, getContact, removeTags, tagNames, setFields } from './_eden.js';
 
 const SOURCE = 'identity-tax-purpose';
 
@@ -53,6 +53,11 @@ export default async function handler(req, res) {
       await removeTags(email, [SOURCE]).catch((e) => console.error('purpose-subscribe: untag failed', e));
     }
     await addContact(email, { tags: [SOURCE] });
+    // Where they asked for it from (book, essay, ...), first one wins.
+    const from = String((body && body.from) || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
+    if (from && !(existing && existing.fields && existing.fields.purpose_source)) {
+      await setFields(email, { purpose_source: from }).catch((e) => console.error('purpose-subscribe: field failed', e));
+    }
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('purpose-subscribe error', err);
