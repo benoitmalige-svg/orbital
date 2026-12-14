@@ -1,0 +1,359 @@
+{
+ "id": "z3UQ3KMs8IU",
+ "title": "Your Thinking Is Atrophying. Here’s What I’m Doing About It.",
+ "publish": "2026-08-28T13:17:58-07:00",
+ "len": 659,
+ "desc": "Technology keeps removing friction from our lives.\n\nCalculators removed arithmetic. GPS removed navigation. Search removed the need to remember. And now AI can answer the question before we've even had a chance to think about it.\nEvery step feels like progress.\n\nBut there's a pattern we've seen before: when the environment stops demanding a human capacity, that capacity begins to weaken. We removed physical labor and eventually built gyms to artificially recreate the resistance our bodies had lost.\n\nI think we're approaching the same moment with thinking.\n\nIn this video, I break down the cognitive training stack I've been using to deliberately put resistance back into my own thinking: writing without assistance, reverse recall, unresolved questions, first-principles thinking, and difficult analog skills.\n\nThe point isn't to stop using technology or AI.\nIt's to make sure the tool doesn't slowly replace the capacities it was supposed to extend.\n\nThe people with the best AI won't necessarily have the advantage. Everyone will have it. The advantage may belong to the people who kept their minds sharp while everyone else outsourced theirs.\n\nRead the original essay: \"Your Thinking Is Atrophying. Here’s What I’m Doing About It.⁠\"",
+ "kind": "asr:en",
+ "segs": [
+  [
+   "0:00",
+   "I used to know all my phone numbers by heart. Not a few of them, all of them. I had a Nokia 3310. I don't even remember"
+  ],
+  [
+   "0:08",
+   "what year that was, but I did have a contact list. I knew the numbers anyway."
+  ],
+  [
+   "0:13",
+   "My friends, my family, the people I called on a regular basis. It was maybe 80 to 100 numbers sitting in my head available instantly."
+  ],
+  [
+   "0:25",
+   "[clears throat]"
+  ],
+  [
+   "0:26",
+   "Today I couldn't tell you a single one of them. Not my parents, not my closest friends."
+  ],
+  [
+   "0:33",
+   "And for a long time, I didn't think anything of it because why would I? The phone knows already. That's the point and it's progress, right? And I know I'm"
+  ],
+  [
+   "0:43",
+   "not alone in this. When was the last time that you navigated somewhere without Google Maps?"
+  ],
+  [
+   "0:49",
+   "Actually reading the environment, asked someone, and took the wrong turn, and then were somehow okay with it."
+  ],
+  [
+   "0:57",
+   "When you have a question that you don't immediately know the answer to, how long do you last before reaching for your phone instead of thinking through it yourself?"
+  ],
+  [
+   "1:06",
+   "And then came the realization that I did not want to admit. I am getting dumber. And so are you."
+  ],
+  [
+   "1:14",
+   "This isn't personal. It is a Well, it's not a discipline discipline problem either. It's not about screen or laziness or willpower."
+  ],
+  [
+   "1:24",
+   "It's actually measurable. It's documented. And the data is worse than I thought. So, I went looking."
+  ],
+  [
+   "1:31",
+   "[clears throat] Excuse me. I wanted to know if what I was feeling was real or if I was just being dramatic about a"
+  ],
+  [
+   "1:38",
+   "phone. And it was real. The IQ scores have been measured since the early 1900s and for almost a century. They followed"
+  ],
+  [
+   "1:47",
+   "a remarkably stable pattern. Every generation scored higher than the one before. Researchers called this the"
+  ],
+  [
+   "1:54",
+   "Flynn effect and it hold through wars and recessions and the line kept climbing until now."
+  ],
+  [
+   "2:04",
+   "You can see a graph on the screen hopefully for the first time in history or at least recorded history. A"
+  ],
+  [
+   "2:11",
+   "generation scoring lower than the one before it. So it's something that has never happened and the researchers"
+  ],
+  [
+   "2:18",
+   "trying to explain it kept landing on the same things. Three things. Number one is less sustained attention. That is the"
+  ],
+  [
+   "2:25",
+   "ability to stay with one uh one thing without switching. Number two is more cognitive outsourcing. So letting your"
+  ],
+  [
+   "2:32",
+   "phone or AI do the thinking instead of you. Uh number three, fewer moments where people are forced to sit with something hard without immediately"
+  ],
+  [
+   "2:41",
+   "reaching for an escape hatch. This would be the reflex to Google something the second you know the second you don't know the answer."
+  ],
+  [
+   "2:50",
+   "And I found that interesting because it didn't actually start with AI. It didn't even start with smartphones."
+  ],
+  [
+   "2:56",
+   "It started way earlier and it happened so gradually that nobody thought to question because every single step felt"
+  ],
+  [
+   "3:03",
+   "like progress. When we started using calculators, we stopped doing arithmetics in our head."
+  ],
+  [
+   "3:10",
+   "Uh [clears throat] search meant that we stopped retaining information. The GPS meant that we stopped building internal maps of the world. Smartphones put all"
+  ],
+  [
+   "3:18",
+   "of it in one pocket. And now [clears throat] AI drafts our thoughts, finishes our sentences, and hands us an answer before we've had the chance to"
+  ],
+  [
+   "3:26",
+   "even attempt to answer the question ourselves."
+  ],
+  [
+   "3:31",
+   "And each of these steps feels like an upgrade when you look at them individually."
+  ],
+  [
+   "3:37",
+   "Each step is taking something with it, though. And so then I really [clears throat] really sat with it and I realized something else."
+  ],
+  [
+   "3:46",
+   "This phenomenon happened before and it was not with thinking. It was with something else. Something that we can only clearly see now because we're standing on the other side."
+  ],
+  [
+   "3:58",
+   "And this is the thing about patterns."
+  ],
+  [
+   "3:59",
+   "They're almost impossible to spot from the inside. So, let me actually try something with you. We're going to time"
+  ],
+  [
+   "4:07",
+   "travel for a bit and then I'm going to make a point. Imagine it's 1920."
+  ],
+  [
+   "4:12",
+   "You're a farmer in rural France and you wake up before sunrise. You haul water. You work the land with your hands"
+  ],
+  [
+   "4:20",
+   "for 10 hours. You walk several miles before noon without thinking about it."
+  ],
+  [
+   "4:24",
+   "Your body is not something that you work on. It's just something that carries you throughout the day. Now, I appear and"
+  ],
+  [
+   "4:32",
+   "tell you about the future. And I tell you, in about 50 years, most people will sit in chairs all day and they will move"
+  ],
+  [
+   "4:40",
+   "their fingers for a living. They'll drive everywhere, even short distances. Their bodies will barely be used."
+  ],
+  [
+   "4:48",
+   "[clears throat] At this point, you would probably not."
+  ],
+  [
+   "4:51",
+   "But then I would say because of that, people will start paying money to go to special buildings where they lift heavy object objects and put them back down."
+  ],
+  [
+   "5:01",
+   "They won't build anything with them. I'm just going to pick them up, put them down, and go home."
+  ],
+  [
+   "5:08",
+   "You probably stop me here and say something like, \"Pick them up and put them back down. The same objects every"
+  ],
+  [
+   "5:14",
+   "day, and they pay for this.\" Yes, monthly. Some of them quite a lot. You would probably ask, \"But why?"
+  ],
+  [
+   "5:24",
+   "Why not just carry something useful? Why not chop wood or move stone?\" or because there's no wood that needs chopping, the"
+  ],
+  [
+   "5:32",
+   "demand disappeared, so they had to rebuild it artificially on purpose in a dedicated space with structured progression just to keep the body from"
+  ],
+  [
+   "5:40",
+   "completely forgetting what it was built to do. You probably stare at me at that point and say, \"You know what, Ben? I"
+  ],
+  [
+   "5:48",
+   "really like you and all, but that's the stupidest thing I've ever heard.\" And yet here we are 50 years later. Gyms are a hundred billion dollar"
+  ],
+  [
+   "5:56",
+   "industry and no one thinks that's strange anymore. The pattern is always the same. We remove a friction, a human"
+  ],
+  [
+   "6:04",
+   "capacity that depending on that friction atrophies. We eventually build a synthetic environment to train it back deliberately structurally with"
+  ],
+  [
+   "6:12",
+   "progressive resistance because the world no longer provides it by default. Every single time it's the same arc. Every single time an entire industry was born"
+  ],
+  [
+   "6:21",
+   "on the underside, excuse me, [clears throat] the supplement industry, the therapy industry, the meditation app industry,"
+  ],
+  [
+   "6:29",
+   "the gym industry, all of them built on the same foundation. Something that used to be free and automatic became scarce"
+  ],
+  [
+   "6:36",
+   "and precious. And the people who recognized that early, who saw the atrophy coming before it was obvious, built the environments that everyone"
+  ],
+  [
+   "6:44",
+   "eventually needed. We are at that exact moment right now with thinking."
+  ],
+  [
+   "6:51",
+   "It's not in five years. It's not when AI gets better or more powerful. It it it's happening now today."
+  ],
+  [
+   "6:59",
+   "The friction is already gone. Atrophy is already measurable. The IQ data wasn't isn't a warning about the future. It's a report on what's already happening."
+  ],
+  [
+   "7:10",
+   "Which means that the industry that's coming is inevitable."
+  ],
+  [
+   "7:14",
+   "deliberate cognitive training environments, structured resistance for specific mental muscles, progressive"
+  ],
+  [
+   "7:20",
+   "overload for the mind. This is the same logic that built the gym, but applied to thinking. That's not a prediction I'm making nervously."
+  ],
+  [
+   "7:30",
+   "It's the only logical conclusion of a pattern that has proven itself every single time without exception."
+  ],
+  [
+   "7:37",
+   "The gap is opening right now and I'm not waiting to see who fills it. So, I have been building my own version for months,"
+  ],
+  [
+   "7:44",
+   "testing it on myself, refining it, running it daily. I looked at the pattern, followed it forward, and decided I would rather be on the right"
+  ],
+  [
+   "7:52",
+   "side of this early, then scramble to catch up later. Once everyone finally realizes what's happening. So, the atrophy is coming. It's here."
+  ],
+  [
+   "8:02",
+   "The question is no longer whether this is happening or not. The question is, what are you going to do about it?"
+  ],
+  [
+   "8:08",
+   "So, here's my personal stack. the exact practices that I'm running right now to make sure that my mind is training while everyone else is outsourcing. I uh it"
+  ],
+  [
+   "8:17",
+   "will evolve and I will keep sharing these as it does. But here's where I am today. So, I'm probably not going to go"
+  ],
+  [
+   "8:25",
+   "through the whole stack in this video cuz it's probably going to be a little too long. But there's there's five of them. I'm going to list them out. And if"
+  ],
+  [
+   "8:33",
+   "you want the detail of that, just um I don't know. uh find a way to give you access to that newsletter/ article so you can check it out yourself. Uh the first one is the double entry protocol."
+  ],
+  [
+   "8:42",
+   "This is a daily practice uh daily writing practice that I do that trains original thought problem solving, sustained attention and belief"
+  ],
+  [
+   "8:49",
+   "formation. Second thing I do is called [clears throat] reverse recall and that trains episodic memory as well as future"
+  ],
+  [
+   "8:56",
+   "simulation. Then I do a deliberate openloop training. Uh this is to boost"
+  ],
+  [
+   "9:03",
+   "my tolerance for ambigu uh ambiguity sorry in original thought and uh feeling okay with uncertainty."
+  ],
+  [
+   "9:11",
+   "Number four is first principal strip that trains assumption removal and the bedrock bedrock thinking as well. Last thing I'm doing actually I was doing"
+  ],
+  [
+   "9:19",
+   "this in March. I kind of switched it up since then but uh it's a what I'm doing today is another analog skill acquisition. Back in March it was"
+  ],
+  [
+   "9:28",
+   "drawing. I learned to draw uh threepoint perspective hand drawing. Uh the point of this is to train more pattern recognition uh perceptual learning and"
+  ],
+  [
+   "9:36",
+   "critical thinking. Again, if you want the full stack in the detail on this, just uh I don't know, comment brain on"
+  ],
+  [
+   "9:44",
+   "this and I'll set up an automation where I send you the article. Otherwise, I mean, it's available on my website, but you just got to find for it. It's on page four or something. Point is this."
+  ],
+  [
+   "9:52",
+   "Pick something genuinely hard, analog, and unoutsourcable. And then you go deep enough to find what's underneath the magic."
+  ],
+  [
+   "10:00",
+   "The people who will get ahead in this next decade aren't going to be the ones with access to the best AI because everyone has, [clears throat] excuse me, everyone has access to the best AI."
+  ],
+  [
+   "10:12",
+   "They're going to be the ones who kept their mind sharp while everybody else was outsourcing theirs. uh they're going to be the ones who trained the"
+  ],
+  [
+   "10:19",
+   "capacities that cannot be automated and the ones who saw atrophy coming and did something about it before it became"
+  ],
+  [
+   "10:27",
+   "obvious. So this is the gap that we're experiencing right now and it's it's opening. It's already open. Uh so I"
+  ],
+  [
+   "10:35",
+   "would suggest that you start training on these things as quick as possible. If you just implement the first one on this"
+  ],
+  [
+   "10:41",
+   "list, it is a biological inevitability that you will get ahead. If you implement all of them, you will be early"
+  ],
+  [
+   "10:50",
+   "to the most obvious industry that nobody is naming yet, and you'll have already been training for it for years."
+  ],
+  [
+   "10:56",
+   "Stay smart. Happy Sunday."
+  ]
+ ],
+ "source": "YouTube transcript panel (\"Show transcript\"), read in the browser on 2026-12-14"
+}

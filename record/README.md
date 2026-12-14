@@ -27,14 +27,17 @@ with the letter results. To rebuild the books, put the two `.txt` files in
 same value as in Vercel. Without the files or the key, the sealed file is left
 as it is.
 
-YouTube and Instagram will add `record/sources/youtube/` and
-`record/sources/instagram/`, one raw file per video or post.
+| YouTube | `record/sources/youtube/<video id>.json` | The transcript exactly as YouTube's "Show transcript" panel shows it, with timestamps, read in the browser. All 23 long videos have only YouTube's automatic captions, so their passages carry `"transcript": "auto"` and the page marks them "auto captions". Non-speech tags such as `[music]` are removed. Passages that pitch an offer (books, Les Essais, "comment X and I'll send it") are left out, and so are passages repeated from an earlier video (a re-upload), matched on 6-word runs. |
+
+Instagram will add `record/sources/instagram/`, one raw file per post.
+
+To refresh YouTube: open each new video, click "...more" → "Show transcript", and save the panel's segments as `[timestamp, text]` pairs in a new file like the others (fields: id, title, publish, len, desc, kind, segs).
 
 ## A row
 
 ```json
 { "id", "quote", "date": "YYYY-MM-DD", "year", "source_type", "source_title",
-  "url", "locator", "topics": [], "series_or_context" }
+  "url", "locator", "topics": [], "series_or_context", "transcript"? }
 ```
 
 `source_type` is one of: Letter · Book · Instagram reel · Instagram carousel ·

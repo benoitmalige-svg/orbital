@@ -73,6 +73,7 @@ footer{color:#888;padding:60px 0 40px}
 <button class="chip" data-type="" aria-pressed="true">All</button>
 <button class="chip" data-type="Letter" aria-pressed="false">Letters</button>
 <button class="chip" data-type="Book" aria-pressed="false">Books</button>
+<button class="chip" data-type="YouTube video" aria-pressed="false">YouTube</button>
 </div>
 <div class="sort mono" id="sort" role="group" aria-label="Sort">
 <span class="meta">Sort</span>
@@ -212,7 +213,7 @@ footer{color:#888;padding:60px 0 40px}
     li.innerHTML =
       '<div class="top mono"><span>' + fmtDate(d.date) + '</span><span>' + esc(TYPE_LABEL[d.source_type] || d.source_type) + '</span></div>' +
       '<blockquote>' + highlight(d.quote) + '</blockquote>' +
-      '<div class="note">' + esc(d.locator) + '</div>' +
+      '<div class="note">' + esc(d.locator) + (d.transcript === 'auto' ? ' · <span title="Transcribed by YouTube\'s automatic captions, so a word may be off. Play the video to check.">auto captions</span>' : '') + '</div>' +
       '<div class="more"><div>' + (d.source_type === 'Book' ? '' : '“' + esc(src) + '”<br>') +
       '<a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + label + ' ↗</a></div>' +
       (d.topics && d.topics.length ? '<div class="tags mono">' + d.topics.map(esc).join(' · ') + '</div>' : '') + '</div>';
@@ -243,7 +244,7 @@ footer{color:#888;padding:60px 0 40px}
       return;
     }
     $count.textContent = q ? current.length + (current.length === 1 ? ' passage' : ' passages') + (bookPending ? ' · searching the books' : '')
-                           : (state.type === 'Letter' ? 'All ' + current.length + ' letter passages, ' : 'All ' + current.length + ' letter passages (books show up when you search), ') + (state.sort === 'old' ? 'oldest first' : 'newest first');
+                           : 'All ' + current.length + ' passages' + (state.type ? ', ' : ' (books show up when you search), ') + (state.sort === 'old' ? 'oldest first' : 'newest first');
     var frag = document.createDocumentFragment(), lastYear = null, byDate = state.sort !== 'relevance';
     current.slice(0, state.shown).forEach(function(d){
       if (byDate && d.year !== lastYear){
@@ -291,7 +292,7 @@ footer{color:#888;padding:60px 0 40px}
     mini.addAll(docs);
     var n = {}; docs.forEach(function(d){ n[d.source_type] = (n[d.source_type] || 0) + 1; });
     var years = docs.map(function(d){ return d.year; });
-    $stats.textContent = (n.Letter || 0) + ' passages from letters · 2 books · ' + Math.min.apply(null, years) + '–' + Math.max.apply(null, years);
+    $stats.textContent = (n.Letter || 0) + ' letter passages · ' + (n['YouTube video'] || 0) + ' from YouTube · 2 books · ' + Math.min.apply(null, years) + '–' + Math.max.apply(null, years);
     run();
   }).catch(function(){
     $results.innerHTML = '<li class="empty">The record didn’t load. Refresh the page to try again.</li>';

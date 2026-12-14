@@ -326,6 +326,108 @@ def book_ufyt(text):
     return blocks
 
 
+# --------------------------------------------------------------------------- YouTube
+
+# Non-speech tags the auto-captions insert ("[music]", "[clears throat]"). They
+# are not his words, so they are removed; nothing else in the text changes.
+YT_TAG = re.compile(r"\s*\[[a-z ]+\]\s*")
+# A passage that talks about an offer (books, Les Essais, links, comments) is
+# promotional and left out, like promotional letters.
+YT_PROMO = re.compile(
+    r"link (?:is )?(?:below|in the description)|in (?:my|the) bio|newsletter|les essais|lizit|lizip|lizet|"
+    r"double entry protocol|proximity to thought|comment [\"“]?\w+[\"”]? (?:on|below)|\bsubscribe\b|"
+    r"me\.benoitmalige|monthly printed|printed publication|send (?:it|you) (?:to )?(?:you|the)|"
+    r"just comment|in the comments|i'll send (?:it|you|them)|link on my profile|"
+    r"through the book with me|purpose of this book|partially releasing",
+    re.I)
+
+
+def ts_seconds(ts):
+    sec = 0
+    for part in ts.split(":"):
+        sec = sec * 60 + int(part)
+    return sec
+
+
+def ts_label(sec):
+    h, rem = divmod(sec, 3600)
+    m, s = divmod(rem, 60)
+    return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
+
+
+def youtube():
+    src_dir = ROOT / "record" / "sources" / "youtube"
+    rows, dropped = [], []
+    seen = set()   # 6-word shingles of every earlier video, to catch reposts
+    videos = [json.loads(f.read_text(encoding="utf-8")) for f in src_dir.glob("*.json")]
+    for v in sorted(videos, key=lambda v: v["publish"]):
+        # One stream of words, each word tagged with its caption's start time.
+        words_t = []
+        for ts, text in v["segs"]:
+            text = YT_TAG.sub(" ", text).strip()
+            for w in text.split():
+                words_t.append((w, ts_seconds(ts)))
+        # Sentences: a word ending in . ! or ? closes one.
+        sentences, cur = [], []
+        for w, t in words_t:
+            cur.append((w, t))
+            if re.search(r"[.!?][\"”’)]*$", w):
+                sentences.append(cur)
+                cur = []
+        if cur:
+            sentences.append(cur)
+        # Very long run-on "sentences" from the captions are cut every 120 words.
+        pieces = []
+        for snt in sentences:
+            for i in range(0, len(snt), 120):
+                pieces.append(snt[i:i + 120])
+        # Group sentences into passages of roughly MIN_WORDS..MAX_WORDS words.
+        passages, cur = [], []
+        for snt in pieces:
+            if cur and (len(cur) >= MIN_WORDS or len(cur) + len(snt) > MAX_WORDS):
+                passages.append(cur)
+                cur = []
+            cur = cur + snt
+        if cur:
+            if passages and len(cur) < 20:
+                passages[-1] = passages[-1] + cur
+            else:
+                passages.append(cur)
+        date = v["publish"][:10]
+        n = 0
+        this_video = set()
+        for p in passages:
+            quote = " ".join(w for w, _ in p)
+            if len(p) < 8:
+                continue
+            low = [w.lower().strip(".,!?\"“”’'") for w, _ in p]
+            sh = {tuple(low[i:i + 6]) for i in range(len(low) - 5)}
+            this_video |= sh
+            if sh and len(sh & seen) / len(sh) >= 0.8:
+                dropped.append((v["id"], ts_label(p[0][1]), "REPOST: " + quote[:80]))
+                continue
+            if YT_PROMO.search(quote):
+                dropped.append((v["id"], ts_label(p[0][1]), quote[:90]))
+                continue
+            n += 1
+            start = p[0][1]
+            rows.append({
+                "id": f"youtube-{v['id']}-{n:03d}",
+                "quote": quote,
+                "date": date,
+                "year": int(date[:4]),
+                "source_type": "YouTube video",
+                "source_title": v["title"],
+                "url": f"https://www.youtube.com/watch?v={v['id']}&t={start}s",
+                "locator": f"YouTube, {ts_label(start)}",
+                "topics": [],
+                "series_or_context": v["title"],
+                "transcript": "auto" if v.get("kind", "").startswith("asr") else "manual",
+            })
+        seen |= this_video
+    return rows, dropped
+
+
 BOOK_PARSERS = {"identity-tax": book_identity_tax, "ufyt": book_ufyt}
 
 
@@ -381,17 +483,23 @@ def seal_books(book_rows):
 
 def main():
     letter_rows, skipped = letters()
+    yt_rows, yt_dropped = youtube()
     book_rows = books()
-    ids = [r["id"] for r in letter_rows + book_rows]
+    public_rows = letter_rows + yt_rows
+    ids = [r["id"] for r in public_rows + book_rows]
     assert len(ids) == len(set(ids)), "duplicate ids"
-    letter_rows.sort(key=lambda r: (r["date"], r["id"]))
+    public_rows.sort(key=lambda r: (r["date"], r["id"]))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
         "generated": TODAY,
-        "count": len(letter_rows),
-        "passages": letter_rows,
+        "count": len(public_rows),
+        "passages": public_rows,
     }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"{len(letter_rows)} letter passages -> {OUT.relative_to(ROOT)}")
+    print(f"{len(letter_rows)} letter + {len(yt_rows)} YouTube passages -> {OUT.relative_to(ROOT)}")
+    print(f"  {len(yt_dropped)} promotional YouTube passages left out")
+    if "-v" in sys.argv:
+        for vid, ts, q in yt_dropped:
+            print(f"    {vid} {ts}: {q}")
     print(seal_books(book_rows))
     for slug, why in skipped:
         print(f"  left out {slug}: {why}")
