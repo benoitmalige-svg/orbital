@@ -316,7 +316,7 @@ footer{color:#888;padding:60px 0 40px}
       counts[t] = merged.filter(function(d){ return isType(d, t); }).length;
     });
     var list = merged.filter(function(d){ return isType(d, state.type); });
-    if (state.sort === 'relevance' && mode !== 'meaning') list.sort(function(a,b){ return b._rank - a._rank; });
+    if (state.sort === 'relevance') { if (mode !== 'meaning') list.sort(function(a,b){ return b._rank - a._rank; }); }
     else list.sort(function(a,b){ return (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) * (state.sort === 'old' ? 1 : -1); });
     current = list;
     syncButtons(state.q.trim() ? counts : null);
