@@ -434,7 +434,7 @@ def youtube():
 # product, is promotional. It is left out, and no passage runs across the gap.
 IG_PROMO = re.compile(
     r"\bcomment\s+(?:the word\s+)?[\"“'‘]?[A-Z][A-Z0-9 ]{1,}\b|\bcomment [\"“'‘]\w+|comment (?:below|it|me)\b|"
-    r"link (?:is )?in (?:my |the )?(?:bio|profile)|link in my profile|\bin (?:my|the) bio\b|book link|"
+    r"link (?:is )?in (?:my |the )?(?:bio|profile)|link in my profile|\bin (?:my |the )?bio\b|book link|"
     r"\bDM me\b|I['’]ll (?:send|point|show|shoot|give|dm|reach out)|send (?:it|you) (?:to you|the)|"
     r"les essais|double[- ]entry protocol|second life protocol|misalignment (?:quiz|diagnostic)|"
     r"free diagnostic|identity diagnosis|instant access|pre-?order|link is now automated|"
@@ -519,7 +519,8 @@ def ig_group(units, join):
 
 
 def shingles(text):
-    low = [w.lower().strip(".,!?\"“”’'‘:;…()") for w in text.split()]
+    text = text.translate(str.maketrans("’‘“”—–", "''\"\"  "))
+    low = [w.lower().strip(".,!?\"'*:;…()") for w in text.split()]
     return {tuple(low[i:i + 6]) for i in range(len(low) - 5)}
 
 
@@ -585,7 +586,8 @@ def instagram(earlier_rows):
                 dropped.append((code, "REPOST: " + text[:80].replace("\n", " ")))
                 continue
             for x in sh:
-                first_seen.setdefault(x, date)
+                if date < first_seen.get(x, "9999"):
+                    first_seen[x] = date
             n += 1
             row = {
                 "id": f"instagram-{code}-{n:03d}",
