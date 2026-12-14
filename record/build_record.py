@@ -783,6 +783,47 @@ def x_posts(earlier_rows):
     return rows, dropped
 
 
+def linkedin_articles(earlier_rows):
+    """articles.json: his LinkedIn articles (url, date, title, text without the header)."""
+    src = ROOT / "record" / "sources" / "linkedin" / "articles.json"
+    if not src.exists():
+        return [], []
+    arts = json.loads(src.read_text(encoding="utf-8"))
+    first_seen = {}
+    for r in earlier_rows:
+        for sh in shingles(r["quote"]):
+            if r["date"] < first_seen.get(sh, "9999"):
+                first_seen[sh] = r["date"]
+    rows, dropped = [], []
+    for a in sorted(arts, key=lambda a: (a["date"], a["url"])):
+        slug = a["url"].rstrip("/").split("/")[-1]
+        units = [None if (u is not None and (LI_PROMO.search(u) or X_PROMO.search(u))) else u
+                 for u in ig_units_text(a["text"], "\n")]
+        n = 0
+        for text, _ in ig_group([(u, None) for u in units], "\n"):
+            sh = shingles(text)
+            if sh and sum(1 for x in sh if first_seen.get(x, "9999") <= a["date"]) / len(sh) >= 0.8:
+                dropped.append((slug, "REPOST: " + text[:80].replace("\n", " ")))
+                continue
+            for x in sh:
+                if a["date"] < first_seen.get(x, "9999"):
+                    first_seen[x] = a["date"]
+            n += 1
+            rows.append({
+                "id": f"liart-{slug}-{n:03d}",
+                "quote": text,
+                "date": a["date"],
+                "year": int(a["date"][:4]),
+                "source_type": "LinkedIn article",
+                "source_title": a["title"],
+                "url": a["url"],
+                "locator": f"LinkedIn article, passage {n}",
+                "topics": [],
+                "series_or_context": a["title"],
+            })
+    return rows, dropped
+
+
 BOOK_PARSERS = {"identity-tax": book_identity_tax, "ufyt": book_ufyt}
 
 
@@ -841,10 +882,11 @@ def main():
     yt_rows, yt_dropped = youtube()
     ig_rows, ig_dropped = instagram(letter_rows + yt_rows)
     sh_rows, sh_dropped = shorts(letter_rows + yt_rows + ig_rows)
-    li_rows, li_dropped = linkedin(letter_rows + yt_rows + ig_rows + sh_rows)
-    x_rows, x_dropped = x_posts(letter_rows + yt_rows + ig_rows + sh_rows + li_rows)
+    la_rows, la_dropped = linkedin_articles(letter_rows + yt_rows + ig_rows + sh_rows)
+    li_rows, li_dropped = linkedin(letter_rows + yt_rows + ig_rows + sh_rows + la_rows)
+    x_rows, x_dropped = x_posts(letter_rows + yt_rows + ig_rows + sh_rows + la_rows + li_rows)
     book_rows = books()
-    public_rows = letter_rows + yt_rows + ig_rows + sh_rows + li_rows + x_rows
+    public_rows = letter_rows + yt_rows + ig_rows + sh_rows + li_rows + x_rows + la_rows
     ids = [r["id"] for r in public_rows + book_rows]
     assert len(ids) == len(set(ids)), "duplicate ids"
     public_rows.sort(key=lambda r: (r["date"], r["id"]))
@@ -859,6 +901,7 @@ def main():
     print(f"{len(ig_rows)} Instagram passages, {len(ig_dropped)} reposted passages left out")
     print(f"{len(sh_rows)} YouTube Shorts passages, {len(sh_dropped)} left out")
     print(f"{len(li_rows)} LinkedIn passages, {len(li_dropped)} reposted passages left out")
+    print(f"{len(la_rows)} LinkedIn article passages, {len(la_dropped)} already said earlier left out")
     print(f"{len(x_rows)} X passages, {len(x_dropped)} reposted passages left out")
     if "-v" in sys.argv:
         for sid, q in x_dropped:

@@ -31,6 +31,7 @@ as it is.
 | Instagram | `record/sources/instagram/posts.json` | One entry per post from Aug 2024 on, read through Eden: the caption as written, the slide text of carousels, text written on screen, and the reel's speech from Instagram's automatic transcript (`"transcript": "auto"`, marked "auto captions"). Hashtags at the end of a line and lines that ask for a comment, a DM or a click, or pitch a product, are left out, and no passage runs across the gap. All-caps diagram labels on slides are dropped and slide line wraps joined. Passages repeated from an earlier post, letter or video (a repost) are left out, matched on 6-word runs. Reels where the audio is music or someone else speaking, pure reposts, book-launch announcements and one-word captions, were not saved. Book excerpts he posted on Instagram are kept and labelled with their chapter. |
 | YouTube Shorts | `record/sources/youtube/shorts.txt` | All 149 Shorts on the channel were read in the browser: the auto-caption transcript (`"transcript": "auto"`) and the description. Only the parts not already in the record are saved, since most Shorts are cut from letters, long videos or reels: `@@ id \| date \| title`, then `T ` lines (captions) and `D ` lines (description). Calls to comment, hashtag lists and caption-panel leftovers were removed by hand; the same promo and 6-word repost rules as above then run again. Dates are the ones YouTube shows. |
 | LinkedIn | `record/sources/linkedin/posts.json` | Every post on his LinkedIn activity feed (Jun 2025 on), read in the browser with "...more" expanded; long posts were re-read on their own page so none is cut. The date comes from the post's activity id. Lines asking for a repost or a follow, link pointers and hashtags are left out, and so are passages already said earlier in a letter, video or reel (most of the 2025 posts repeat earlier writing), matched on 6-word runs. |
+| LinkedIn articles | `record/sources/linkedin/articles.json` | All 37 articles on his LinkedIn (Jun 2024 to Oct 2026), read in the browser, with the title, byline and date header removed. Most repeat his letters, so only passages not said earlier are kept. |
 | X | `record/sources/x/posts.json` | His posts on X (@ABrainArchitect), read in the browser from a month-by-month search for "from:ABrainArchitect" (posts from Feb 2024 to Mar 2025 and from Sep 2026 on; none in between), long posts opened in full. Threads and replies are kept and labelled ("X thread", "X reply to @…"). Image-only posts, links and pitches are left out, and so are passages said earlier elsewhere. |
 
 
@@ -44,7 +45,7 @@ To refresh YouTube: open each new video, click "...more" → "Show transcript", 
 ```
 
 `source_type` is one of: Letter · Book · Instagram reel · Instagram carousel ·
-Instagram post · YouTube video · YouTube Short · LinkedIn post · X post.
+Instagram post · YouTube video · YouTube Short · LinkedIn post · LinkedIn article · X post.
 
 ## Rules
 
