@@ -8,12 +8,24 @@ verbatim. The page is `home/record/index.html`, served at
 
     python3 record/build_record.py
 
-This writes `home/record/index.json` (one row per passage) from:
+This writes `home/record/index.json` (letter passages, public) and
+`api/_record/books.enc` (book passages, encrypted) from:
 
 | Source  | Raw file(s)                          | Notes |
 |---------|--------------------------------------|-------|
 | Letters | `library/library.json`               | Leaves out letters tagged only "Announcements & offers", and `hidden` letters until their date. |
-| Books   | `record/sources/books/<key>.txt` + `record/sources/books.json` | Split by act/part, chapter and sub-heading. The Identity Tax's closing "The Investigation Continues" (an offer) is left out. |
+| Books   | `record/sources/books/<key>.txt` (not committed) + `record/sources/books.json` | Split by act/part, chapter and sub-heading. The Identity Tax's closing "The Investigation Continues" (an offer) is left out. |
+
+### Books are searchable, not readable in full
+
+The book texts are never committed or served. The builder encrypts the book
+passages (AES-256-GCM, key in `RECORD_BOOKS_KEY`) into `api/_record/books.enc`,
+and `/api/record-books?q=...` decrypts them on the server and returns at most
+8 matching passages per search (rate-limited per IP). The page merges those
+with the letter results. To rebuild the books, put the two `.txt` files in
+`record/sources/books/` and run the builder with `RECORD_BOOKS_KEY` set to the
+same value as in Vercel. Without the files or the key, the sealed file is left
+as it is.
 
 YouTube and Instagram will add `record/sources/youtube/` and
 `record/sources/instagram/`, one raw file per video or post.

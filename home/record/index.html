@@ -117,6 +117,14 @@ footer{color:#888;padding:60px 0 40px}
 
   var state = {q:'', type:'', sort:'relevance', shown:PAGE};
   var docs = [], byId = {}, mini = null, current = [], terms = [];
+  // Books are searched on the server, which returns only the passages that
+  // match (the full book text is never sent to the browser).
+  var bookCache = {}, bookPending = null, seq = 0;
+  function bookSearch(q){
+    if (bookCache[q]) return Promise.resolve(bookCache[q]);
+    return fetch('/api/record-books?q=' + encodeURIComponent(q)).then(function(r){ return r.ok ? r.json() : {passages:[]}; })
+      .then(function(j){ return (bookCache[q] = j.passages || []); }).catch(function(){ return []; });
+  }
 
   function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,''); }
   function processTerm(t){ t = norm(t); return (t.length < 2 || STOP.has(t)) ? null : t; }
@@ -153,18 +161,18 @@ footer{color:#888;padding:60px 0 40px}
 
   function run(){
     var q = state.q.trim();
-    var list;
+    var list, my = ++seq;
     terms = [];
     if (q){
       // A phrase in quotes must appear exactly.
       var phrases = (q.match(/"([^"]+)"/g) || []).map(function(s){ return norm(s.slice(1,-1)); });
-      var hits = mini.search(q.replace(/"/g,' '), {
+      var hits = state.type === 'Book' ? [] : mini.search(q.replace(/"/g,' '), {
         prefix: function(t){ return t.length > 3; },
         fuzzy: function(t){ return t.length > 5 ? 0.15 : 0; },
         boost: {source_title: 1.5, context: 1.5, topics: 1.2},
         filter: state.type ? function(r){ return byId[r.id].source_type === state.type; } : undefined
       });
-      list = hits.map(function(h){ h.terms.forEach(function(t){ if (terms.indexOf(t) < 0) terms.push(t); }); return byId[h.id]; });
+      list = hits.map(function(h){ h.terms.forEach(function(t){ if (terms.indexOf(t) < 0) terms.push(t); }); byId[h.id].score = h.score; return byId[h.id]; });
       if (phrases.length){
         list = list.filter(function(d){ var n = norm(d.quote); return phrases.every(function(p){ return n.indexOf(p) >= 0; }); });
         phrases.forEach(function(p){ terms.push(p); });
@@ -178,8 +186,22 @@ footer{color:#888;padding:60px 0 40px}
     current = list;
     state.shown = PAGE;
     syncButtons();
+    bookPending = q.length >= 3 && state.type !== 'Letter';
     render();
     writeURL();
+    if (bookPending){
+      var sort = state.sort;
+      bookSearch(q).then(function(books){
+        if (my !== seq) return;               // a newer search has started
+        bookPending = false;
+        books.forEach(function(b){ (b.terms || []).forEach(function(t){ if (terms.indexOf(t) < 0) terms.push(t); }); });
+        var all = current.concat(books);
+        if (sort === 'relevance') all.sort(function(a,b){ return b.score - a.score; });
+        else all.sort(function(a,b){ return (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) * (sort === 'old' ? 1 : -1); });
+        current = all;
+        render();
+      });
+    }
   }
 
   function card(d){
@@ -212,13 +234,16 @@ footer{color:#888;padding:60px 0 40px}
     $results.innerHTML = '';
     $count.hidden = false;
     if (!current.length){
+      if (bookPending){ $count.textContent = 'Searching'; $more.hidden = true; return; }
       $count.textContent = 'No passages';
-      $results.innerHTML = '<li class="empty">Nothing in the record matches that yet. Try fewer words, or a single word.</li>';
+      $results.innerHTML = '<li class="empty">' + (!q && state.type === 'Book'
+        ? 'Book passages show up when you search. Type a word or a question above.'
+        : 'Nothing in the record matches that yet. Try fewer words, or a single word.') + '</li>';
       $more.hidden = true;
       return;
     }
-    $count.textContent = q ? current.length + (current.length === 1 ? ' passage' : ' passages')
-                           : 'All ' + current.length + ' passages, ' + (state.sort === 'old' ? 'oldest first' : 'newest first');
+    $count.textContent = q ? current.length + (current.length === 1 ? ' passage' : ' passages') + (bookPending ? ' · searching the books' : '')
+                           : (state.type === 'Letter' ? 'All ' + current.length + ' letter passages, ' : 'All ' + current.length + ' letter passages (books show up when you search), ') + (state.sort === 'old' ? 'oldest first' : 'newest first');
     var frag = document.createDocumentFragment(), lastYear = null, byDate = state.sort !== 'relevance';
     current.slice(0, state.shown).forEach(function(d){
       if (byDate && d.year !== lastYear){
@@ -265,7 +290,7 @@ footer{color:#888;padding:60px 0 40px}
     mini.addAll(docs);
     var n = {}; docs.forEach(function(d){ n[d.source_type] = (n[d.source_type] || 0) + 1; });
     var years = docs.map(function(d){ return d.year; });
-    $stats.textContent = docs.length + ' passages · ' + Object.keys(n).map(function(k){ return n[k] + ' from ' + (k === 'Letter' ? 'letters' : k === 'Book' ? 'books' : k); }).join(' · ') + ' · ' + Math.min.apply(null, years) + '–' + Math.max.apply(null, years);
+    $stats.textContent = (n.Letter || 0) + ' passages from letters · 2 books · ' + Math.min.apply(null, years) + '–' + Math.max.apply(null, years);
     run();
   }).catch(function(){
     $results.innerHTML = '<li class="empty">The record didn’t load. Refresh the page to try again.</li>';

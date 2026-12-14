@@ -1541,6 +1541,9 @@
     }
   ],
   "functions": {
+    "api/record-books.js": {
+      "includeFiles": "api/_record/**"
+    },
     "api/diagnosis.py": {
       "maxDuration": 280,
       "memory": 1024,

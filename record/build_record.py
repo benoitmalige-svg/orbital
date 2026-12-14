@@ -5,10 +5,11 @@
 
 Reads
   library/library.json                  letters
-  record/sources/books/*.txt            book texts (one file per book)
+  record/sources/books/*.txt            book texts (one file per book, NOT committed)
   record/sources/books.json             book metadata (title, date, url)
 Writes
-  home/record/index.json                served at www.benoitmalige.com/record/index.json
+  home/record/index.json                letters, served at www.benoitmalige.com/record/index.json
+  api/_record/books.enc                 book passages, encrypted, read only by /api/record-books
 
 Rules this script follows (see record/README.md):
   * Quotes are his exact words. The only changes are markdown syntax removed
@@ -24,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "home" / "record" / "index.json"
+SEALED = ROOT / "api" / "_record" / "books.enc"
 TODAY = datetime.date.today().isoformat()
 
 MIN_WORDS = 45      # a passage grows until it has at least this many words
@@ -359,20 +361,38 @@ def books():
     return rows
 
 
+def seal_books(book_rows):
+    """Book passages are searchable but never published as a file: they are
+    encrypted for the /api/record-books function, which returns only the
+    passages matching a search. Needs RECORD_BOOKS_KEY (same value as in Vercel)."""
+    import os
+    import subprocess
+    if not book_rows:
+        return "no book texts found in record/sources/books/, sealed file left as it was"
+    if not os.environ.get("RECORD_BOOKS_KEY"):
+        return "RECORD_BOOKS_KEY not set, sealed file left as it was"
+    tmp = ROOT / "record" / ".private" / "books.json"
+    tmp.parent.mkdir(parents=True, exist_ok=True)
+    tmp.write_text(json.dumps(book_rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    subprocess.run(["node", str(ROOT / "record" / "seal_books.mjs"), str(tmp), str(SEALED)], check=True)
+    tmp.unlink()
+    return f"{len(book_rows)} book passages sealed -> {SEALED.relative_to(ROOT)}"
+
+
 def main():
     letter_rows, skipped = letters()
     book_rows = books()
-    rows = letter_rows + book_rows
-    rows.sort(key=lambda r: (r["date"], r["id"]))
-    ids = [r["id"] for r in rows]
+    ids = [r["id"] for r in letter_rows + book_rows]
     assert len(ids) == len(set(ids)), "duplicate ids"
+    letter_rows.sort(key=lambda r: (r["date"], r["id"]))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
         "generated": TODAY,
-        "count": len(rows),
-        "passages": rows,
+        "count": len(letter_rows),
+        "passages": letter_rows,
     }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"{len(letter_rows)} letter passages, {len(book_rows)} book passages -> {OUT.relative_to(ROOT)}")
+    print(f"{len(letter_rows)} letter passages -> {OUT.relative_to(ROOT)}")
+    print(seal_books(book_rows))
     for slug, why in skipped:
         print(f"  left out {slug}: {why}")
 
