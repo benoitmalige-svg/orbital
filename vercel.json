@@ -1383,6 +1383,36 @@
   ],
   "rewrites": [
     {
+      "source": "/letters",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "/home/letters/"
+    },
+    {
+      "source": "/letters/:slug/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "/home/letters/:slug/"
+    },
+    {
+      "source": "/letters/:slug",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?benoitmalige\\.com"
+        }
+      ],
+      "destination": "/home/letters/:slug/"
+    },
+    {
       "source": "/ig",
       "destination": "/home/",
       "has": [
