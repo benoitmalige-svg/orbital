@@ -12,8 +12,6 @@ import MiniSearch from './_record/minisearch.mjs';
 
 const MAX_RESULTS = 8;          // passages returned per search
 const MIN_QUERY = 3;            // characters
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_IP = 120;         // searches per IP per window (per server instance)
 
 const STOP = new Set(('a about above after again against all am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers herself him himself his how i if in into is it its itself just me more most my myself no nor not now of off on once only or other our ours ourselves out over own same she should so some such than that the their theirs them themselves then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours yourself yourselves im ive youre dont doesnt isnt its thats').split(' '));
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '');
@@ -38,22 +36,10 @@ function load() {
   index.addAll(rows);
 }
 
-const hits = new Map();
-function limited(ip) {
-  const now = Date.now();
-  const list = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
-  list.push(now);
-  hits.set(ip, list);
-  if (hits.size > 5000) hits.clear();
-  return list.length > MAX_PER_IP;
-}
-
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method_not_allowed' });
   const q = String((req.query && req.query.q) || '').slice(0, 200).trim();
   if (q.length < MIN_QUERY) return res.status(200).json({ ok: true, passages: [] });
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
-  if (limited(ip)) return res.status(429).json({ ok: false, error: 'too_many_searches' });
 
   try { load(); } catch (e) {
     console.error('record-books load failed', e.message);

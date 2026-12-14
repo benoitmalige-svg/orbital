@@ -21,7 +21,7 @@ This writes `home/record/index.json` (letter passages, public) and
 The book texts are never committed or served. The builder encrypts the book
 passages (AES-256-GCM, key in `RECORD_BOOKS_KEY`) into `api/_record/books.enc`,
 and `/api/record-books?q=...` decrypts them on the server and returns at most
-8 matching passages per search (rate-limited per IP). The page merges those
+8 matching passages per search. The page merges those
 with the letter results. To rebuild the books, put the two `.txt` files in
 `record/sources/books/` and run the builder with `RECORD_BOOKS_KEY` set to the
 same value as in Vercel. Without the files or the key, the sealed file is left
