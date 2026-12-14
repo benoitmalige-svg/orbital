@@ -579,6 +579,10 @@ def instagram(earlier_rows):
         if p.get("transcript"):
             for t, _ in ig_group([(u, None) for u in ig_units_speech(p["transcript"])], " "):
                 parts.append((t, "Instagram reel, auto captions", True))
+        if p.get("transcribed"):
+            # speech-to-text from a free transcription site, not Instagram's own captions
+            for t, _ in ig_group([(u, None) for u in ig_units_speech(p["transcribed"])], " "):
+                parts.append((t, "Instagram reel, transcribed", True))
         n = 0
         for text, loc, auto in parts:
             sh = shingles(text)

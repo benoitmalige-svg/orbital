@@ -219,7 +219,9 @@ footer{color:#888;padding:60px 0 40px}
     li.innerHTML =
       '<div class="top mono"><span>' + fmtDate(d.date) + '</span><span>' + esc(TYPE_LABEL[d.source_type] || d.source_type) + '</span></div>' +
       '<blockquote>' + highlight(d.quote) + '</blockquote>' +
-      '<div class="note">' + esc(d.locator) + (d.transcript === 'auto' ? ' · <span title="Transcribed by automatic captions, so a word may be off. Play the video to check.">auto captions</span>' : '') + '</div>' +
+      '<div class="note">' + (/, transcribed$/.test(d.locator)
+        ? esc(d.locator.replace(/, transcribed$/, '')) + ' · <span title="Transcribed from the audio by a speech-to-text tool, so a word may be off or repeated. Play the reel to check.">transcribed from audio</span>'
+        : esc(d.locator) + (d.transcript === 'auto' ? ' · <span title="Transcribed by automatic captions, so a word may be off. Play the video to check.">auto captions</span>' : '')) + '</div>' +
       '<div class="more"><div>' + (d.source_type === 'Book' ? '' : '“' + esc(src) + '”<br>') +
       '<a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + label + ' ↗</a></div>' +
       (d.topics && d.topics.length ? '<div class="tags mono">' + d.topics.map(esc).join(' · ') + '</div>' : '') + '</div>';
