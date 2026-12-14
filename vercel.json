@@ -1383,6 +1383,21 @@
   ],
   "rewrites": [
     {
+      "source": "/record",
+      "has": [{"type": "host", "value": "(www\\.)?benoitmalige\\.com"}],
+      "destination": "/home/record/"
+    },
+    {
+      "source": "/record/",
+      "has": [{"type": "host", "value": "(www\\.)?benoitmalige\\.com"}],
+      "destination": "/home/record/"
+    },
+    {
+      "source": "/record/:f*",
+      "has": [{"type": "host", "value": "(www\\.)?benoitmalige\\.com"}],
+      "destination": "/home/record/:f*"
+    },
+    {
       "source": "/letters",
       "has": [
         {
