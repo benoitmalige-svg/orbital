@@ -46,7 +46,8 @@ ol.results{list-style:none;margin:0;padding:0}
 .r .top{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#777;margin-bottom:8px}
 .r .title{font-size:15px;font-weight:500;margin:0 0 8px;color:#191919}
 .r blockquote{margin:0;font-size:17px;line-height:1.6;white-space:pre-line}
-.r blockquote.ctx{font-size:15px;color:#555}
+.r blockquote.ctx{font-size:15px;color:#555;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.r blockquote.ctx.open{display:block;-webkit-line-clamp:unset}
 .r .pull{margin:2px 0 12px;font-size:21px;line-height:1.4;letter-spacing:-.01em;font-weight:500;color:#191919}
 .r.first .pull{font-size:25px}
 .r .best{background:rgba(0,0,0,.06);color:#191919;border-radius:2px}
@@ -323,13 +324,14 @@ footer{color:#888;padding:60px 0 40px}
       return;
     }
     mode = 'meaning';
+    terms = [];   // ranked by meaning, so single words are not highlighted
     bookPending = true;
     embedQuery(q).then(function(qv){
       if (my !== seq) return;
       var s = sims(qv), cand = [];
       for (var i = 0; i < docs.length; i++){
         var d = docs[i], lw = lexOf[d.id] || 0;
-        if (s[i] >= SIM_MIN || (lw && s[i] >= SIM_WORD)){ d._sim = s[i]; d._rank = s[i] + 0.04 * lw; cand.push(d); }
+        if (s[i] >= SIM_MIN || (lw && s[i] >= SIM_WORD)){ d._sim = s[i]; d._rank = s[i] + 0.01 * lw; cand.push(d); }
       }
       cand.sort(function(a,b){ return b._rank - a._rank; });
       all = cand.slice(0, 150);
@@ -338,7 +340,7 @@ footer{color:#888;padding:60px 0 40px}
       bookSearch(q, qv64(qv)).then(function(b){
         if (my !== seq) return;
         bookPending = false;
-        books = b.filter(function(d){ return d.sim == null || d.sim >= SIM_WORD; }).map(function(d){ d._sim = d.sim; d._rank = (d.sim || SIM_WORD) + 0.04 * (d.score ? 1 : 0); return d; });
+        books = b.filter(function(d){ return d.sim == null || d.sim >= SIM_WORD; }).map(function(d){ d._sim = d.sim; d._rank = (d.sim || SIM_WORD) + 0.01 * (d.score ? 1 : 0); return d; });
         finish();
         bestSentences(books, qv, my);
       });
@@ -379,9 +381,11 @@ footer{color:#888;padding:60px 0 40px}
       (close != null ? '<span class="close" title="How close this passage is in meaning to your search"><i><b style="width:' + close + '%"></b></i>' + close + '%</span>' : '') + '</div>' +
       (title ? '<div class="title">' + esc(title) + '</div>' : '') +
       (best ? '<p class="pull">“' + esc(best) + '”</p>' : '') +
-      '<blockquote' + (best ? ' class="ctx"' : '') + '>' + highlight(d.quote, best) + '</blockquote>' +
+      '<blockquote' + (best ? ' class="ctx" title="Show the whole passage"' : '') + '>' + highlight(d.quote, best) + '</blockquote>' +
       '<div class="note">' + note + ' · <a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + label + ' ↗</a></div>' +
       '</div>';
+    var bq = li.querySelector('blockquote.ctx');
+    if (bq) bq.addEventListener('click', function(){ if (!String(window.getSelection())) bq.classList.toggle('open'); });
     li.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ try{ clarity('event','record_open_source'); }catch(_){} }); });
     return li;
   }
