@@ -273,6 +273,7 @@ footer{color:#888;padding:60px 0 40px}
   });
   $examples.addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return; $q.value = b.textContent; state.q = b.textContent; state.sort = 'relevance'; run(); $q.focus();
+    try{ clarity('event','record_example'); }catch(_){}
   });
   $more.addEventListener('click', function(){ state.shown += PAGE; render(); });
 
