@@ -938,6 +938,55 @@ def seal_books(book_rows):
     return f"{len(book_rows)} book passages sealed -> {SEALED.relative_to(ROOT)}"
 
 
+# --------------------------------------------------------------------------- vectors
+
+# Meaning-based search: every passage has an embedding (bge-small-en-v1.5,
+# 384 numbers, stored as int8). They are computed in a browser with
+# transformers.js (see record/README.md) and kept in sources/vectors.json as
+# {id: [hash of the quote, base64 int8]}, so a passage whose text changes
+# gets no stale vector.
+VECTORS = ROOT / "record" / "sources" / "vectors.json"
+PUBLIC_VEC = ROOT / "home" / "record" / "vectors.bin"
+BOOK_VEC = ROOT / "api" / "_record" / "book-vectors.bin"
+BOOK_VEC_IDS = ROOT / "api" / "_record" / "book-vectors.json"
+
+
+def quote_hash(text):
+    import hashlib
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+
+
+def write_vectors(public_rows, book_rows):
+    import base64
+    if not VECTORS.exists():
+        return None, "no vectors yet"
+    store = json.loads(VECTORS.read_text(encoding="utf-8"))
+    dim, vec = store["dim"], store["v"]
+    zero = bytes(dim)
+
+    def pack(rows):
+        out, missing = bytearray(), 0
+        for r in rows:
+            h = vec.get(r["id"])
+            if h and h[0] == quote_hash(r["quote"]):
+                out += base64.b64decode(h[1])
+            else:
+                out += zero
+                missing += 1
+        return bytes(out), missing
+
+    pub, pub_missing = pack(public_rows)
+    PUBLIC_VEC.write_bytes(pub)
+    msg = f"vectors: {len(public_rows) - pub_missing}/{len(public_rows)} passages"
+    if book_rows:
+        bk, bk_missing = pack(book_rows)
+        BOOK_VEC.write_bytes(bk)
+        BOOK_VEC_IDS.write_text(json.dumps({"dim": dim, "scale": store["scale"], "ids": [r["id"] for r in book_rows]}), encoding="utf-8")
+        msg += f", {len(book_rows) - bk_missing}/{len(book_rows)} book passages"
+    meta = {"model": store["model"], "dim": dim, "scale": store["scale"], "file": "vectors.bin", "missing": pub_missing}
+    return meta, msg
+
+
 def main():
     letter_rows, skipped = letters()
     yt_rows, yt_dropped = youtube()
@@ -953,9 +1002,11 @@ def main():
     assert len(ids) == len(set(ids)), "duplicate ids"
     public_rows.sort(key=lambda r: (r["date"], r["id"]))
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    vec_meta, vec_msg = write_vectors(public_rows, book_rows)
     OUT.write_text(json.dumps({
         "generated": TODAY,
         "count": len(public_rows),
+        "vectors": vec_meta,
         "passages": public_rows,
     }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(letter_rows)} letter + {len(yt_rows)} YouTube passages -> {OUT.relative_to(ROOT)}")
@@ -977,6 +1028,7 @@ def main():
             print(f"    short {sid}: {q}")
         for vid, ts, q in yt_dropped:
             print(f"    {vid} {ts}: {q}")
+    print(vec_msg)
     print(seal_books(book_rows))
     for slug, why in skipped:
         print(f"  left out {slug}: {why}")
