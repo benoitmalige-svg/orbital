@@ -44,7 +44,7 @@ function load() {
   } catch (e) { bookVec = null; }
 }
 
-const SEM_MIN = 0.55;   // below this a book passage is not close enough in meaning
+const SEM_MIN = 0.62;   // below this a book passage is not close enough in meaning
 
 function semantic(v64) {
   if (!bookVec || !v64) return [];

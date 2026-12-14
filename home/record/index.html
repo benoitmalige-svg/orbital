@@ -145,8 +145,8 @@ footer{color:#888;padding:60px 0 40px}
   // loaded on first use, and passages are ranked by cosine similarity.
   var TF_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
   var QPREFIX = 'Represent this sentence for searching relevant passages: ';
-  var SIM_MIN = 0.55, SIM_WORD = 0.48;          // close enough in meaning / with the words in it too
-  var PCT_LO = 0.50, PCT_HI = 0.82;             // similarity shown as 0% and 100%
+  var SIM_MIN = 0.62, SIM_WORD = 0.56;          // close enough in meaning / with the words in it too
+  var PCT_LO = 0.55, PCT_HI = 0.85;             // similarity shown as 0% and 100%
   var sem = {state:'off', meta:null, ext:null, vec:null, qcache:{}, scache:new Map()};
   function semLoad(){
     if (sem.p || !sem.meta) return sem.p;
@@ -191,7 +191,7 @@ footer{color:#888;padding:60px 0 40px}
     var want = [];
     list.forEach(function(d){
       if (d._bestFor === state.q || d.quote.length < 220) return;
-      sentences(d.quote).forEach(function(s){ if (!sem.scache.has(s) && want.indexOf(s) < 0) want.push(s); });
+      sentences(d.quote).slice(0, 14).forEach(function(s){ if (!sem.scache.has(s) && want.indexOf(s) < 0) want.push(s); });
     });
     var p = want.length ? embed(want).then(function(vs){ want.forEach(function(s, i){ sem.scache.set(s, vs[i]); }); }) : Promise.resolve();
     return p.then(function(){
@@ -199,7 +199,7 @@ footer{color:#888;padding:60px 0 40px}
       list.forEach(function(d){
         if (d.quote.length < 220) return;
         var best = null, bs = -1;
-        sentences(d.quote).forEach(function(s){ var v = sem.scache.get(s); if (v){ var x = dot(qv, v); if (x > bs){ bs = x; best = s; } } });
+        sentences(d.quote).slice(0, 14).forEach(function(s){ var v = sem.scache.get(s); if (v){ var x = dot(qv, v); if (x > bs){ bs = x; best = s; } } });
         d._best = best; d._bestFor = state.q;
       });
       render();
@@ -334,7 +334,7 @@ footer{color:#888;padding:60px 0 40px}
       cand.sort(function(a,b){ return b._rank - a._rank; });
       all = cand.slice(0, 150);
       finish();
-      bestSentences(all.filter(function(d){ return isType(d, state.type); }).slice(0, 8), qv, my);
+      bestSentences(all.filter(function(d){ return isType(d, state.type); }).slice(0, 6), qv, my);
       bookSearch(q, qv64(qv)).then(function(b){
         if (my !== seq) return;
         bookPending = false;
@@ -365,7 +365,7 @@ footer{color:#888;padding:60px 0 40px}
   function card(d, i){
     var k = kindOf(d.source_type);
     var li = document.createElement('li');
-    li.className = 'r k-' + k + (i === 0 && mode === 'meaning' && d._sim >= 0.62 ? ' first' : '');
+    li.className = 'r k-' + k + (i === 0 && mode === 'meaning' && d._sim >= 0.70 ? ' first' : '');
     var label = OPEN_LABEL[d.source_type] || 'Open the source';
     var note = /, transcribed$/.test(d.locator)
       ? esc(d.locator.replace(/, transcribed$/, '')) + ' · <span title="Transcribed from the audio by a speech-to-text tool, so a word may be off or repeated. Play the reel to check.">transcribed from audio</span>'
