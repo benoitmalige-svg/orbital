@@ -8,7 +8,7 @@
 import { createDecipheriv } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import MiniSearch from './_record/minisearch.mjs';
+import MiniSearch from './_record/minisearch.js';
 
 const MAX_RESULTS = 8;          // passages returned per search
 const MIN_QUERY = 3;            // characters
