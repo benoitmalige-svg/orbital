@@ -50,7 +50,7 @@ ol.results{list-style:none;margin:0;padding:0}
 .r blockquote.ctx.open{display:block;-webkit-line-clamp:unset}
 .r .pull{margin:2px 0 12px;font-size:21px;line-height:1.4;letter-spacing:-.01em;font-weight:500;color:#191919}
 .r.first .pull{font-size:25px}
-.r .best{background:rgba(0,0,0,.06);color:#191919;border-radius:2px}
+.r .best{background:rgba(255,214,102,.45);color:#191919;border-radius:2px}
 .r mark{background:rgba(255,214,102,.55);color:inherit;padding:0 1px;border-radius:2px}
 .r .note{color:#777;font-size:13px;margin-top:10px}
 .r .note a{color:#191919;text-underline-offset:3px}
@@ -401,13 +401,15 @@ footer{color:#888;padding:60px 0 40px}
     var title = (k === 'article' || (k === 'video' && !/^(YouTube Short|Instagram reel)$/.test(d.source_type) )) ? d.source_title : '';
     var close = d._sim != null && mode === 'meaning' ? pct(d._sim) : null;
     var best = d._bestFor === state.q ? d._best : null;
+    // Pulled out only when it sits further down; near the top it is already in view.
+    var pull = best && d.quote.indexOf(best) > 140 ? best : null;
     li.innerHTML = media(d, k) +
       '<div class="body">' +
       '<div class="top mono"><span>' + esc(d.source_type) + ' · ' + fmtDate(d.date) + '</span>' +
       (close != null ? '<span class="close" title="How close this passage is in meaning to your search"><i><b style="width:' + close + '%"></b></i>' + close + '%</span>' : '') + '</div>' +
       (title ? '<div class="title">' + esc(title) + '</div>' : '') +
-      (best ? '<p class="pull">“' + esc(best) + '”</p>' : '') +
-      '<blockquote' + (best ? ' class="ctx" title="Show the whole passage"' : '') + '>' + highlight(d.quote, best) + '</blockquote>' +
+      (pull ? '<p class="pull">“' + esc(pull) + '”</p>' : '') +
+      '<blockquote' + (pull ? ' class="ctx" title="Show the whole passage"' : '') + '>' + highlight(d.quote, best) + '</blockquote>' +
       '<div class="note">' + note + (d._also ? ' · ' + d._also + ' more close passage' + (d._also > 1 ? 's' : '') + ' in this ' + ({'Letter':'letter','Book':'chapter','YouTube video':'video'}[d.source_type] || 'source') : '') + ' · <a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + label + ' ↗</a></div>' +
       '</div>';
     var bq = li.querySelector('blockquote.ctx');
