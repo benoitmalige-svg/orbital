@@ -147,7 +147,7 @@ footer{color:#888;padding:60px 0 40px}
   var TF_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
   var QPREFIX = 'Represent this sentence for searching relevant passages: ';
   var SIM_MIN = 0.62, SIM_WORD = 0.56;          // close enough in meaning / with the words in it too
-  var PCT_LO = 0.55, PCT_HI = 0.85;             // similarity shown as 0% and 100%
+  var PCT_LO = 0.55, PCT_HI = 0.90;             // similarity shown as 0% and 100%
   var sem = {state:'off', meta:null, ext:null, vec:null, qcache:{}, scache:new Map()};
   function semLoad(){
     if (sem.p || !sem.meta) return sem.p;
@@ -283,14 +283,40 @@ footer{color:#888;padding:60px 0 40px}
 
   // all: every match before the source filter, so each chip can show its count.
   var all = [], books = [];
+  // One passage per source (the closest), then spread the top of the list
+  // across kinds of source so one series of posts does not fill the page.
+  function srcKey(d){ return d.source_type === 'Book' ? d.source_title + '|' + d.locator : d.url.replace(/[?&]t=\d+s?$/, ''); }
+  function diversify(list){
+    var seen = {}, uniq = [];
+    list.slice().sort(function(a,b){ return b._rank - a._rank; }).forEach(function(d){
+      var k = srcKey(d);
+      if (seen[k]) { seen[k]._also++; return; }
+      seen[k] = d; d._also = 0; uniq.push(d);
+    });
+    var out = [], used = {}, pool = uniq;
+    while (pool.length && out.length < 60){
+      var bi = 0, bv = -9;
+      for (var i = 0; i < Math.min(pool.length, 40); i++){
+        var v = pool[i]._rank - 0.015 * (used[pool[i].source_type] || 0);
+        if (v > bv){ bv = v; bi = i; }
+      }
+      var d = pool.splice(bi, 1)[0];
+      used[d.source_type] = (used[d.source_type] || 0) + 1;
+      out.push(d);
+    }
+    return out.concat(pool);
+  }
+
   function finish(){
     var counts = {};
     var merged = all.concat(books);
+    if (mode === 'meaning') merged = diversify(merged);
+    else merged.forEach(function(d){ d._also = 0; });
     ['Letter','Book','YouTube','Instagram','LinkedIn','X post','HackerNoon article'].forEach(function(t){
       counts[t] = merged.filter(function(d){ return isType(d, t); }).length;
     });
     var list = merged.filter(function(d){ return isType(d, state.type); });
-    if (state.sort === 'relevance') list.sort(function(a,b){ return b._rank - a._rank; });
+    if (state.sort === 'relevance' && mode !== 'meaning') list.sort(function(a,b){ return b._rank - a._rank; });
     else list.sort(function(a,b){ return (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) * (state.sort === 'old' ? 1 : -1); });
     current = list;
     syncButtons(state.q.trim() ? counts : null);
@@ -336,13 +362,13 @@ footer{color:#888;padding:60px 0 40px}
       cand.sort(function(a,b){ return b._rank - a._rank; });
       all = cand.slice(0, 150);
       finish();
-      bestSentences(all.filter(function(d){ return isType(d, state.type); }).slice(0, 6), qv, my);
+      bestSentences(current.slice(0, 6), qv, my);
       bookSearch(q, qv64(qv)).then(function(b){
         if (my !== seq) return;
         bookPending = false;
         books = b.filter(function(d){ return d.sim == null || d.sim >= SIM_WORD; }).map(function(d){ d._sim = d.sim; d._rank = (d.sim || SIM_WORD) + 0.01 * (d.score ? 1 : 0); return d; });
         finish();
-        bestSentences(books, qv, my);
+        bestSentences(current.slice(0, 6), qv, my);
       });
     });
   }
@@ -382,7 +408,7 @@ footer{color:#888;padding:60px 0 40px}
       (title ? '<div class="title">' + esc(title) + '</div>' : '') +
       (best ? '<p class="pull">“' + esc(best) + '”</p>' : '') +
       '<blockquote' + (best ? ' class="ctx" title="Show the whole passage"' : '') + '>' + highlight(d.quote, best) + '</blockquote>' +
-      '<div class="note">' + note + ' · <a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + label + ' ↗</a></div>' +
+      '<div class="note">' + note + (d._also ? ' · ' + d._also + ' more close passage' + (d._also > 1 ? 's' : '') + ' in this ' + ({'Letter':'letter','Book':'chapter','YouTube video':'video'}[d.source_type] || 'source') : '') + ' · <a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + label + ' ↗</a></div>' +
       '</div>';
     var bq = li.querySelector('blockquote.ctx');
     if (bq) bq.addEventListener('click', function(){ if (!String(window.getSelection())) bq.classList.toggle('open'); });
@@ -395,7 +421,7 @@ footer{color:#888;padding:60px 0 40px}
     $count.hidden = false;
     var n = current.length, s;
     if (!n) s = (bookPending || (mode !== 'meaning' && sem.state === 'loading')) ? 'Searching' : 'No passages';
-    else if (mode === 'meaning') s = n + (n === 1 ? ' passage' : ' passages') + ' close in meaning' + (bookPending ? ' · searching the books' : '');
+    else if (mode === 'meaning') s = n + (n === 1 ? ' source' : ' sources') + ' close in meaning' + (bookPending ? ' · searching the books' : '');
     else s = n + (n === 1 ? ' passage' : ' passages') + ' with these words' + (bookPending ? ' · searching the books' : '');
     if (mode !== 'meaning' && sem.state === 'loading') s += ' · loading search by meaning';
     if (sem.state === 'failed' && mode !== 'meaning') s += ' · search by meaning unavailable, matching words';
