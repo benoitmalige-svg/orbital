@@ -77,6 +77,7 @@ footer{color:#888;padding:60px 0 40px}
 <button class="chip" data-type="Instagram" aria-pressed="false">Instagram</button>
 <button class="chip" data-type="LinkedIn" aria-pressed="false">LinkedIn</button>
 <button class="chip" data-type="X post" aria-pressed="false">X</button>
+<button class="chip" data-type="HackerNoon article" aria-pressed="false">HackerNoon</button>
 </div>
 <div class="sort mono" id="sort" role="group" aria-label="Sort">
 <span class="meta">Sort</span>
@@ -111,8 +112,8 @@ footer{color:#888;padding:60px 0 40px}
 
   var STOP = new Set(('a about above after again against all am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers herself him himself his how i if in into is it its itself just me more most my myself no nor not now of off on once only or other our ours ourselves out over own same she should so some such than that the their theirs them themselves then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours yourself yourselves im ive youre dont doesnt isnt its thats').split(' '));
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var TYPE_LABEL = {'Letter':'Letter','Book':'Book','Instagram reel':'Instagram reel','Instagram carousel':'Instagram carousel','Instagram post':'Instagram post','YouTube video':'YouTube video','YouTube Short':'YouTube Short','LinkedIn post':'LinkedIn post','X post':'X post','LinkedIn article':'LinkedIn article'};
-  var OPEN_LABEL = {'Letter':'Read the letter','Book':'See the book','YouTube video':'Watch at this moment','Instagram reel':'Open the reel','Instagram carousel':'Open the carousel','Instagram post':'Open the post','YouTube Short':'Watch the Short','LinkedIn post':'Open the post','X post':'Open the post','LinkedIn article':'Read the article'};
+  var TYPE_LABEL = {'Letter':'Letter','Book':'Book','Instagram reel':'Instagram reel','Instagram carousel':'Instagram carousel','Instagram post':'Instagram post','YouTube video':'YouTube video','YouTube Short':'YouTube Short','LinkedIn post':'LinkedIn post','X post':'X post','LinkedIn article':'LinkedIn article','HackerNoon article':'HackerNoon article'};
+  var OPEN_LABEL = {'Letter':'Read the letter','Book':'See the book','YouTube video':'Watch at this moment','Instagram reel':'Open the reel','Instagram carousel':'Open the carousel','Instagram post':'Open the post','YouTube Short':'Watch the Short','LinkedIn post':'Open the post','X post':'Open the post','LinkedIn article':'Read the article','HackerNoon article':'Read the article'};
   var PAGE = 25;
   // The Instagram chip covers reels, carousels and posts; the YouTube chip covers videos and Shorts.
   function isType(d, t){ return !t || d.source_type === t || ((t === 'Instagram' || t === 'YouTube' || t === 'LinkedIn') && d.source_type.indexOf(t) === 0); }
@@ -297,7 +298,7 @@ footer{color:#888;padding:60px 0 40px}
     mini.addAll(docs);
     var n = {}; docs.forEach(function(d){ n[d.source_type] = (n[d.source_type] || 0) + 1; });
     var years = docs.map(function(d){ return d.year; });
-    $stats.textContent = (n.Letter || 0) + ' letter passages · ' + ((n['YouTube video'] || 0) + (n['YouTube Short'] || 0)) + ' from YouTube · ' + ((n['Instagram reel'] || 0) + (n['Instagram carousel'] || 0) + (n['Instagram post'] || 0)) + ' from Instagram · ' + ((n['LinkedIn post'] || 0) + (n['LinkedIn article'] || 0)) + ' from LinkedIn · ' + (n['X post'] || 0) + ' from X · 2 books · ' + Math.min.apply(null, years) + '–' + Math.max.apply(null, years);
+    $stats.textContent = (n.Letter || 0) + ' letter passages · ' + ((n['YouTube video'] || 0) + (n['YouTube Short'] || 0)) + ' from YouTube · ' + ((n['Instagram reel'] || 0) + (n['Instagram carousel'] || 0) + (n['Instagram post'] || 0)) + ' from Instagram · ' + ((n['LinkedIn post'] || 0) + (n['LinkedIn article'] || 0)) + ' from LinkedIn · ' + (n['X post'] || 0) + ' from X · ' + (n['HackerNoon article'] || 0) + ' from HackerNoon · 2 books · ' + Math.min.apply(null, years) + '–' + Math.max.apply(null, years);
     run();
   }).catch(function(){
     $results.innerHTML = '<li class="empty">The record didn’t load. Refresh the page to try again.</li>';

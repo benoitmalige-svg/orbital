@@ -824,6 +824,63 @@ def linkedin_articles(earlier_rows):
     return rows, dropped
 
 
+HN_PROMO = re.compile(r"\bon ?Amazon\b|click here|>>|<<|free quiz|share the .{0,40}prompt with|PDF version|grab (?:it|the book|Unf)|subscribe|newsletter|originally published", re.I)
+
+
+def hn_clean(text):
+    """Drop the P.S. sign-off block (book links) and the bare dash separators."""
+    out = []
+    for line in text.split("\n"):
+        t = line.strip()
+        if re.match(r"^P\.?S\.?\b", t):
+            break
+        if re.fullmatch(r"[-–—*_ ]+", t):
+            continue
+        out.append(t[3:] if t.startswith("## ") else line)
+    return "\n".join(out)
+
+
+def hackernoon(earlier_rows):
+    """articles.json: his HackerNoon stories (url, date, title, text), read from each story page."""
+    src = ROOT / "record" / "sources" / "hackernoon" / "articles.json"
+    if not src.exists():
+        return [], []
+    arts = json.loads(src.read_text(encoding="utf-8"))
+    first_seen = {}
+    for r in earlier_rows:
+        for sh in shingles(r["quote"]):
+            if r["date"] < first_seen.get(sh, "9999"):
+                first_seen[sh] = r["date"]
+    rows, dropped = [], []
+    for a in sorted(arts, key=lambda a: (a["date"], a["url"])):
+        slug = a["url"].rstrip("/").split("/")[-1]
+        units = [None if (u is not None and (HN_PROMO.search(u) or LI_PROMO.search(u) or X_PROMO.search(u))) else u
+                 for u in ig_units_text(hn_clean(a["text"]), "\n")]
+        n = 0
+        for text, _ in ig_group([(u, None) for u in units], "\n"):
+            sh = shingles(text)
+            if sh and sum(1 for x in sh if first_seen.get(x, "9999") <= a["date"]) / len(sh) >= 0.8:
+                dropped.append((slug, "REPOST: " + text[:80].replace("\n", " ")))
+                continue
+            for x in sh:
+                if a["date"] < first_seen.get(x, "9999"):
+                    first_seen[x] = a["date"]
+            n += 1
+            rows.append({
+                "id": f"hn-{slug}-{n:03d}",
+                "quote": text,
+                "date": a["date"],
+                "year": int(a["date"][:4]),
+                "source_type": "HackerNoon article",
+                "source_title": a["title"],
+                "url": a["url"],
+                "locator": f"HackerNoon article, passage {n}",
+                "topics": [],
+                "series_or_context": a["title"],
+            })
+    return rows, dropped
+
+
 BOOK_PARSERS = {"identity-tax": book_identity_tax, "ufyt": book_ufyt}
 
 
@@ -885,8 +942,9 @@ def main():
     la_rows, la_dropped = linkedin_articles(letter_rows + yt_rows + ig_rows + sh_rows)
     li_rows, li_dropped = linkedin(letter_rows + yt_rows + ig_rows + sh_rows + la_rows)
     x_rows, x_dropped = x_posts(letter_rows + yt_rows + ig_rows + sh_rows + la_rows + li_rows)
+    hn_rows, hn_dropped = hackernoon(letter_rows + yt_rows + ig_rows + sh_rows + la_rows + li_rows + x_rows)
     book_rows = books()
-    public_rows = letter_rows + yt_rows + ig_rows + sh_rows + li_rows + x_rows + la_rows
+    public_rows = letter_rows + yt_rows + ig_rows + sh_rows + li_rows + x_rows + la_rows + hn_rows
     ids = [r["id"] for r in public_rows + book_rows]
     assert len(ids) == len(set(ids)), "duplicate ids"
     public_rows.sort(key=lambda r: (r["date"], r["id"]))
@@ -903,7 +961,10 @@ def main():
     print(f"{len(li_rows)} LinkedIn passages, {len(li_dropped)} reposted passages left out")
     print(f"{len(la_rows)} LinkedIn article passages, {len(la_dropped)} already said earlier left out")
     print(f"{len(x_rows)} X passages, {len(x_dropped)} reposted passages left out")
+    print(f"{len(hn_rows)} HackerNoon passages, {len(hn_dropped)} already said earlier left out")
     if "-v" in sys.argv:
+        for sid, q in hn_dropped:
+            print(f"    hackernoon {sid}: {q}")
         for sid, q in x_dropped:
             print(f"    x {sid}: {q}")
         for sid, q in li_dropped:

@@ -32,6 +32,7 @@ as it is.
 | YouTube Shorts | `record/sources/youtube/shorts.txt` | All 149 Shorts on the channel were read in the browser: the auto-caption transcript (`"transcript": "auto"`) and the description. Only the parts not already in the record are saved, since most Shorts are cut from letters, long videos or reels: `@@ id \| date \| title`, then `T ` lines (captions) and `D ` lines (description). Calls to comment, hashtag lists and caption-panel leftovers were removed by hand; the same promo and 6-word repost rules as above then run again. Dates are the ones YouTube shows. |
 | LinkedIn | `record/sources/linkedin/posts.json` | Every post on his LinkedIn activity feed (Jun 2025 on), read in the browser with "...more" expanded; long posts were re-read on their own page so none is cut. The date comes from the post's activity id. Lines asking for a repost or a follow, link pointers and hashtags are left out, and so are passages already said earlier in a letter, video or reel (most of the 2025 posts repeat earlier writing), matched on 6-word runs. |
 | LinkedIn articles | `record/sources/linkedin/articles.json` | All 37 articles on his LinkedIn (Jun 2024 to Oct 2026), read in the browser, with the title, byline and date header removed. Most repeat his letters, so only passages not said earlier are kept. |
+| HackerNoon articles | `record/sources/hackernoon/articles.json` | All 69 stories on hackernoon.com/u/benoitmalige (Apr 2024 to Mar 2026), read from each story page in the browser. The P.S. book links and other promotional lines are left out. Most repeat his letters, so only passages not said earlier are kept. Text is kept as HackerNoon published it, including a few words run together around italics. |
 | X | `record/sources/x/posts.json` | His posts on X (@ABrainArchitect), read in the browser from a month-by-month search for "from:ABrainArchitect" (posts from Feb 2024 to Mar 2025 and from Sep 2026 on; none in between), long posts opened in full. Threads and replies are kept and labelled ("X thread", "X reply to @…"). Image-only posts, links and pitches are left out, and so are passages said earlier elsewhere. |
 
 
@@ -45,7 +46,7 @@ To refresh YouTube: open each new video, click "...more" → "Show transcript", 
 ```
 
 `source_type` is one of: Letter · Book · Instagram reel · Instagram carousel ·
-Instagram post · YouTube video · YouTube Short · LinkedIn post · LinkedIn article · X post.
+Instagram post · YouTube video · YouTube Short · LinkedIn post · LinkedIn article · X post · HackerNoon article.
 
 ## Rules
 
