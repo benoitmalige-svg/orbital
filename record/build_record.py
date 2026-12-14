@@ -725,6 +725,64 @@ def linkedin(earlier_rows):
     return rows, dropped
 
 
+# --------------------------------------------------------------------------- x
+
+# posts.json: his posts on X (@ABrainArchitect), read in the browser from the
+# month-by-month search "from:ABrainArchitect", long posts opened in full.
+# reply_to is the handle he answered (his own handle inside a thread).
+X_PROMO = re.compile(r"read the introduction|for free:|watch the \d+-minute|https?://|\bt\.co/|link below|"
+                     r"available (?:now|on amazon)", re.I)
+
+
+def x_posts(earlier_rows):
+    src = ROOT / "record" / "sources" / "x" / "posts.json"
+    if not src.exists():
+        return [], []
+    posts = json.loads(src.read_text(encoding="utf-8"))
+    first_seen = {}
+    for r in earlier_rows:
+        for sh in shingles(r["quote"]):
+            if r["date"] < first_seen.get(sh, "9999"):
+                first_seen[sh] = r["date"]
+    rows, dropped = [], []
+    for p in sorted(posts, key=lambda p: (p["time"], p["id"])):
+        units = [None if (u is not None and (LI_PROMO.search(u) or X_PROMO.search(u))) else u
+                 for u in ig_units_text(p["text"], "\n")]
+        to = p.get("reply_to") or ""
+        if not to:
+            kind = "X post"
+        elif to.lower() == "@abrainarchitect":
+            kind = "X thread"
+        else:
+            kind = f"X reply to {to}"
+        n = 0
+        for text, _ in ig_group([(u, None) for u in units], "\n"):
+            sh = shingles(text)
+            if sh and sum(1 for x in sh if first_seen.get(x, "9999") <= p["date"]) / len(sh) >= 0.8:
+                dropped.append((p["id"], "REPOST: " + text[:80].replace("\n", " ")))
+                continue
+            for x in sh:
+                if p["date"] < first_seen.get(x, "9999"):
+                    first_seen[x] = p["date"]
+            n += 1
+            title = text.split("\n")[0]
+            if len(title) > 90:
+                title = title[:88].rsplit(" ", 1)[0] + "…"
+            rows.append({
+                "id": f"x-{p['id']}-{n:03d}",
+                "quote": text,
+                "date": p["date"],
+                "year": int(p["date"][:4]),
+                "source_type": "X post",
+                "source_title": title,
+                "url": f"https://x.com/ABrainArchitect/status/{p['id']}",
+                "locator": kind,
+                "topics": [],
+                "series_or_context": kind,
+            })
+    return rows, dropped
+
+
 BOOK_PARSERS = {"identity-tax": book_identity_tax, "ufyt": book_ufyt}
 
 
@@ -784,8 +842,9 @@ def main():
     ig_rows, ig_dropped = instagram(letter_rows + yt_rows)
     sh_rows, sh_dropped = shorts(letter_rows + yt_rows + ig_rows)
     li_rows, li_dropped = linkedin(letter_rows + yt_rows + ig_rows + sh_rows)
+    x_rows, x_dropped = x_posts(letter_rows + yt_rows + ig_rows + sh_rows + li_rows)
     book_rows = books()
-    public_rows = letter_rows + yt_rows + ig_rows + sh_rows + li_rows
+    public_rows = letter_rows + yt_rows + ig_rows + sh_rows + li_rows + x_rows
     ids = [r["id"] for r in public_rows + book_rows]
     assert len(ids) == len(set(ids)), "duplicate ids"
     public_rows.sort(key=lambda r: (r["date"], r["id"]))
@@ -800,7 +859,10 @@ def main():
     print(f"{len(ig_rows)} Instagram passages, {len(ig_dropped)} reposted passages left out")
     print(f"{len(sh_rows)} YouTube Shorts passages, {len(sh_dropped)} left out")
     print(f"{len(li_rows)} LinkedIn passages, {len(li_dropped)} reposted passages left out")
+    print(f"{len(x_rows)} X passages, {len(x_dropped)} reposted passages left out")
     if "-v" in sys.argv:
+        for sid, q in x_dropped:
+            print(f"    x {sid}: {q}")
         for sid, q in li_dropped:
             print(f"    linkedin {sid}: {q}")
         for sid, q in sh_dropped:
