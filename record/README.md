@@ -28,6 +28,7 @@ same value as in Vercel. Without the files or the key, the sealed file is left
 as it is.
 
 | YouTube | `record/sources/youtube/<video id>.json` | The transcript exactly as YouTube's "Show transcript" panel shows it, with timestamps, read in the browser. All 23 long videos have only YouTube's automatic captions, so their passages carry `"transcript": "auto"` and the page marks them "auto captions". Non-speech tags such as `[music]` are removed. Passages that pitch an offer (books, Les Essais, "comment X and I'll send it") are left out, and so are passages repeated from an earlier video (a re-upload), matched on 6-word runs. |
+| Instagram | `record/sources/instagram/posts.json` | One entry per post since Nov 2025, read through Eden: the caption as written, the slide text of carousels, text written on screen, and the reel's speech from Instagram's automatic transcript (`"transcript": "auto"`, marked "auto captions"). Hashtags at the end of a line and lines that ask for a comment, a DM or a click, or pitch a product, are left out, and no passage runs across the gap. All-caps diagram labels on slides are dropped and slide line wraps joined. Passages repeated from an earlier post, letter or video (a repost) are left out, matched on 6-word runs. Reels where the audio is music or someone else speaking, and pure reposts, were not saved. |
 
 Instagram will add `record/sources/instagram/`, one raw file per post.
 

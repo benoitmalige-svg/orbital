@@ -428,6 +428,183 @@ def youtube():
     return rows, dropped
 
 
+# --------------------------------------------------------------------------- instagram
+
+# A sentence or line that asks for a comment, a DM or a click, or pitches a
+# product, is promotional. It is left out, and no passage runs across the gap.
+IG_PROMO = re.compile(
+    r"\bcomment\s+(?:the word\s+)?[\"“'‘]?[A-Z][A-Z0-9 ]{1,}\b|\bcomment [\"“'‘]\w+|comment (?:below|it|me)\b|"
+    r"link (?:is )?in (?:my |the )?(?:bio|profile)|link in my profile|\bin (?:my|the) bio\b|book link|"
+    r"\bDM me\b|I['’]ll (?:send|point|show|shoot|give|dm|reach out)|send (?:it|you) (?:to you|the)|"
+    r"les essais|double[- ]entry protocol|second life protocol|misalignment (?:quiz|diagnostic)|"
+    r"free diagnostic|identity diagnosis|instant access|pre-?order|link is now automated|"
+    r"real book\b|get (?:the|my) book|newsletter|\bsubscribe\b|me\.benoitmalige|"
+    r"linked in my profile|link to my profile|in the comments|protocol (?:built|designed)|"
+    r"(?:a|this|the) manuscript that|manuscript (?:that is|has been) circulating|edition ships|provide (?:you )?access",
+    re.I)
+HASHTAGS = re.compile(r"(?:\s*#[\w’'-]+)+\s*$")
+SLIDE = re.compile(r"^Slide (\d+):\s*", re.M)
+
+
+def ig_units_text(text, join):
+    """Split a caption or on-screen text into lines; a promo line becomes a gap (None)."""
+    units = []
+    for line in text.split("\n"):
+        line = line.strip()
+        if line.lower().rstrip(":") == "hashtags":
+            continue
+        line = HASHTAGS.sub("", line).strip()
+        if not line:
+            continue
+        if IG_PROMO.search(line):
+            # keep the sentences of the line that are not the pitch
+            for sent in SENT_END.split(line):
+                units.append(None if IG_PROMO.search(sent) else sent)
+        else:
+            units.append(line)
+    return units
+
+
+def ig_units_speech(text):
+    """Auto-caption text: sentences, run-ons cut every 120 words."""
+    units = []
+    for sent in re.split(r"(?<=[.!?])\s+", " ".join(text.split())):
+        if IG_PROMO.search(sent) or YT_PROMO.search(sent):
+            units.append(None)
+            continue
+        w = sent.split()
+        for i in range(0, len(w), 120):
+            units.append(" ".join(w[i:i + 120]))
+    return units
+
+
+def ig_group(units, join):
+    """units: list of (text or None, tag). Group into passages of MIN..MAX words,
+    never across a gap (None). Returns list of (text, [tags])."""
+    runs, run = [], []
+    for u in units + [(None, None)]:
+        if u[0] is None:
+            if run:
+                runs.append(run)
+            run = []
+        else:
+            run.append(u)
+    out = []
+    for run in runs:
+        groups, cur = [], []
+        for text, tag in run:
+            n = words(" ".join(t for t, _ in cur))
+            # a piece that starts in lowercase continues the sentence before it
+            cont = text[:1].islower() and n + words(text) <= MAX_WORDS + 40
+            if cur and not cont and (n >= MIN_WORDS or n + words(text) > MAX_WORDS):
+                groups.append(cur)
+                cur = []
+            cur.append((text, tag))
+        if cur:
+            last = " ".join(t for t, _ in cur)
+            prev = " ".join(t for t, _ in groups[-1]) if groups else ""
+            if groups and words(last) < 20 and words(prev + " " + last) <= MAX_WORDS + 40:
+                groups[-1] += cur
+            else:
+                groups.append(cur)
+        for g in groups:
+            text = join.join(t for t, _ in g)
+            tags = []
+            for _, tag in g:
+                if tag not in tags:
+                    tags.append(tag)
+            if words(text) >= 8:
+                out.append((text, tags))
+    return out
+
+
+def shingles(text):
+    low = [w.lower().strip(".,!?\"“”’'‘:;…()") for w in text.split()]
+    return {tuple(low[i:i + 6]) for i in range(len(low) - 5)}
+
+
+def instagram(earlier_rows):
+    src = ROOT / "record" / "sources" / "instagram" / "posts.json"
+    if not src.exists():
+        return [], []
+    posts = json.loads(src.read_text(encoding="utf-8"))
+    # Earliest date each 6-word run appears in letters and YouTube, to drop reposts.
+    first_seen = {}
+    for r in earlier_rows:
+        for sh in shingles(r["quote"]):
+            if sh not in first_seen or r["date"] < first_seen[sh]:
+                first_seen[sh] = r["date"]
+    rows, dropped = [], []
+    for p in sorted(posts, key=lambda p: (p["date"], p["path"])):
+        code = p["path"].split("/")[-1]
+        kind = "carousel" if p.get("slides") else ("reel" if p["path"].startswith("reel/") else "post")
+        date = p["date"]
+        title_src = p.get("caption") or p.get("onscreen") or ""
+        if not title_src and p.get("slides"):
+            title_src = SLIDE.sub("", p["slides"])
+        title = next((HASHTAGS.sub("", l).strip() for l in title_src.split("\n")
+                      if HASHTAGS.sub("", l).strip()), "") or f"Instagram {kind}"
+        if len(title) > 90:
+            title = title[:88].rsplit(" ", 1)[0] + "…"
+        parts = []   # (passage text, locator, auto)
+        if p.get("caption"):
+            for t, _ in ig_group([(u, None) for u in ig_units_text(p["caption"], "\n")], "\n"):
+                parts.append((t, "Instagram caption", False))
+        if p.get("slides"):
+            units = []
+            chunks = SLIDE.split(p["slides"])
+            for i in range(1, len(chunks), 2):
+                n = int(chunks[i])
+                # all-caps lines with no sentence end are diagram labels
+                lines = [l for l in chunks[i + 1].split("\n")
+                         if not (l.upper() == l and re.search(r"[A-Z]{2}", l) and not re.search(r"[.!?]\s*$", l))]
+                # the slide text is wrapped to the slide's width; the wraps are joined
+                body = re.sub(r"(?<=[a-z])-\n(?=[a-z])", "-", "\n".join(lines))
+                paras = [" ".join(par.split()) for par in re.split(r"\n\s*\n", body)]
+                for u in ig_units_text("\n".join(x for x in paras if x), "\n"):
+                    units.append((u, n))
+            for t, tags in ig_group(units, "\n"):
+                tags = [x for x in tags if x is not None]
+                loc = f"slide {tags[0]}" if len(tags) == 1 else f"slides {tags[0]}–{tags[-1]}"
+                parts.append((t, f"Instagram carousel, {loc}", False))
+        if p.get("onscreen"):
+            if p.get("onscreen_is_captions"):
+                units = ig_units_speech(p["onscreen"].replace("\n", " "))
+                for t, _ in ig_group([(u, None) for u in units], " "):
+                    parts.append((t, "Instagram reel, auto captions", True))
+            else:
+                for t, _ in ig_group([(u, None) for u in ig_units_text(p["onscreen"], "\n")], "\n"):
+                    parts.append((t, "Instagram reel, text on screen", False))
+        if p.get("transcript"):
+            for t, _ in ig_group([(u, None) for u in ig_units_speech(p["transcript"])], " "):
+                parts.append((t, "Instagram reel, auto captions", True))
+        n = 0
+        for text, loc, auto in parts:
+            sh = shingles(text)
+            if sh and sum(1 for x in sh if first_seen.get(x, "9999") <= date) / len(sh) >= 0.8:
+                dropped.append((code, "REPOST: " + text[:80].replace("\n", " ")))
+                continue
+            for x in sh:
+                first_seen.setdefault(x, date)
+            n += 1
+            row = {
+                "id": f"instagram-{code}-{n:03d}",
+                "quote": text,
+                "date": date,
+                "year": int(date[:4]),
+                "source_type": f"Instagram {kind}",
+                "source_title": title,
+                "url": f"https://www.instagram.com/{p['path']}/",
+                "locator": loc,
+                "topics": [],
+                "series_or_context": p.get("context") or f"Instagram {kind}",
+            }
+            if auto:
+                row["transcript"] = "auto"
+            rows.append(row)
+    return rows, dropped
+
+
 BOOK_PARSERS = {"identity-tax": book_identity_tax, "ufyt": book_ufyt}
 
 
@@ -484,8 +661,9 @@ def seal_books(book_rows):
 def main():
     letter_rows, skipped = letters()
     yt_rows, yt_dropped = youtube()
+    ig_rows, ig_dropped = instagram(letter_rows + yt_rows)
     book_rows = books()
-    public_rows = letter_rows + yt_rows
+    public_rows = letter_rows + yt_rows + ig_rows
     ids = [r["id"] for r in public_rows + book_rows]
     assert len(ids) == len(set(ids)), "duplicate ids"
     public_rows.sort(key=lambda r: (r["date"], r["id"]))
@@ -497,6 +675,7 @@ def main():
     }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(letter_rows)} letter + {len(yt_rows)} YouTube passages -> {OUT.relative_to(ROOT)}")
     print(f"  {len(yt_dropped)} promotional YouTube passages left out")
+    print(f"{len(ig_rows)} Instagram passages, {len(ig_dropped)} reposted passages left out")
     if "-v" in sys.argv:
         for vid, ts, q in yt_dropped:
             print(f"    {vid} {ts}: {q}")

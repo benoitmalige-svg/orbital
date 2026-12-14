@@ -74,6 +74,7 @@ footer{color:#888;padding:60px 0 40px}
 <button class="chip" data-type="Letter" aria-pressed="false">Letters</button>
 <button class="chip" data-type="Book" aria-pressed="false">Books</button>
 <button class="chip" data-type="YouTube video" aria-pressed="false">YouTube</button>
+<button class="chip" data-type="Instagram" aria-pressed="false">Instagram</button>
 </div>
 <div class="sort mono" id="sort" role="group" aria-label="Sort">
 <span class="meta">Sort</span>
@@ -111,6 +112,8 @@ footer{color:#888;padding:60px 0 40px}
   var TYPE_LABEL = {'Letter':'Letter','Book':'Book','Instagram reel':'Instagram reel','Instagram carousel':'Instagram carousel','Instagram post':'Instagram post','YouTube video':'YouTube video'};
   var OPEN_LABEL = {'Letter':'Read the letter','Book':'See the book','YouTube video':'Watch at this moment','Instagram reel':'Open the reel','Instagram carousel':'Open the carousel','Instagram post':'Open the post'};
   var PAGE = 25;
+  // The Instagram chip covers reels, carousels and posts.
+  function isType(d, t){ return !t || d.source_type === t || (t === 'Instagram' && d.source_type.indexOf('Instagram') === 0); }
 
   var $q = document.getElementById('q'), $results = document.getElementById('results'),
       $count = document.getElementById('count'), $more = document.getElementById('more'),
@@ -171,7 +174,7 @@ footer{color:#888;padding:60px 0 40px}
         prefix: function(t){ return t.length > 3; },
         fuzzy: function(t){ return t.length > 5 ? 0.15 : 0; },
         boost: {source_title: 1.5, context: 1.5, topics: 1.2},
-        filter: state.type ? function(r){ return byId[r.id].source_type === state.type; } : undefined
+        filter: state.type ? function(r){ return isType(byId[r.id], state.type); } : undefined
       });
       list = hits.map(function(h){ h.terms.forEach(function(t){ if (terms.indexOf(t) < 0) terms.push(t); }); byId[h.id].score = h.score; return byId[h.id]; });
       if (phrases.length){
@@ -179,7 +182,7 @@ footer{color:#888;padding:60px 0 40px}
         phrases.forEach(function(p){ terms.push(p); });
       }
     } else {
-      list = docs.filter(function(d){ return !state.type || d.source_type === state.type; });
+      list = docs.filter(function(d){ return isType(d, state.type); });
       if (state.sort === 'relevance') state.sort = 'new';
     }
     if (state.sort === 'new') list = list.slice().sort(function(a,b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
@@ -187,7 +190,7 @@ footer{color:#888;padding:60px 0 40px}
     current = list;
     state.shown = PAGE;
     syncButtons();
-    bookPending = q.length >= 3 && state.type !== 'Letter';
+    bookPending = q.length >= 3 && (!state.type || state.type === 'Book');
     render();
     writeURL();
     if (bookPending){
@@ -213,7 +216,7 @@ footer{color:#888;padding:60px 0 40px}
     li.innerHTML =
       '<div class="top mono"><span>' + fmtDate(d.date) + '</span><span>' + esc(TYPE_LABEL[d.source_type] || d.source_type) + '</span></div>' +
       '<blockquote>' + highlight(d.quote) + '</blockquote>' +
-      '<div class="note">' + esc(d.locator) + (d.transcript === 'auto' ? ' · <span title="Transcribed by YouTube\'s automatic captions, so a word may be off. Play the video to check.">auto captions</span>' : '') + '</div>' +
+      '<div class="note">' + esc(d.locator) + (d.transcript === 'auto' ? ' · <span title="Transcribed by automatic captions, so a word may be off. Play the video to check.">auto captions</span>' : '') + '</div>' +
       '<div class="more"><div>' + (d.source_type === 'Book' ? '' : '“' + esc(src) + '”<br>') +
       '<a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + label + ' ↗</a></div>' +
       (d.topics && d.topics.length ? '<div class="tags mono">' + d.topics.map(esc).join(' · ') + '</div>' : '') + '</div>';
@@ -292,7 +295,7 @@ footer{color:#888;padding:60px 0 40px}
     mini.addAll(docs);
     var n = {}; docs.forEach(function(d){ n[d.source_type] = (n[d.source_type] || 0) + 1; });
     var years = docs.map(function(d){ return d.year; });
-    $stats.textContent = (n.Letter || 0) + ' letter passages · ' + (n['YouTube video'] || 0) + ' from YouTube · 2 books · ' + Math.min.apply(null, years) + '–' + Math.max.apply(null, years);
+    $stats.textContent = (n.Letter || 0) + ' letter passages · ' + (n['YouTube video'] || 0) + ' from YouTube · ' + ((n['Instagram reel'] || 0) + (n['Instagram carousel'] || 0) + (n['Instagram post'] || 0)) + ' from Instagram · 2 books · ' + Math.min.apply(null, years) + '–' + Math.max.apply(null, years);
     run();
   }).catch(function(){
     $results.innerHTML = '<li class="empty">The record didn’t load. Refresh the page to try again.</li>';
