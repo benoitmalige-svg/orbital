@@ -25,7 +25,8 @@
   .signup button{background:#F2F0EB;color:#111;border:0;padding:12px 16px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
   .signup-msg{color:#9a9a9a;margin-top:8px;min-height:14px}
 
-  .tools{position:sticky;top:0;z-index:5;background:#F8F7F4;border-bottom:1px solid #D8D6D1;padding:16px 0 12px}
+  .tools{background:#F8F7F4;border-bottom:1px solid #D8D6D1;padding:16px 0 12px}
+  @media(max-width:640px){.chips{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}.chips::-webkit-scrollbar{display:none}.chips .chip{flex:0 0 auto;white-space:nowrap}}
   .search{width:100%;border:1px solid #191919;background:#fff;padding:14px 16px;font:inherit;font-size:16px;color:#191919;outline:none}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .chip{border:1px solid #D8D6D1;background:transparent;color:#555;padding:7px 10px;cursor:pointer;font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase}
@@ -70,7 +71,7 @@
   <div class="wrap">
     <input class="search" type="search" placeholder="Search every letter… (e.g. overthinking, burnout, identity)" aria-label="Search the letters" autocomplete="off">
     <div class="chips" role="group" aria-label="Topics"></div>
-    <div class="meta mono"><span class="count"></span><label><input type="checkbox" class="hide-ann" checked> Hide announcements</label></div>
+    <div class="meta mono"><span class="count"></span></div>
   </div>
 </div>
 
@@ -89,7 +90,7 @@
   var ANN='Announcements & offers';
   var data=[], active=null;
   var $=function(s){return document.querySelector(s)};
-  var grid=$('.grid'), q=$('.search'), chips=$('.chips'), count=$('.count'), empty=$('.empty'), hideAnn=$('.hide-ann');
+  var grid=$('.grid'), q=$('.search'), chips=$('.chips'), count=$('.count'), empty=$('.empty');
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'")}
@@ -111,7 +112,6 @@
     var raw=q.value.trim(), terms=norm(raw).split(/\s+/).filter(Boolean);
     var rows=data.filter(function(d){
       if(active && d.topics.indexOf(active)<0) return false;
-      if(!active && hideAnn.checked && !raw && d.topics.length===1 && d.topics[0]===ANN) return false;
       if(!terms.length) return true;
       return terms.every(function(t){return d._all.indexOf(t)>=0});
     });
@@ -142,6 +142,7 @@
   }
 
   fetch('/library/library.json').then(function(r){return r.json()}).then(function(rows){
+    rows=rows.filter(function(d){return !(d.topics.length===1&&d.topics[0]===ANN)}).map(function(d){d.topics=d.topics.filter(function(t){return t!==ANN});if(!d.topics.length)d.topics=['Personal stories'];return d});
     data=rows.map(function(d){ d._title=norm(d.title); d._sum=norm(d.summary); d._text=norm(d.text); d._all=d._title+' '+d._sum+' '+d._text+' '+norm(d.topics.join(' ')); return d; });
     data.sort(function(a,b){return a.date<b.date?1:-1});
     buildChips();
@@ -149,7 +150,6 @@
     render();
   });
   var timer; q.addEventListener('input',function(){clearTimeout(timer); timer=setTimeout(render,120)});
-  hideAnn.addEventListener('change',render);
 
   var f=document.querySelector('.signup'), msg=document.querySelector('.signup-msg');
   f.addEventListener('submit',function(e){ e.preventDefault();
