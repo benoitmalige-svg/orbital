@@ -435,7 +435,7 @@ def youtube():
 IG_PROMO = re.compile(
     r"\bcomment\s+(?:the word\s+)?[\"“'‘]?[A-Z][A-Z0-9 ]{1,}\b|\bcomment [\"“'‘]\w+|comment (?:below|it|me)\b|"
     r"link (?:is )?in (?:my |the )?(?:bio|profile)|link in my profile|\bin (?:my |the )?bio\b|book link|"
-    r"\bDM me\b|I['’]ll (?:send|point|show|shoot|give|dm|reach out)|send (?:it|you) (?:to you|the)|"
+    r"\bDM me\b(?! to say)|I['’]ll (?:send|point|show|shoot|give|dm|reach out)|send (?:it|you) (?:to you|the)|"
     r"les essais|double[- ]entry protocol|second life protocol|misalignment (?:quiz|diagnostic)|"
     r"free diagnostic|identity diagnosis|instant access|pre-?order|link is now automated|"
     r"real book\b|get (?:the|my) book|newsletter|\bsubscribe\b|me\.benoitmalige|"
@@ -607,6 +607,73 @@ def instagram(earlier_rows):
     return rows, dropped
 
 
+# --------------------------------------------------------------------------- youtube shorts
+
+# shorts.txt holds only the parts of each Short not already in the record
+# (letters, long videos, Instagram). "@@ id | Mon D, YYYY | title" starts a
+# Short; "T " lines are auto captions, "D " lines the description.
+PLAIN_TITLE = re.compile(r"^(?:[A-Z][a-z]+ \d{1,2}, \d{4}|[\W_]*)$")
+
+
+def shorts(earlier_rows):
+    src = ROOT / "record" / "sources" / "youtube" / "shorts.txt"
+    if not src.exists():
+        return [], []
+    items, cur = [], None
+    for line in src.read_text(encoding="utf-8").split("\n"):
+        if line.startswith("@@ "):
+            sid, d, title = [x.strip() for x in line[3:].split("|", 2)]
+            mon, day, yr = d.replace(",", "").split()
+            cur = {"id": sid, "date": f"{yr}-{MONTHS.index(mon) + 1:02d}-{int(day):02d}",
+                   "title": title, "parts": []}
+            items.append(cur)
+        elif line[:2] in ("T ", "D "):
+            cur["parts"].append([line[0], line[2:].strip()])
+        elif line.strip() and cur and cur["parts"]:
+            cur["parts"][-1][1] += "\n" + line.strip()
+    first_seen = {}
+    for r in earlier_rows:
+        for sh in shingles(r["quote"]):
+            if r["date"] < first_seen.get(sh, "9999"):
+                first_seen[sh] = r["date"]
+    rows, dropped = [], []
+    for s in sorted(items, key=lambda s: (s["date"], s["id"])):
+        title = HASHTAGS.sub("", s["title"]).strip()
+        if PLAIN_TITLE.match(title):
+            title = "YouTube Short"
+        n = 0
+        for kind, text in s["parts"]:
+            if words(text) < 8:
+                continue
+            if IG_PROMO.search(text) or YT_PROMO.search(text):
+                dropped.append((s["id"], "PROMO: " + text[:80]))
+                continue
+            sh = shingles(text)
+            if sh and sum(1 for x in sh if first_seen.get(x, "9999") <= s["date"]) / len(sh) >= 0.8:
+                dropped.append((s["id"], "REPOST: " + text[:80]))
+                continue
+            for x in sh:
+                if s["date"] < first_seen.get(x, "9999"):
+                    first_seen[x] = s["date"]
+            n += 1
+            row = {
+                "id": f"short-{s['id']}-{n:03d}",
+                "quote": text,
+                "date": s["date"],
+                "year": int(s["date"][:4]),
+                "source_type": "YouTube Short",
+                "source_title": title,
+                "url": f"https://www.youtube.com/shorts/{s['id']}",
+                "locator": "YouTube Short, auto captions" if kind == "T" else "YouTube Short, description",
+                "topics": [],
+                "series_or_context": "YouTube Short",
+            }
+            if kind == "T":
+                row["transcript"] = "auto"
+            rows.append(row)
+    return rows, dropped
+
+
 BOOK_PARSERS = {"identity-tax": book_identity_tax, "ufyt": book_ufyt}
 
 
@@ -664,8 +731,9 @@ def main():
     letter_rows, skipped = letters()
     yt_rows, yt_dropped = youtube()
     ig_rows, ig_dropped = instagram(letter_rows + yt_rows)
+    sh_rows, sh_dropped = shorts(letter_rows + yt_rows + ig_rows)
     book_rows = books()
-    public_rows = letter_rows + yt_rows + ig_rows
+    public_rows = letter_rows + yt_rows + ig_rows + sh_rows
     ids = [r["id"] for r in public_rows + book_rows]
     assert len(ids) == len(set(ids)), "duplicate ids"
     public_rows.sort(key=lambda r: (r["date"], r["id"]))
@@ -678,7 +746,10 @@ def main():
     print(f"{len(letter_rows)} letter + {len(yt_rows)} YouTube passages -> {OUT.relative_to(ROOT)}")
     print(f"  {len(yt_dropped)} promotional YouTube passages left out")
     print(f"{len(ig_rows)} Instagram passages, {len(ig_dropped)} reposted passages left out")
+    print(f"{len(sh_rows)} YouTube Shorts passages, {len(sh_dropped)} left out")
     if "-v" in sys.argv:
+        for sid, q in sh_dropped:
+            print(f"    short {sid}: {q}")
         for vid, ts, q in yt_dropped:
             print(f"    {vid} {ts}: {q}")
     print(seal_books(book_rows))

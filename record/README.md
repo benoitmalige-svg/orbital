@@ -29,6 +29,7 @@ as it is.
 
 | YouTube | `record/sources/youtube/<video id>.json` | The transcript exactly as YouTube's "Show transcript" panel shows it, with timestamps, read in the browser. All 23 long videos have only YouTube's automatic captions, so their passages carry `"transcript": "auto"` and the page marks them "auto captions". Non-speech tags such as `[music]` are removed. Passages that pitch an offer (books, Les Essais, "comment X and I'll send it") are left out, and so are passages repeated from an earlier video (a re-upload), matched on 6-word runs. |
 | Instagram | `record/sources/instagram/posts.json` | One entry per post from Aug 2024 on, read through Eden: the caption as written, the slide text of carousels, text written on screen, and the reel's speech from Instagram's automatic transcript (`"transcript": "auto"`, marked "auto captions"). Hashtags at the end of a line and lines that ask for a comment, a DM or a click, or pitch a product, are left out, and no passage runs across the gap. All-caps diagram labels on slides are dropped and slide line wraps joined. Passages repeated from an earlier post, letter or video (a repost) are left out, matched on 6-word runs. Reels where the audio is music or someone else speaking, pure reposts, book-launch announcements and one-word captions, were not saved. Book excerpts he posted on Instagram are kept and labelled with their chapter. |
+| YouTube Shorts | `record/sources/youtube/shorts.txt` | All 149 Shorts on the channel were read in the browser: the auto-caption transcript (`"transcript": "auto"`) and the description. Only the parts not already in the record are saved, since most Shorts are cut from letters, long videos or reels: `@@ id \| date \| title`, then `T ` lines (captions) and `D ` lines (description). Calls to comment, hashtag lists and caption-panel leftovers were removed by hand; the same promo and 6-word repost rules as above then run again. Dates are the ones YouTube shows. |
 
 
 To refresh YouTube: open each new video, click "...more" → "Show transcript", and save the panel's segments as `[timestamp, text]` pairs in a new file like the others (fields: id, title, publish, len, desc, kind, segs).
@@ -41,7 +42,7 @@ To refresh YouTube: open each new video, click "...more" → "Show transcript", 
 ```
 
 `source_type` is one of: Letter · Book · Instagram reel · Instagram carousel ·
-Instagram post · YouTube video.
+Instagram post · YouTube video · YouTube Short.
 
 ## Rules
 
