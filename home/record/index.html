@@ -560,8 +560,16 @@ footer{color:#888;padding:60px 0 40px}
     var W = $uni.clientWidth || 680, wide = W >= 640;
     var VW = wide ? 1300 : 800, VH = wide ? 820 : 860, cx = VW / 2, cy = VH / 2, ex = wide ? 1.5 : 1;
     var R0 = wide ? 92 : 104, R1 = wide ? 365 : 360;
-    var geo = {VW:VW, VH:VH, cx:cx, cy:cy, ex:ex, R0:R0, R1:R1, r:function(p){ return R0 + 26 + (1 - p / 100) * (R1 - R0 - 26); }};
     var list = mode === 'meaning' ? current.slice(0, wide ? 44 : 30) : [];
+    // scale the orbits to this set of results, so the best sits close to the centre and the weakest at the edge
+    var ps = list.map(function(d){ return pct(d._sim); });
+    var pHi = ps.length ? Math.max.apply(null, ps) : 100, pLo = ps.length ? Math.min.apply(null, ps) : 0;
+    if (pHi - pLo < 20) pLo = Math.max(0, pHi - 20);
+    if (pHi - pLo < 1) pHi = pLo + 1;
+    var geo = {VW:VW, VH:VH, cx:cx, cy:cy, ex:ex, R0:R0, R1:R1, pHi:pHi, pLo:pLo, r:function(p){ var t = Math.max(0, Math.min(1, (pHi - p) / (pHi - pLo))); return R0 + 30 + Math.pow(t, 0.85) * (R1 - R0 - 30); }};
+    var step = (pHi - pLo) > 45 ? 20 : (pHi - pLo) > 22 ? 10 : 5, rings = [];
+    for (var rp = Math.floor(pHi / step) * step; rp > pLo; rp -= step) rings.push(rp);
+    geo.rings = rings;
     var by = {}; list.forEach(function(d){ var k = kindOf(d.source_type); (by[k] = by[k] || []).push(d); });
     var kinds = KORDER.filter(function(k){ return by[k]; });
     var spans = kinds.map(function(k){ return Math.max(55, 360 * by[k].length / list.length); });
@@ -608,7 +616,7 @@ footer{color:#888;padding:60px 0 40px}
     uni.geo = g; uni.layout = L.items;
     $svg.setAttribute('viewBox', '0 0 ' + g.VW + ' ' + g.VH);
     var st = '';
-    [90, 70, 50, 30].forEach(function(p){
+    g.rings.forEach(function(p){
       var r = g.r(p);
       st += '<ellipse class="ring" cx="' + g.cx + '" cy="' + g.cy + '" rx="' + (r * g.ex) + '" ry="' + r + '"/>';
       st += '<text class="ringl" x="' + (g.cx + 6) + '" y="' + (g.cy - r - 5) + '">' + p + '%</text>';
