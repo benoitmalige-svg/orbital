@@ -764,15 +764,17 @@ footer{color:#888;padding:60px 0 40px}
     if (path.key === key){ if (!$path.firstChild && path.steps.length) drawPath(); return; }
     path.key = key; path.ids = {}; path.steps = []; $path.innerHTML = '';
     var my = seq, qv = lastQv;
-    var cands = current.filter(function(d){ return !isPrivate(d) && docIdx[d.id] != null; }).slice(0, 80);
+    var cands = current.filter(function(d){ return !isPrivate(d) && docIdx[d.id] != null; }).slice(0, 45);
+    // book and essay passages have no vector in the browser: they join every shortlist and are judged by their sentences
+    var priv = current.filter(function(d){ return isPrivate(d) && d._sim != null; }).slice(0, 3);
     if (cands.length < 3) return;
     Promise.all(STAGES.map(function(st){ return embedQuery(st.q + q); })).then(function(svs){
       if (my !== seq || path.key !== key){ if (path.key === key) path.key = null; return; }
       var vecs = cands.map(function(d){ return rowVec(d.id); });
       // shortlist: the passages that best fit each step, then judge them by their best sentence
       var short = STAGES.map(function(st, si){
-        return cands.map(function(d, i){ return {d:d, sc:0.7 * dot(svs[si], vecs[i]) + 0.3 * d._sim}; })
-          .sort(function(a, b){ return b.sc - a.sc; }).slice(0, 4).map(function(x){ return x.d; });
+        return cands.map(function(d, i){ return {d:d, sc:0.55 * dot(svs[si], vecs[i]) + 0.45 * d._sim}; })
+          .sort(function(a, b){ return b.sc - a.sc; }).slice(0, 4).map(function(x){ return x.d; }).concat(priv);
       });
       function lines(d){
         return sentences(d.quote).slice(0, 16).map(function(t){ return t.replace(/^[-–•*\d.)\s]+/, '').trim(); })
@@ -791,7 +793,7 @@ footer{color:#888;padding:60px 0 40px}
             var ls = lines(d);
             ls.forEach(function(t, li){
               var v = sem.scache.get(t); if (!v) return;
-              var sc = 0.6 * dot(svs[si], v) + 0.4 * dot(qv, v);
+              var sc = 0.45 * dot(svs[si], v) + 0.55 * dot(qv, v);
               if (sc > bs){
                 bs = sc;
                 var line = t, nx = ls[li + 1];
