@@ -626,6 +626,8 @@ footer{color:#888;padding:60px 0 40px}
       var t = s.mid * Math.PI / 180, rr = g.R1 + 34;
       var x = g.cx + rr * g.ex * Math.cos(t), y = g.cy + rr * Math.sin(t) + 4;
       var anchor = Math.cos(t) > 0.3 ? 'start' : Math.cos(t) < -0.3 ? 'end' : 'middle';
+      if (anchor === 'start' && x > g.VW - 110) { anchor = 'end'; x = g.VW - 6; }
+      if (anchor === 'end' && x < 110) { anchor = 'start'; x = 6; }
       st += '<text class="sect" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" fill="' + KINDS[s.k].color + '">' + KINDS[s.k].label.toUpperCase() + ' · ' + s.n + '</text>';
     });
     var selItem = null;
