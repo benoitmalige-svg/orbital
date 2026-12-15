@@ -1008,7 +1008,20 @@ def record_stats(public_rows, book_rows):
         if ig.get("path") in reels:
             secs += float(ig.get("duration") or 0)
     dates = sorted(r["date"] for r in public_rows)
+    # every piece he has put out, reposts and promos included: the footprint, not the unique words
+    src_dir = ROOT / "record" / "sources"
+    def count(path, key):
+        x = json.loads((src_dir / path).read_text(encoding="utf-8"))
+        return len(x if isinstance(x, list) else x.get(key, []))
+    lib = json.loads((ROOT / "library" / "library.json").read_text(encoding="utf-8"))
+    published = (sum(1 for e in lib if e["date"] <= TODAY)
+                 + len(list((src_dir / "youtube").glob("*.json")))
+                 + (src_dir / "youtube" / "shorts.txt").read_text(encoding="utf-8").count("@@ ")
+                 + count("instagram/posts.json", "posts") + count("linkedin/posts.json", "posts")
+                 + count("linkedin/articles.json", "articles") + count("x/posts.json", "posts")
+                 + count("hackernoon/articles.json", "articles") + 2)
     return {
+        "published": published,
         "words": pub_w + book_w,
         "passages": len(public_rows) + len(book_rows),
         "sources": len(srcs) + 2,

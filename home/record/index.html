@@ -29,7 +29,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.08;letter-spacing:-.02em;font-we
 .nums dt{font-size:clamp(30px,5.4vw,44px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#191919}
 .nums dt small{font-size:.5em;letter-spacing:0;margin-left:3px;color:#555}
 .nums dd{margin:8px 0 0;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#777;line-height:1.45}
-@media (max-width:560px){.nums{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.nums{gap:18px 12px}.nums dt{font-size:28px}}
 .search{position:sticky;top:0;background:#F8F7F4;padding:14px 0 12px;z-index:5;box-shadow:0 0 0 100vmax #F8F7F4;clip-path:inset(0 -100vmax)}
 .search input{width:100%;border:0;border-bottom:1px solid rgba(0,0,0,.35);background:transparent;font-size:22px;padding:10px 0 12px;outline:none;letter-spacing:-.01em;border-radius:0}
 .search input:focus{border-bottom-color:#191919}
@@ -778,13 +778,9 @@ footer{color:#888;padding:60px 0 40px}
   function showNums(st){
     var $n = document.getElementById('nums');
     if (!st || !$n) return;
-    var yrs = ((new Date(st.last) - new Date(st.first)) / 3.15576e10);
     var items = [
-      [st.words, '', 'words, all in my own voice'],
-      [st.passages, '', 'dated passages you can search'],
-      [st.sources, '', 'letters, videos, posts and books'],
-      [st.video_hours, 'h', 'of video, transcribed word for word', 1],
-      [st.days, '', 'different days I said something in public'],
+      [st.published, '', 'times published, across 6 platforms and 2 books'],
+      [st.words, '', 'words of my own, none counted twice'],
       [st.reading_hours, 'h', 'to read it all, non-stop']
     ];
     $n.innerHTML = items.map(function(it){
