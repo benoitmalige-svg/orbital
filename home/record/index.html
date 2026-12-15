@@ -84,7 +84,9 @@ ol.results{list-style:none;margin:0;padding:0}
 .viewbar button[aria-pressed="true"]{background:#191919;color:#F8F7F4;border-color:#191919}
 .uni-wrap{position:relative;width:min(1040px,calc(100vw - 24px));margin:10px 0 0 50%;transform:translateX(-50%)}
 #uni-svg{display:block;width:100%;height:auto;overflow:visible}
-#uni-svg .ring{fill:none;stroke:rgba(0,0,0,.09);stroke-dasharray:2 5}
+#uni-svg .ring{stroke:rgba(0,0,0,.07)}
+#uni-svg .yrl{font:11px "Geist Mono",ui-monospace,monospace;fill:#8a857b;letter-spacing:.06em}
+#uni-svg .link{fill:none;stroke:#B4532A;stroke-width:1.6;stroke-dasharray:5 5;opacity:.85;pointer-events:none}
 #uni-svg .ringl{font:10px "Geist Mono",ui-monospace,monospace;fill:#aaa;letter-spacing:.04em}
 #uni-svg .sect{font:11px "Geist Mono",ui-monospace,monospace;letter-spacing:.08em}
 #uni-svg .tether{stroke:#191919;stroke-width:1;stroke-dasharray:3 4;opacity:.45}
@@ -127,6 +129,22 @@ ol.results{list-style:none;margin:0;padding:0}
 .trail{min-height:20px;text-align:center}
 .trail button{border:0;background:none;cursor:pointer;color:#191919;text-decoration:underline;text-underline-offset:4px;font:inherit;letter-spacing:inherit;text-transform:inherit}
 .pick{margin-top:18px}
+.ctx-card{background:#fff;border:1px solid #E5E1D8;border-radius:10px;padding:24px 26px;margin-top:6px}
+.ctx-card .ck{font-size:10px;color:#888;letter-spacing:.06em}
+.ctx-card h3{font-size:24px;line-height:1.25;margin:6px 0 2px;font-weight:500;letter-spacing:-.01em}
+.ctx-card .ck2{font-size:10px;color:#B4532A;letter-spacing:.08em;margin:20px 0 8px}
+.ctx-card .ck3{font-size:10px;color:#888;margin-top:10px;letter-spacing:.04em;text-transform:none}
+.ctx-card .opens{color:#555;margin:0;font-size:15px;line-height:1.5}
+.ctx-card .fade{color:#aaa;font-size:15px;line-height:1.55;margin:14px 0}
+.ctx-card .hit{font-size:18px;line-height:1.55;margin:14px 0;border-left:3px solid #191919;padding-left:14px;white-space:pre-line}
+.ctx-card .note2{font-size:10px;color:#888;text-transform:none;letter-spacing:.02em}
+.ctx-card .strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.ctx-card .st{flex:1 0 150px;text-align:left;background:none;border:0;border-top:2px solid #DDDAD3;padding:8px 0 0;cursor:pointer;font:inherit;color:inherit}
+.ctx-card .st:hover{border-color:#B4532A}.ctx-card .st.me{border-color:#191919;cursor:default}
+.ctx-card .st .ck{display:block}.ctx-card .sq{display:block;font-size:13.5px;line-height:1.4;margin-top:6px;color:#333}
+.ctx-card .acts{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap;font-size:10.5px}
+.ctx-card .acts a{color:#191919}.ctx-card .acts .explore{margin:0}
+@media (max-width:560px){.ctx-card{padding:18px 16px}.ctx-card h3{font-size:20px}.ctx-card .hit{font-size:16px}}
 .pick .r{border-bottom:1px solid rgba(0,0,0,.12)}
 .explore{display:block;margin:14px 0 0 auto;border:1px solid rgba(0,0,0,.25);background:transparent;border-radius:999px;padding:9px 16px;cursor:pointer}
 .explore:hover{background:#191919;color:#F8F7F4}
@@ -584,58 +602,58 @@ footer{color:#888;padding:60px 0 40px}
   }
   function shortText(s, n){ s = s.replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; }
 
+  // Tree rings: each ring is a year (the first year in the middle, this year outside), months run
+  // clockwise from the top. Inside its year's band, a result sits nearer the centre the closer it is.
+  // Books have no exact date, so they sit just outside the rings.
+  function dayFrac(iso){ var p = iso.split('-'), d0 = Date.UTC(+p[0], 0, 1), d1 = Date.UTC(+p[0] + 1, 0, 1); return (Date.UTC(+p[0], +p[1] - 1, +p[2]) - d0) / (d1 - d0); }
   function layout(){
     var W = $uni.clientWidth || 680, wide = W >= 640;
-    var VW = wide ? 1300 : 800, VH = wide ? 820 : 860, cx = VW / 2, cy = VH / 2, ex = wide ? 1.5 : 1;
-    var R0 = wide ? 92 : 104, R1 = wide ? 365 : 360;
-    var list = mode === 'meaning' ? current.slice(0, wide ? 44 : 30) : [];
-    // scale the orbits to this set of results, so the best sits close to the centre and the weakest at the edge
+    var VW = wide ? 1300 : 800, VH = wide ? 860 : 880, cx = VW / 2, cy = VH / 2, ex = wide ? 1.42 : 1;
+    var R0 = wide ? 84 : 92, R1 = wide ? 352 : 340;
+    var list = mode === 'meaning' ? current.slice(0, wide ? 48 : 34) : [];
     var ps = list.map(function(d){ return pct(d._sim); });
     var pHi = ps.length ? Math.max.apply(null, ps) : 100, pLo = ps.length ? Math.min.apply(null, ps) : 0;
     if (pHi - pLo < 20) pLo = Math.max(0, pHi - 20);
-    if (pHi - pLo < 1) pHi = pLo + 1;
-    var geo = {VW:VW, VH:VH, cx:cx, cy:cy, ex:ex, R0:R0, R1:R1, pHi:pHi, pLo:pLo, r:function(p){ var t = Math.max(0, Math.min(1, (pHi - p) / (pHi - pLo))); return R0 + 30 + Math.pow(t, 0.85) * (R1 - R0 - 30); }};
-    var step = (pHi - pLo) > 45 ? 20 : (pHi - pLo) > 22 ? 10 : 5, rings = [];
-    for (var rp = Math.floor(pHi / step) * step; rp > pLo; rp -= step) rings.push(rp);
-    geo.rings = rings;
-    var by = {}; list.forEach(function(d){ var k = kindOf(d.source_type); (by[k] = by[k] || []).push(d); });
-    var kinds = KORDER.filter(function(k){ return by[k]; });
-    var spans = kinds.map(function(k){ return Math.max(55, 360 * by[k].length / list.length); });
-    var tot = spans.reduce(function(a, b){ return a + b; }, 0);
-    spans = spans.map(function(s){ return s * 360 / tot; });
-    var a0 = -90 - (spans[0] || 0) / 2, out = [], sectors = [];
-    kinds.forEach(function(k, ki){
-      var span = spans[ki], from = a0, n = by[k].length;
-      sectors.push({k:k, mid:from + span / 2, n:n, from:from, to:from + span});
-      // the closest results sit in the middle of their sector
-      var order = by[k].slice().sort(function(a, b){ return b._sim - a._sim; });
-      var slots = []; for (var j = 0; j < n; j++) slots.push(j);
-      slots.sort(function(a, b){ return Math.abs(a - (n - 1) / 2) - Math.abs(b - (n - 1) / 2); });
-      order.forEach(function(d, j){
-        var p = pct(d._sim), s = 12 + 13 * p / 100;
-        var th = from + span * (slots[j] + 0.5) / n;
-        out.push({d:d, k:k, p:p, s:s, th:th, r:geo.r(p), lo:from + 4, hi:from + span - 4, t:Math.max(0, Math.min(1, (p - pLo) / (pHi - pLo))), top:list.indexOf(d) < 5});
-      });
-      a0 += span;
+    var y0 = 9999, y1 = 0;
+    docs.forEach(function(d){ if (d.year < y0) y0 = d.year; if (d.year > y1) y1 = d.year; });
+    var years = []; for (var y = y0; y <= y1; y++) years.push(y);
+    var band = (R1 - R0 - 14) / years.length;
+    var geo = {VW:VW, VH:VH, cx:cx, cy:cy, ex:ex, R0:R0, R1:R1, pHi:pHi, pLo:pLo, years:years, band:band,
+      ring:function(y){ var k = y - y0; return {r0:R0 + 14 + k * band, r1:R0 + 14 + (k + 1) * band}; }};
+    var out = [], nb = 0, books = list.filter(function(d){ return d.source_type === 'Book'; });
+    list.forEach(function(d){
+      var k = kindOf(d.source_type), p = pct(d._sim), t = Math.max(0, Math.min(1, (p - pLo) / (pHi - pLo || 1)));
+      var s = 10 + 6 * t, th, r;
+      if (d.source_type === 'Book'){
+        th = 90 + (nb - (books.length - 1) / 2) * 9; nb++;      // bottom, just outside the rings
+        r = R1 + 22;
+      } else {
+        var b = geo.ring(d.year);
+        th = -90 + dayFrac(d.date) * 360;
+        r = b.r0 + 4 + s * 0.6 + (1 - t) * Math.max(0, b.r1 - b.r0 - 8 - s * 1.2);
+      }
+      out.push({d:d, k:k, p:p, s:s, th:th, r:r, t:t, top:list.indexOf(d) < 5, book:d.source_type === 'Book'});
     });
-    // nudge apart along the orbit where circles overlap
-    function pos(o){ var t = o.th * Math.PI / 180; o.x = cx + o.r * ex * Math.cos(t); o.y = cy + o.r * Math.sin(t); }
+    // nudge apart where circles overlap, mostly along the ring so the month stays readable
+    function pos(o){ var a = o.th * Math.PI / 180; o.x = cx + o.r * ex * Math.cos(a); o.y = cy + o.r * Math.sin(a); }
     out.forEach(pos);
-    for (var it = 0; it < 90; it++){
+    for (var it = 0; it < 120; it++){
       var moved = false;
       for (var i = 0; i < out.length; i++) for (var j2 = i + 1; j2 < out.length; j2++){
-        var A = out[i], B = out[j2], dx = A.x - B.x, dy = A.y - B.y, dist = Math.sqrt(dx * dx + dy * dy), need = A.s + B.s + 7;
+        var A = out[i], B = out[j2], dx = A.x - B.x, dy = A.y - B.y, dist = Math.sqrt(dx * dx + dy * dy), need = A.s + B.s + 4;
         if (dist < need){
-          var step = Math.min(3, (need - dist) / 6);
+          var step = Math.min(2.2, (need - dist) / 5) * 120 / Math.max(80, (A.r + B.r) / 2);
           var dir = (A.th < B.th || (A.th === B.th && i < j2)) ? -1 : 1;
-          A.th = Math.max(A.lo, Math.min(A.hi, A.th + dir * step)); B.th = Math.max(B.lo, Math.min(B.hi, B.th - dir * step));
-          if (Math.abs(A.th - B.th) < 0.5) { A.r = Math.max(R0 + A.s + 6, A.r - 4); B.r = Math.min(R1, B.r + 4); }
+          A.th += dir * step; B.th -= dir * step;
+          if (Math.abs(A.th - B.th) < 1.5 && !A.book && !B.book){
+            var bA = geo.ring(A.d.year), bB = geo.ring(B.d.year);
+            A.r = Math.max(bA.r0 + A.s * 0.6, A.r - 2); B.r = Math.min(bB.r1 - B.s * 0.6, B.r + 2);
+          }
           pos(A); pos(B); moved = true;
         }
       }
       if (!moved) break;
     }
-    geo.sectors = sectors;
     return {geo:geo, items:out};
   }
 
@@ -644,22 +662,28 @@ footer{color:#888;padding:60px 0 40px}
     uni.geo = g; uni.layout = L.items;
     $svg.setAttribute('viewBox', '0 0 ' + g.VW + ' ' + g.VH);
     var st = '';
-    g.rings.forEach(function(p){
-      var r = g.r(p);
-      st += '<ellipse class="ring" cx="' + g.cx + '" cy="' + g.cy + '" rx="' + (r * g.ex) + '" ry="' + r + '"/>';
-      st += '<text class="ringl" x="' + (g.cx + 6) + '" y="' + (g.cy - r - 5) + '">' + p + '%</text>';
+    g.years.slice().reverse().forEach(function(y){
+      var k = y - g.years[0], b = g.ring(y), r = b.r1;
+      st += '<ellipse class="ring" fill="' + (k % 2 ? '#F8F7F4' : '#F0EDE6') + '" cx="' + g.cx + '" cy="' + g.cy + '" rx="' + (r * g.ex) + '" ry="' + r + '"/>';
     });
-    g.sectors.forEach(function(s){
-      var t = s.mid * Math.PI / 180, rr = g.R1 + 34;
-      var x = g.cx + rr * g.ex * Math.cos(t), y = g.cy + rr * Math.sin(t) + 4;
-      var anchor = Math.cos(t) > 0.3 ? 'start' : Math.cos(t) < -0.3 ? 'end' : 'middle';
-      if (anchor === 'start' && x > g.VW - 110) { anchor = 'end'; x = g.VW - 6; }
-      if (anchor === 'end' && x < 110) { anchor = 'start'; x = 6; }
-      st += '<text class="sect" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" fill="' + KINDS[s.k].color + '">' + KINDS[s.k].label.toUpperCase() + ' · ' + s.n + '</text>';
+    g.years.forEach(function(y){
+      var b = g.ring(y), r = b.r1;
+      st += '<text class="yrl" x="' + g.cx + '" y="' + (g.cy - r + 15).toFixed(1) + '" text-anchor="middle">' + y + '</text>';
+    });
+    ['Jan','Apr','Jul','Oct'].forEach(function(m, k){
+      var a = (-90 + k * 90) * Math.PI / 180, rr = g.R1 + 16;
+      var x = g.cx + rr * g.ex * Math.cos(a), y = g.cy + rr * Math.sin(a) + 4 + (k === 0 ? -6 : k === 2 ? 8 : 0);
+      st += '<text class="ringl" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + (k === 1 ? 'start' : k === 3 ? 'end' : 'middle') + '">' + m + '</text>';
+    });
+    if (uni.layout.some(function(o){ return o.book; })) st += '<text class="ringl" x="' + g.cx + '" y="' + (g.cy + g.R1 + 54) + '" text-anchor="middle">Books</text>';
+    // links from the selected passage to the same thought at other times
+    (uni.links || []).forEach(function(l){
+      var a = null, b = null;
+      uni.layout.forEach(function(o){ if (o.d === uni.sel) a = o; if (o.d.id === l) b = o; });
+      if (a && b) st += '<path class="link" d="M' + a.x.toFixed(1) + ',' + a.y.toFixed(1) + ' Q' + ((a.x + b.x) / 2 + (g.cx - (a.x + b.x) / 2) * 0.35).toFixed(1) + ',' + ((a.y + b.y) / 2 + (g.cy - (a.y + b.y) / 2) * 0.35).toFixed(1) + ' ' + b.x.toFixed(1) + ',' + b.y.toFixed(1) + '"/>';
     });
     var selItem = null;
     uni.layout.forEach(function(o){ if (uni.sel && o.d === uni.sel) selItem = o; });
-    if (selItem) st += '<line class="tether" x1="' + g.cx + '" y1="' + g.cy + '" x2="' + selItem.x.toFixed(1) + '" y2="' + selItem.y.toFixed(1) + '"/>';
     var focusDoc = state.focus && byId[state.focus];
     var label = focusDoc ? '“' + shortText(focusDoc.quote, 90) + '”' : state.q.trim();
     var waiting = mode !== 'meaning';
@@ -708,10 +732,9 @@ footer{color:#888;padding:60px 0 40px}
     $trail.innerHTML = focusDoc ? '<button type="button" id="uback">← Back to “' + esc(shortText(state.q.trim(), 60)) + '”</button>' : '';
     if (focusDoc) document.getElementById('uback').addEventListener('click', function(){ state.focus = null; uni.sel = null; run(); });
     $legend.innerHTML = KORDER.map(function(k){ return '<span><svg viewBox="-12 -12 24 24" width="18" height="18"><circle r="11" fill="' + KINDS[k].color + '"/>' + icon({}, k, 12) + '</svg>' + KINDS[k].label + '</span>'; }).join('') +
-      '<span class="meta">Closer to the center = closer in meaning</span>';
+      '<span class="meta">Each ring is a year, months run clockwise · nearer the centre of its ring and darker = closer in meaning</span>';
     if (mode === 'meaning'){
-      if (uni.sel && current.indexOf(uni.sel) < 0) select(null, false);
-      else renderPick();
+      renderPick();
       buildPath();
     } else { $pick.innerHTML = ''; $path.innerHTML = ''; }
   }
@@ -732,23 +755,46 @@ footer{color:#888;padding:60px 0 40px}
   function hideTip(){ $tip.hidden = true; }
 
   function select(d, user){
-    uni.sel = d;
+    uni.sel = d; uni.links = []; uni.conn = null;
     Object.keys(uni.nodes).forEach(function(id){ uni.nodes[id].classList.toggle('sel', !!d && uni.nodes[id].__o.d === d); });
-    var g = uni.geo, $static = $svg.querySelector('#u-static'), o = null;
-    uni.layout.forEach(function(x){ if (x.d === d) o = x; });
-    var old = $static && $static.querySelector('.tether'); if (old) old.remove();
-    if (o && $static){
-      var l = document.createElementNS(SVGNS, 'line'); l.setAttribute('class', 'tether');
-      l.setAttribute('x1', g.cx); l.setAttribute('y1', g.cy); l.setAttribute('x2', o.x.toFixed(1)); l.setAttribute('y2', o.y.toFixed(1));
-      $static.insertBefore(l, $static.querySelector('.ctr'));
-    }
     renderPick();
+    if (d){
+      var my = d;
+      connections(d).then(function(list){
+        if (uni.sel !== my) return;
+        uni.conn = list; uni.links = list.map(function(x){ return x.id; });
+        renderPick(); drawUniverse();
+      });
+    }
     if (d && lastQv && d._bestFor !== state.q && d.quote.length >= 220) bestSentences([d], lastQv, seq);
     if (user){
       try{ clarity('event','record_universe_pick'); }catch(_){}
       var r = $pick.getBoundingClientRect();
       if (r.top > window.innerHeight - 120) $pick.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest'});
     }
+  }
+  // The same thought at other times: the closest passages in meaning, from other pieces,
+  // said at least three months earlier or later.
+  var DEEP = {'Letter':1, 'YouTube video':1, 'Instagram reel':1, 'LinkedIn article':1, 'HackerNoon article':1};
+  function firstLine(q){ var ss = sentences(q).map(function(t){ return t.replace(/^[-–•*\d.)\s]+/, '').trim(); }).filter(function(t){ return t.split(/\s+/).length >= 8 && !/:$/.test(t); }); return ss[0] || q; }
+  function connections(d){
+    if (sem.state !== 'ready') return Promise.resolve([]);
+    var vp = docIdx[d.id] != null ? Promise.resolve(rowVec(d.id)) : embed([d.quote]).then(function(v){ return v[0]; });
+    return vp.then(function(v){
+      var sc = sims(v), order = [];
+      for (var i = 0; i < sc.length; i++) if (sc[i] > 0.62) order.push(i);
+      order.sort(function(a, b){ return sc[b] - sc[a]; });
+      var t0 = Date.parse(d.date), mine = srcKey(d), seen = {}, lines = {}, out = [];
+      seen[mine] = 1;
+      for (var k = 0; k < order.length && out.length < 4; k++){
+        var x = docs[order[k]], key = srcKey(x);
+        if (seen[key] || Math.abs(Date.parse(x.date) - t0) < 90 * 864e5) continue;
+        if (!DEEP[x.source_type] && x.quote.split(/\s+/).length < 60) continue;
+        var ln = firstLine(x.quote); if (lines[ln]) continue;
+        seen[key] = 1; lines[ln] = 1; out.push(x);
+      }
+      return out;
+    }).catch(function(){ return []; });
   }
 
   // A path through the answer: a few of his passages, picked by stage and put in order.
@@ -835,14 +881,41 @@ footer{color:#888;padding:60px 0 40px}
     var d = uni.sel;
     $pick.innerHTML = '';
     if (!d) return;
-    var li = card(d, -1);
-    var wrap = document.createElement('div'); wrap.className = 'pick-in';
-    var ol = document.createElement('ol'); ol.className = 'results'; ol.appendChild(li); wrap.appendChild(ol);
+    var k = kindOf(d.source_type), h = '<div class="ctx-card k-' + k + '">';
+    h += '<div class="mono ck"><span style="color:' + KINDS[k].color + '">' + esc(d.source_type) + '</span> · ' + dateLabel(d) + (d._sim != null ? ' · ' + pct(d._sim) + '% close' : '') + '</div>';
+    h += '<h3>' + esc(d.source_title || d.source_type) + '</h3>';
+    if (!isPrivate(d)){
+      var same = docs.filter(function(x){ return srcKey(x) === srcKey(d); }).sort(function(a, b){ return a.id < b.id ? -1 : 1; });
+      var at = same.indexOf(d);
+      if (same.length > 1 && at > 0){
+        h += '<div class="mono ck2">How it opens</div><p class="opens">“' + esc(shortText(same[0].quote, 220)) + '”</p>';
+      }
+      if (at > 1 || (at === 1 && same.length > 2)) h += '';
+      if (at > 0 && same[at - 1] !== same[0]) h += '<p class="fade">…' + esc(same[at - 1].quote.replace(/\s+/g, ' ').slice(-240)) + '</p>';
+      h += '<p class="hit">' + highlight(d.quote, d._bestFor === state.q ? d._best : null) + '</p>';
+      if (at >= 0 && at < same.length - 1) h += '<p class="fade">' + esc(shortText(same[at + 1].quote, 220)) + '</p>';
+    } else {
+      h += '<p class="hit">' + highlight(d.quote, d._bestFor === state.q ? d._best : null) + '</p>';
+      h += '<p class="mono note2">Only the passage that matches is shown. The full ' + (d.source_type === 'Essay' ? 'essay goes to subscribers.' : 'text is in the book.') + '</p>';
+    }
+    if (uni.conn === null) h += '<div class="mono ck2">The same thought, at other times</div><p class="fade">Looking…</p>';
+    else if (uni.conn.length){
+      var line = [d].concat(uni.conn).sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+      h += '<div class="mono ck2">The same thought, at other times</div><div class="strip">' + line.map(function(x){
+        var me = x === d;
+        return '<button type="button" class="st' + (me ? ' me' : '') + '" data-id="' + esc(x.id) + '"' + (me ? ' disabled' : '') + '><span class="mono ck">' + dateLabel(x).replace(/ \d+,/, '') + ' · ' + esc(x.source_type) + (me ? ' · this one' : '') + '</span><span class="sq">“' + esc(shortText(me && d._best && d._bestFor === state.q ? d._best : firstLine(x.quote), 150)) + '”</span></button>';
+      }).join('') + '</div><div class="mono ck3">Earlier ← → later. The dotted lines in the rings show where they sit.</div>';
+    }
+    h += '<div class="acts mono"><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(OPEN_LABEL[d.source_type] || 'Open the source') + ' ↗</a></div></div>';
+    var wrap = document.createElement('div'); wrap.className = 'pick-in'; wrap.innerHTML = h;
+    wrap.querySelectorAll('.strip .st[data-id]').forEach(function(b){
+      b.addEventListener('click', function(){ var x = byId[b.dataset.id]; if (x) select(x, false); });
+    });
     if (!isPrivate(d) && sem.state === 'ready'){
       var b = document.createElement('button'); b.type = 'button'; b.className = 'explore mono';
       b.textContent = 'Explore around this ↻';
       b.addEventListener('click', function(){ state.focus = d.id; uni.sel = null; hideTip(); run(); try{ clarity('event','record_universe_explore'); }catch(_){} $uni.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'}); });
-      wrap.appendChild(b);
+      wrap.querySelector('.acts').appendChild(b);
     }
     $pick.appendChild(wrap);
   }
