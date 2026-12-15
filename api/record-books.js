@@ -66,7 +66,8 @@ function semantic(v64) {
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method_not_allowed' });
   const q = String((req.query && req.query.q) || '').slice(0, 200).trim();
-  if (q.length < MIN_QUERY) return res.status(200).json({ ok: true, passages: [] });
+  const hasVec = !!(req.query && req.query.v);
+  if (q.length < MIN_QUERY && !hasVec) return res.status(200).json({ ok: true, passages: [] });
 
   try { load(); } catch (e) {
     console.error('record-books load failed', e.message);

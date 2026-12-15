@@ -72,6 +72,41 @@ ol.results{list-style:none;margin:0;padding:0}
 .chip .n{opacity:.55;margin-left:3px}
 .chip.zero{opacity:.4}
 @media (max-width:560px){.r{gap:12px}.thumb{width:96px;height:54px}.thumb.reel{width:54px;height:80px}.cover{width:46px;height:68px;font-size:8px}.glyph{width:28px;height:28px}.r .pull{font-size:19px}.r.first .pull{font-size:21px}}
+.viewbar{display:flex;gap:4px;margin:14px 0 0}
+.viewbar button{border:1px solid rgba(0,0,0,.18);background:transparent;border-radius:999px;padding:5px 12px;cursor:pointer}
+.viewbar button[aria-pressed="true"]{background:#191919;color:#F8F7F4;border-color:#191919}
+.uni-wrap{position:relative;width:min(1040px,calc(100vw - 24px));margin:10px 0 0 50%;transform:translateX(-50%)}
+#uni-svg{display:block;width:100%;height:auto;overflow:visible}
+#uni-svg .ring{fill:none;stroke:rgba(0,0,0,.09);stroke-dasharray:2 5}
+#uni-svg .ringl{font:10px "Geist Mono",ui-monospace,monospace;fill:#aaa;letter-spacing:.04em}
+#uni-svg .sect{font:11px "Geist Mono",ui-monospace,monospace;letter-spacing:.08em}
+#uni-svg .tether{stroke:#191919;stroke-width:1;stroke-dasharray:3 4;opacity:.45}
+#uni-svg .ctr circle{fill:#191919}
+#uni-svg .ctr .pulse{fill:none;stroke:#191919;opacity:0}
+#uni-svg .ctr.wait .pulse{animation:pulse 1.6s ease-out infinite}
+#uni-svg .ctr.back{cursor:pointer}
+@keyframes pulse{0%{opacity:.35;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+.ctr-t{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#F8F7F4;font-size:15px;line-height:1.3;font-family:"Neue Haas Grotesk Text",Geist,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+.ctr-k{font:9px "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+#uni-svg .nd{cursor:pointer;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s;outline:none}
+#uni-svg .nd .dot{fill:#FDFCFA;stroke-width:1.6;transition:stroke-width .2s}
+#uni-svg .nd .halo{opacity:0;transition:opacity .2s}
+#uni-svg .nd:hover .halo,#uni-svg .nd:focus .halo{opacity:.12}
+#uni-svg .nd.sel .halo{opacity:.2}
+#uni-svg .nd.sel .dot{stroke-width:3}
+#uni-svg .bob{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){#uni-svg .bob,#uni-svg .ctr.wait .pulse{animation:none}#uni-svg .nd{transition:none}}
+.tip{position:absolute;z-index:3;max-width:320px;background:#191919;color:#F8F7F4;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.45;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.tip .mono{opacity:.6;margin-bottom:4px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;color:#555;margin:4px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.trail{min-height:20px;text-align:center}
+.trail button{border:0;background:none;cursor:pointer;color:#191919;text-decoration:underline;text-underline-offset:4px;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.pick{margin-top:18px}
+.pick .r{border-bottom:1px solid rgba(0,0,0,.12)}
+.explore{display:block;margin:14px 0 0 auto;border:1px solid rgba(0,0,0,.25);background:transparent;border-radius:999px;padding:9px 16px;cursor:pointer}
+.explore:hover{background:#191919;color:#F8F7F4}
 .year{margin:34px 0 0;color:#191919}
 .loadmore{display:block;margin:26px auto 0;border:1px solid rgba(0,0,0,.25);background:transparent;border-radius:999px;padding:10px 18px;cursor:pointer}
 .empty{color:#666;font-size:17px;padding:30px 0}
@@ -119,6 +154,14 @@ footer{color:#888;padding:60px 0 40px}
 </div>
 
 <div class="count mono" id="count" hidden></div>
+<div class="viewbar mono" id="viewbar" role="group" aria-label="View" hidden><button type="button" data-view="universe" aria-pressed="true">Universe</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
+<div class="uni-wrap" id="uni" hidden>
+<div class="trail mono" id="trail"></div>
+<svg id="uni-svg" role="group" aria-label="Results around your question. Closer to the center means closer in meaning."></svg>
+<div class="tip" id="tip" hidden></div>
+<div class="legend mono" id="legend"></div>
+</div>
+<div class="pick" id="pick"></div>
 <ol class="results" id="results"></ol>
 <button class="loadmore mono" id="more" hidden>Show more</button>
 
@@ -182,6 +225,11 @@ footer{color:#888;padding:60px 0 40px}
     for (var k = 0; k < qv.length; k++){ var x = Math.max(-127, Math.min(127, Math.round(qv[k] * sc))); b += String.fromCharCode(x & 255); }
     return btoa(b);
   }
+  function rowVec(id){
+    var i = docIdx[id], d = sem.meta.dim, sc = sem.meta.scale, out = new Float32Array(d);
+    for (var k = 0; k < d; k++) out[k] = sem.vec[i * d + k] / sc;
+    return out;
+  }
   function pct(sim){ return Math.round(100 * Math.max(0, Math.min(1, (sim - PCT_LO) / (PCT_HI - PCT_LO)))); }
   function dot(a, b){ var s = 0; for (var k = 0; k < a.length; k++) s += a[k] * b[k]; return s; }
   // The sentence of a passage that is closest to the question.
@@ -211,8 +259,8 @@ footer{color:#888;padding:60px 0 40px}
       $count = document.getElementById('count'), $more = document.getElementById('more'),
       $examples = document.getElementById('examples'), $stats = document.getElementById('stats');
 
-  var state = {q:'', type:'', sort:'relevance', shown:PAGE};
-  var docs = [], byId = {}, mini = null, current = [], terms = [], seq = 0, mode = 'words', bookPending = false;
+  var state = {q:'', type:'', sort:'relevance', shown:PAGE, view:'universe', focus:null};
+  var docs = [], byId = {}, docIdx = {}, lastQv = null, mini = null, current = [], terms = [], seq = 0, mode = 'words', bookPending = false;
   // Books are searched on the server, which returns only the passages that
   // match (the full book text is never sent to the browser).
   var bookCache = {};
@@ -243,6 +291,7 @@ footer{color:#888;padding:60px 0 40px}
   function readURL(){
     var p = new URLSearchParams(location.search);
     state.q = p.get('q') || ''; state.type = p.get('type') || ''; state.sort = p.get('sort') || 'relevance';
+    state.view = p.get('view') === 'list' ? 'list' : 'universe'; state.focus = p.get('near') || null;
     $q.value = state.q;
   }
   function writeURL(){
@@ -250,6 +299,8 @@ footer{color:#888;padding:60px 0 40px}
     if (state.q) p.set('q', state.q);
     if (state.type) p.set('type', state.type);
     if (state.sort !== 'relevance') p.set('sort', state.sort);
+    if (state.view === 'list') p.set('view', 'list');
+    if (state.focus) p.set('near', state.focus);
     var s = p.toString();
     history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
   }
@@ -335,10 +386,13 @@ footer{color:#888;padding:60px 0 40px}
       finish();
       return;
     }
-    var lx = lexical(q);
+    if (state.focus && !byId[state.focus]) state.focus = null;
+    var focus = state.focus ? byId[state.focus] : null;
+    var lx = focus ? {hits: [], phrases: []} : lexical(q);
     var lexMax = lx.hits.length ? lx.hits[0].score : 1, lexOf = {};
     lx.hits.forEach(function(h){ lexOf[h.id] = h.score / lexMax; });
     var useSem = sem.state === 'ready' && !lx.phrases.length;
+    if (focus && !useSem){ if (sem.state === 'off') semLoad(); mode = 'words'; all = []; books = []; bookPending = false; finish(); return; }
     if (!useSem){
       // Word matches first; the meaning model takes over once it has loaded.
       mode = 'words';
@@ -352,18 +406,20 @@ footer{color:#888;padding:60px 0 40px}
     mode = 'meaning';
     terms = [];   // ranked by meaning, so single words are not highlighted
     bookPending = true;
-    embedQuery(q).then(function(qv){
+    (focus ? Promise.resolve(rowVec(focus.id)) : embedQuery(q)).then(function(qv){
       if (my !== seq) return;
-      var s = sims(qv), cand = [];
+      lastQv = qv;
+      var s = sims(qv), cand = [], fkey = focus ? srcKey(focus) : null;
       for (var i = 0; i < docs.length; i++){
         var d = docs[i], lw = lexOf[d.id] || 0;
+        if (fkey && srcKey(d) === fkey) continue;
         if (s[i] >= SIM_MIN || (lw && s[i] >= SIM_WORD)){ d._sim = s[i]; d._rank = s[i] + 0.01 * lw; cand.push(d); }
       }
       cand.sort(function(a,b){ return b._rank - a._rank; });
       all = cand.slice(0, 150);
       finish();
       bestSentences(current.slice(0, 6), qv, my);
-      bookSearch(q, qv64(qv)).then(function(b){
+      bookSearch(focus ? '' : q, qv64(qv)).then(function(b){
         if (my !== seq) return;
         bookPending = false;
         books = b.filter(function(d){ return d.sim == null || d.sim >= SIM_WORD; }).map(function(d){ d._sim = d.sim; d._rank = (d.sim || SIM_WORD) + 0.01 * (d.score ? 1 : 0); return d; });
@@ -434,6 +490,22 @@ footer{color:#888;padding:60px 0 40px}
     var q = state.q.trim();
     $examples.hidden = !!q;
     $results.innerHTML = '';
+    var universe = !!q && state.view === 'universe' && sem.state !== 'failed' && !!sem.meta;
+    $viewbar.hidden = !q || sem.state === 'failed' || !sem.meta;
+    $viewbar.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.view === (universe ? 'universe' : 'list'))); });
+    $uni.hidden = !universe; $sort.hidden = universe; $results.hidden = universe;
+    if (!universe){ $pick.innerHTML = ''; hideTip(); }
+    if (universe){
+      status();
+      $more.hidden = true;
+      if (!current.length && mode === 'meaning' && !bookPending){
+        $pick.innerHTML = '<p class="empty">Nothing in the record is close to that yet. Try other words, or ask it as a question.</p>';
+        drawUniverse();
+        return;
+      }
+      drawUniverse();
+      return;
+    }
     if (!q){
       $count.hidden = false;
       $count.textContent = 'All ' + current.length + ' passages' + (state.type ? ', ' : ' (books show up when you search), ') + (state.sort === 'old' ? 'oldest first' : 'newest first');
@@ -457,12 +529,209 @@ footer{color:#888;padding:60px 0 40px}
     $more.hidden = current.length <= state.shown;
   }
 
+  // ---- the universe: results orbiting the question ------------------------
+  // Closer to the center = closer in meaning. Each kind of source has its own
+  // sector, colour and icon. Click a result to read it; "Explore around this"
+  // puts that passage at the center instead.
+  var KINDS = {article:{label:'Writing', color:'#191919'}, video:{label:'Videos', color:'#B4532A'}, post:{label:'Posts', color:'#5E6B78'}, book:{label:'Books', color:'#2E4A6B'}};
+  var KORDER = ['article','video','post','book'];
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var $uni = document.getElementById('uni'), $svg = document.getElementById('uni-svg'), $tip = document.getElementById('tip'),
+      $trail = document.getElementById('trail'), $pick = document.getElementById('pick'), $viewbar = document.getElementById('viewbar'),
+      $legend = document.getElementById('legend'), $sort = document.getElementById('sort');
+  var uni = {nodes:{}, layout:[], geo:null, sel:null};
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function icon(d, k, s){
+    var c = KINDS[k].color, f = (s / 15).toFixed(3);
+    var inner;
+    if (k === 'video') inner = '<path d="M-3.5,-6 L6.5,0 L-3.5,6 Z" fill="' + c + '"/>';
+    else if (k === 'book') inner = '<path d="M-7,-5.5h5a1.8,1.8 0 0 1 1.8,1.8V7a1.6,1.6 0 0 0-1.6-1.6H-7Z M7,-5.5h-5a1.8,1.8 0 0 0-1.8,1.8V7a1.6,1.6 0 0 1 1.6-1.6H7Z" fill="' + c + '"/>';
+    else if (k === 'article') inner = '<path d="M-6,-5H6M-6,0H6M-6,5H2.5" stroke="' + c + '" stroke-width="1.9" stroke-linecap="round" fill="none"/>';
+    else {
+      var g = /^LinkedIn/.test(d.source_type) ? 'in' : d.source_type === 'X post' ? 'X' : 'IG';
+      inner = '<text x="0" y="3.4" text-anchor="middle" font-size="' + (g.length > 1 ? 9 : 10.5) + '" font-family="Geist Mono, ui-monospace, monospace" font-weight="600" fill="' + c + '">' + g + '</text>';
+    }
+    return '<g transform="scale(' + f + ')">' + inner + '</g>';
+  }
+  function shortText(s, n){ s = s.replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; }
+
+  function layout(){
+    var W = $uni.clientWidth || 680, wide = W >= 640;
+    var VW = wide ? 1300 : 800, VH = wide ? 820 : 860, cx = VW / 2, cy = VH / 2, ex = wide ? 1.5 : 1;
+    var R0 = wide ? 92 : 104, R1 = wide ? 365 : 360;
+    var geo = {VW:VW, VH:VH, cx:cx, cy:cy, ex:ex, R0:R0, R1:R1, r:function(p){ return R0 + 26 + (1 - p / 100) * (R1 - R0 - 26); }};
+    var list = mode === 'meaning' ? current.slice(0, wide ? 44 : 30) : [];
+    var by = {}; list.forEach(function(d){ var k = kindOf(d.source_type); (by[k] = by[k] || []).push(d); });
+    var kinds = KORDER.filter(function(k){ return by[k]; });
+    var spans = kinds.map(function(k){ return Math.max(55, 360 * by[k].length / list.length); });
+    var tot = spans.reduce(function(a, b){ return a + b; }, 0);
+    spans = spans.map(function(s){ return s * 360 / tot; });
+    var a0 = -90 - (spans[0] || 0) / 2, out = [], sectors = [];
+    kinds.forEach(function(k, ki){
+      var span = spans[ki], from = a0, n = by[k].length;
+      sectors.push({k:k, mid:from + span / 2, n:n, from:from, to:from + span});
+      // the closest results sit in the middle of their sector
+      var order = by[k].slice().sort(function(a, b){ return b._sim - a._sim; });
+      var slots = []; for (var j = 0; j < n; j++) slots.push(j);
+      slots.sort(function(a, b){ return Math.abs(a - (n - 1) / 2) - Math.abs(b - (n - 1) / 2); });
+      order.forEach(function(d, j){
+        var p = pct(d._sim), s = 12 + 13 * p / 100;
+        var th = from + span * (slots[j] + 0.5) / n;
+        out.push({d:d, k:k, p:p, s:s, th:th, r:geo.r(p), lo:from + 4, hi:from + span - 4});
+      });
+      a0 += span;
+    });
+    // nudge apart along the orbit where circles overlap
+    function pos(o){ var t = o.th * Math.PI / 180; o.x = cx + o.r * ex * Math.cos(t); o.y = cy + o.r * Math.sin(t); }
+    out.forEach(pos);
+    for (var it = 0; it < 90; it++){
+      var moved = false;
+      for (var i = 0; i < out.length; i++) for (var j2 = i + 1; j2 < out.length; j2++){
+        var A = out[i], B = out[j2], dx = A.x - B.x, dy = A.y - B.y, dist = Math.sqrt(dx * dx + dy * dy), need = A.s + B.s + 7;
+        if (dist < need){
+          var step = Math.min(3, (need - dist) / 6);
+          var dir = (A.th < B.th || (A.th === B.th && i < j2)) ? -1 : 1;
+          A.th = Math.max(A.lo, Math.min(A.hi, A.th + dir * step)); B.th = Math.max(B.lo, Math.min(B.hi, B.th - dir * step));
+          if (Math.abs(A.th - B.th) < 0.5) { A.r = Math.max(R0 + A.s + 6, A.r - 4); B.r = Math.min(R1, B.r + 4); }
+          pos(A); pos(B); moved = true;
+        }
+      }
+      if (!moved) break;
+    }
+    geo.sectors = sectors;
+    return {geo:geo, items:out};
+  }
+
+  function drawUniverse(){
+    var L = layout(), g = L.geo;
+    uni.geo = g; uni.layout = L.items;
+    $svg.setAttribute('viewBox', '0 0 ' + g.VW + ' ' + g.VH);
+    var st = '';
+    [90, 70, 50, 30].forEach(function(p){
+      var r = g.r(p);
+      st += '<ellipse class="ring" cx="' + g.cx + '" cy="' + g.cy + '" rx="' + (r * g.ex) + '" ry="' + r + '"/>';
+      st += '<text class="ringl" x="' + (g.cx + 6) + '" y="' + (g.cy - r - 5) + '">' + p + '%</text>';
+    });
+    g.sectors.forEach(function(s){
+      var t = s.mid * Math.PI / 180, rr = g.R1 + 34;
+      var x = g.cx + rr * g.ex * Math.cos(t), y = g.cy + rr * Math.sin(t) + 4;
+      var anchor = Math.cos(t) > 0.3 ? 'start' : Math.cos(t) < -0.3 ? 'end' : 'middle';
+      st += '<text class="sect" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" fill="' + KINDS[s.k].color + '">' + KINDS[s.k].label.toUpperCase() + ' · ' + s.n + '</text>';
+    });
+    var selItem = null;
+    uni.layout.forEach(function(o){ if (uni.sel && o.d === uni.sel) selItem = o; });
+    if (selItem) st += '<line class="tether" x1="' + g.cx + '" y1="' + g.cy + '" x2="' + selItem.x.toFixed(1) + '" y2="' + selItem.y.toFixed(1) + '"/>';
+    var focusDoc = state.focus && byId[state.focus];
+    var label = focusDoc ? '“' + shortText(focusDoc.quote, 90) + '”' : state.q.trim();
+    var waiting = mode !== 'meaning';
+    st += '<g class="ctr' + (focusDoc ? ' back' : '') + (waiting ? ' wait' : '') + '" transform="translate(' + g.cx + ',' + g.cy + ')">' +
+      '<circle class="pulse" r="' + g.R0 + '"/><circle r="' + g.R0 + '"/>' +
+      '<foreignObject x="' + (-g.R0 * 0.82) + '" y="' + (-g.R0 * 0.8) + '" width="' + (g.R0 * 1.64) + '" height="' + (g.R0 * 1.6) + '"><div xmlns="http://www.w3.org/1999/xhtml" class="ctr-t">' +
+      '<span class="ctr-k">' + (focusDoc ? 'Around this' : waiting ? 'Reading for meaning…' : 'Your question') + '</span>' + esc(shortText(label, focusDoc ? 90 : 80)) + '</div></foreignObject></g>';
+    var $static = $svg.querySelector('#u-static'), $nodes = $svg.querySelector('#u-nodes');
+    if (!$static){ $svg.innerHTML = '<g id="u-static"></g><g id="u-nodes"></g>'; $static = $svg.querySelector('#u-static'); $nodes = $svg.querySelector('#u-nodes'); uni.nodes = {}; }
+    $static.innerHTML = st;
+    var ctr = $static.querySelector('.ctr');
+    if (focusDoc) ctr.addEventListener('click', function(){ state.focus = null; uni.sel = null; run(); });
+
+    var keep = {};
+    uni.layout.forEach(function(o, idx){
+      var id = o.d.id; keep[id] = 1;
+      var el = uni.nodes[id], fresh = !el;
+      if (fresh){
+        el = document.createElementNS(SVGNS, 'g'); el.setAttribute('class', 'nd'); el.setAttribute('tabindex', '0');
+        el.style.transform = 'translate(' + g.cx + 'px,' + g.cy + 'px) scale(.2)'; el.style.opacity = '0';
+        el.addEventListener('mouseenter', function(){ showTip(el.__o); });
+        el.addEventListener('mouseleave', hideTip);
+        el.addEventListener('focus', function(){ showTip(el.__o); });
+        el.addEventListener('blur', hideTip);
+        el.addEventListener('click', function(){ select(el.__o.d, true); });
+        el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(el.__o.d, true); } });
+        $nodes.appendChild(el); uni.nodes[id] = el;
+      }
+      el.__o = o;
+      el.setAttribute('aria-label', o.d.source_type + ', ' + o.p + '% close: ' + shortText(o.d.quote, 80));
+      el.classList.toggle('sel', uni.sel === o.d);
+      var dur = 4 + (idx % 5) * 0.9, dl = -(idx * 0.37 % 4);
+      el.innerHTML = '<g class="bob" style="animation-duration:' + dur.toFixed(1) + 's;animation-delay:' + dl.toFixed(2) + 's">' +
+        '<circle class="halo" r="' + (o.s + 7) + '" fill="' + KINDS[o.k].color + '"/>' +
+        '<circle class="dot" r="' + o.s.toFixed(1) + '" stroke="' + KINDS[o.k].color + '"/>' + icon(o.d, o.k, o.s) + '</g>';
+      var to = 'translate(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px)';
+      if (fresh && !reduceMotion){
+        el.style.transitionDelay = (idx * 18) + 'ms';
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.style.transform = to; el.style.opacity = '1'; }); });
+      } else { el.style.transitionDelay = '0ms'; el.style.transform = to; el.style.opacity = '1'; }
+    });
+    Object.keys(uni.nodes).forEach(function(id){ if (!keep[id]){ uni.nodes[id].remove(); delete uni.nodes[id]; } });
+
+    $trail.innerHTML = focusDoc ? '<button type="button" id="uback">← Back to “' + esc(shortText(state.q.trim(), 60)) + '”</button>' : '';
+    if (focusDoc) document.getElementById('uback').addEventListener('click', function(){ state.focus = null; uni.sel = null; run(); });
+    $legend.innerHTML = KORDER.map(function(k){ return '<span><svg viewBox="-12 -12 24 24" width="16" height="16"><circle r="10" fill="#fff" stroke="' + KINDS[k].color + '" stroke-width="1.5"/>' + icon({source_type: k === 'post' ? 'LinkedIn post' : ''}, k, 11) + '</svg>' + KINDS[k].label + '</span>'; }).join('') +
+      '<span class="meta">Closer to the center = closer in meaning</span>';
+    if (mode === 'meaning'){
+      if (!uni.sel || current.indexOf(uni.sel) < 0) select(current[0] || null, false);
+      else renderPick();
+    } else $pick.innerHTML = '';
+  }
+
+  function nodeScreen(o){
+    var r = $svg.getBoundingClientRect(), w = $uni.getBoundingClientRect(), k = r.width / uni.geo.VW;
+    return {x: r.left - w.left + o.x * k, y: r.top - w.top + o.y * k, s: o.s * k};
+  }
+  function showTip(o){
+    var p = nodeScreen(o), d = o.d;
+    var line = d._bestFor === state.q && d._best ? d._best : shortText(d.quote, 150);
+    $tip.innerHTML = '<div class="mono">' + esc(d.source_type) + ' · ' + fmtDate(d.date) + ' · ' + o.p + '%</div><div>“' + esc(line) + '”</div>';
+    $tip.hidden = false;
+    var tw = $tip.offsetWidth, W = $uni.clientWidth;
+    $tip.style.left = Math.max(4, Math.min(W - tw - 4, p.x - tw / 2)) + 'px';
+    $tip.style.top = (p.y - p.s - 12 - $tip.offsetHeight < 0 ? p.y + p.s + 12 : p.y - p.s - 12 - $tip.offsetHeight) + 'px';
+  }
+  function hideTip(){ $tip.hidden = true; }
+
+  function select(d, user){
+    uni.sel = d;
+    Object.keys(uni.nodes).forEach(function(id){ uni.nodes[id].classList.toggle('sel', !!d && uni.nodes[id].__o.d === d); });
+    var g = uni.geo, $static = $svg.querySelector('#u-static'), o = null;
+    uni.layout.forEach(function(x){ if (x.d === d) o = x; });
+    var old = $static && $static.querySelector('.tether'); if (old) old.remove();
+    if (o && $static){
+      var l = document.createElementNS(SVGNS, 'line'); l.setAttribute('class', 'tether');
+      l.setAttribute('x1', g.cx); l.setAttribute('y1', g.cy); l.setAttribute('x2', o.x.toFixed(1)); l.setAttribute('y2', o.y.toFixed(1));
+      $static.insertBefore(l, $static.querySelector('.ctr'));
+    }
+    renderPick();
+    if (d && lastQv && d._bestFor !== state.q && d.quote.length >= 220) bestSentences([d], lastQv, seq);
+    if (user){
+      try{ clarity('event','record_universe_pick'); }catch(_){}
+      var r = $pick.getBoundingClientRect();
+      if (r.top > window.innerHeight - 120) $pick.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest'});
+    }
+  }
+  function renderPick(){
+    var d = uni.sel;
+    $pick.innerHTML = '';
+    if (!d) return;
+    var li = card(d, -1);
+    var wrap = document.createElement('div'); wrap.className = 'pick-in';
+    var ol = document.createElement('ol'); ol.className = 'results'; ol.appendChild(li); wrap.appendChild(ol);
+    if (d.source_type !== 'Book' && sem.state === 'ready'){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'explore mono';
+      b.textContent = 'Explore around this ↻';
+      b.addEventListener('click', function(){ state.focus = d.id; uni.sel = null; hideTip(); run(); try{ clarity('event','record_universe_explore'); }catch(_){} $uni.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'}); });
+      wrap.appendChild(b);
+    }
+    $pick.appendChild(wrap);
+  }
+  window.addEventListener('resize', function(){ if (!$uni.hidden && mode === 'meaning'){ clearTimeout(uni.rt); uni.rt = setTimeout(drawUniverse, 150); } });
+
   var t;
   $q.addEventListener('focus', function(){ semLoad(); });
   $q.addEventListener('input', function(){
     clearTimeout(t);
     t = setTimeout(function(){
-      state.q = $q.value;
+      state.q = $q.value; state.focus = null; uni.sel = null;
       if (state.q.trim() && state.sort === 'new' && !new URLSearchParams(location.search).get('sort')) state.sort = 'relevance';
       run();
       if (state.q.trim().length > 2) { try{ clarity('event','record_search'); clarity('set','record_query', state.q.trim().slice(0,80)); }catch(_){} }
@@ -481,6 +750,10 @@ footer{color:#888;padding:60px 0 40px}
     try{ clarity('event','record_example'); }catch(_){}
   });
   $more.addEventListener('click', function(){ state.shown += PAGE; render(); });
+  $viewbar.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return; state.view = b.dataset.view; writeURL(); render();
+    try{ clarity('event','record_view_' + state.view); }catch(_){}
+  });
 
   function load(src){ return new Promise(function(ok, no){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 
@@ -488,7 +761,7 @@ footer{color:#888;padding:60px 0 40px}
   Promise.all([fetch(base + 'index.json').then(function(r){ return r.json(); }), load(base + 'minisearch.js')]).then(function(res){
     docs = res[0].passages;
     sem.meta = res[0].vectors || null;
-    docs.forEach(function(d){ byId[d.id] = d; });
+    docs.forEach(function(d, i){ byId[d.id] = d; docIdx[d.id] = i; });
     mini = new MiniSearch({
       fields: ['quote','source_title','context','topics'],
       extractField: function(d, f){ return f === 'context' ? (d.series_or_context + ' ' + d.locator) : f === 'topics' ? (d.topics || []).join(' ') : d[f]; },
