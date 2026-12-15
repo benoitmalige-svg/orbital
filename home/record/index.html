@@ -821,7 +821,8 @@ footer{color:#888;padding:60px 0 40px}
     mini.addAll(docs);
     var n = {}; docs.forEach(function(d){ n[d.source_type] = (n[d.source_type] || 0) + 1; });
     var years = docs.map(function(d){ return d.year; });
-    $stats.textContent = (n.Letter || 0) + ' letter passages · ' + ((n['YouTube video'] || 0) + (n['YouTube Short'] || 0)) + ' from YouTube · ' + ((n['Instagram reel'] || 0) + (n['Instagram carousel'] || 0) + (n['Instagram post'] || 0)) + ' from Instagram · ' + ((n['LinkedIn post'] || 0) + (n['LinkedIn article'] || 0)) + ' from LinkedIn · ' + (n['X post'] || 0) + ' from X · ' + (n['HackerNoon article'] || 0) + ' from HackerNoon · 2 books · ' + Math.min.apply(null, years) + '–' + Math.max.apply(null, years);
+    var fmtD = function(x){ return new Date(x + 'T12:00:00').toLocaleDateString('en-US', {month:'long', year:'numeric'}); };
+    $stats.textContent = res[0].stats ? 'From ' + fmtD(res[0].stats.first) + ' to ' + fmtD(res[0].stats.last) + ' · updated ' + fmtD(res[0].generated) : Math.min.apply(null, years) + '–' + Math.max.apply(null, years);
     showNums(res[0].stats);
     if (state.q.trim()) semLoad();
     run();
