@@ -24,6 +24,12 @@ header{padding:40px 0 26px}
 h1{font-size:clamp(30px,6vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:500;margin:14px 0 0}
 .lede{font-size:18px;line-height:1.55;color:#444;margin:18px 0 0;max-width:34em}
 .meta{color:#777}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 18px;margin:34px 0 6px;padding:26px 0 4px;border-top:1px solid #DDDAD3}
+.nums div{min-width:0}
+.nums dt{font-size:clamp(30px,5.4vw,44px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#191919}
+.nums dt small{font-size:.5em;letter-spacing:0;margin-left:3px;color:#555}
+.nums dd{margin:8px 0 0;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#777;line-height:1.45}
+@media (max-width:560px){.nums{grid-template-columns:repeat(2,1fr)}}
 .search{position:sticky;top:0;background:#F8F7F4;padding:14px 0 12px;z-index:5;box-shadow:0 0 0 100vmax #F8F7F4;clip-path:inset(0 -100vmax)}
 .search input{width:100%;border:0;border-bottom:1px solid rgba(0,0,0,.35);background:transparent;font-size:22px;padding:10px 0 12px;outline:none;letter-spacing:-.01em;border-radius:0}
 .search input:focus{border-bottom-color:#191919}
@@ -120,6 +126,7 @@ footer{color:#888;padding:60px 0 40px}
 <div class="mono meta" id="stats">The record</div>
 <h1>The record</h1>
 <p class="lede">Everything I’ve said in public, in my own words, with the date I said it. Earlier views stay in, including the ones I’ve changed my mind about.</p>
+<dl class="nums" id="nums" hidden></dl>
 </header>
 
 <div class="search">
@@ -766,6 +773,39 @@ footer{color:#888;padding:60px 0 40px}
     try{ clarity('event','record_view_' + state.view); }catch(_){}
   });
 
+
+  // headline numbers, counted up once when the page opens
+  function showNums(st){
+    var $n = document.getElementById('nums');
+    if (!st || !$n) return;
+    var yrs = ((new Date(st.last) - new Date(st.first)) / 3.15576e10);
+    var items = [
+      [st.words, '', 'words, all in my own voice'],
+      [st.passages, '', 'dated passages you can search'],
+      [st.sources, '', 'letters, videos, posts and books'],
+      [st.video_hours, 'h', 'of video, transcribed word for word', 1],
+      [st.days, '', 'different days I said something in public'],
+      [st.reading_hours, 'h', 'to read it all, non-stop']
+    ];
+    $n.innerHTML = items.map(function(it){
+      return '<div><dt data-to="' + it[0] + '" data-dec="' + (it[3] || 0) + '">0' + (it[1] ? '<small>' + it[1] + '</small>' : '') + '</dt><dd>' + it[2] + '</dd></div>';
+    }).join('');
+    $n.hidden = false;
+    var els = [].slice.call($n.querySelectorAll('dt')), t0 = null, dur = reduceMotion ? 0 : 1400;
+    function fmt(v, dec){ return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+    function frame(t){
+      if (t0 === null) t0 = t;
+      var k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
+      els.forEach(function(el){
+        var to = +el.dataset.to, dec = +el.dataset.dec, sm = el.querySelector('small');
+        el.firstChild.nodeValue = fmt(to * e, dec);
+        if (sm && el.lastChild !== sm) el.appendChild(sm);
+      });
+      if (k < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
   function load(src){ return new Promise(function(ok, no){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 
   readURL();
@@ -782,6 +822,7 @@ footer{color:#888;padding:60px 0 40px}
     var n = {}; docs.forEach(function(d){ n[d.source_type] = (n[d.source_type] || 0) + 1; });
     var years = docs.map(function(d){ return d.year; });
     $stats.textContent = (n.Letter || 0) + ' letter passages · ' + ((n['YouTube video'] || 0) + (n['YouTube Short'] || 0)) + ' from YouTube · ' + ((n['Instagram reel'] || 0) + (n['Instagram carousel'] || 0) + (n['Instagram post'] || 0)) + ' from Instagram · ' + ((n['LinkedIn post'] || 0) + (n['LinkedIn article'] || 0)) + ' from LinkedIn · ' + (n['X post'] || 0) + ' from X · ' + (n['HackerNoon article'] || 0) + ' from HackerNoon · 2 books · ' + Math.min.apply(null, years) + '–' + Math.max.apply(null, years);
+    showNums(res[0].stats);
     if (state.q.trim()) semLoad();
     run();
   }).catch(function(){

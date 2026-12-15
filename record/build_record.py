@@ -987,6 +987,39 @@ def write_vectors(public_rows, book_rows):
     return meta, msg
 
 
+
+def record_stats(public_rows, book_rows):
+    """Headline numbers for the top of /record. Only counts what is in the record."""
+    words = lambda rows: sum(len(r["quote"].split()) for r in rows)
+    pub_w, book_w = words(public_rows), words(book_rows)
+    srcs = {re.sub(r"[?&]t=\d+s?$", "", r["url"]) for r in public_rows}
+    # video time: YouTube videos and Instagram reels that have passages here (Shorts aren't timed)
+    secs = 0
+    yt_ids = {re.search(r"v=([\w-]+)", r["url"]).group(1) for r in public_rows if r["source_type"] == "YouTube video"}
+    for f in (ROOT / "record" / "sources" / "youtube").glob("*.json"):
+        v = json.loads(f.read_text(encoding="utf-8"))
+        if v.get("id") in yt_ids:
+            secs += int(v.get("len") or 0)
+    reels = {re.search(r"instagram\.com/(reel/[\w-]+)", r["url"]).group(1) for r in public_rows
+             if r["source_type"] == "Instagram reel" and "instagram.com/reel/" in r["url"]}
+    posts = json.loads((ROOT / "record" / "sources" / "instagram" / "posts.json").read_text(encoding="utf-8"))
+    posts = posts if isinstance(posts, list) else posts.get("posts", [])
+    for ig in posts:
+        if ig.get("path") in reels:
+            secs += float(ig.get("duration") or 0)
+    dates = sorted(r["date"] for r in public_rows)
+    return {
+        "words": pub_w + book_w,
+        "passages": len(public_rows) + len(book_rows),
+        "sources": len(srcs) + 2,
+        "video_hours": round(secs / 3600, 1),
+        "days": len(set(dates)),
+        "first": dates[0],
+        "last": dates[-1],
+        "reading_hours": round((pub_w + book_w) / 238 / 60),
+    }
+
+
 def main():
     letter_rows, skipped = letters()
     yt_rows, yt_dropped = youtube()
@@ -1007,6 +1040,7 @@ def main():
         "generated": TODAY,
         "count": len(public_rows),
         "vectors": vec_meta,
+        "stats": record_stats(public_rows, book_rows),
         "passages": public_rows,
     }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(letter_rows)} letter + {len(yt_rows)} YouTube passages -> {OUT.relative_to(ROOT)}")
