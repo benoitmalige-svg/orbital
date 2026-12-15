@@ -24,7 +24,7 @@ header{padding:40px 0 26px}
 h1{font-size:clamp(30px,6vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:500;margin:14px 0 0}
 .lede{font-size:18px;line-height:1.55;color:#444;margin:18px 0 0;max-width:34em}
 .meta{color:#777}
-.search{position:sticky;top:0;background:#F8F7F4;padding:14px 0 12px;z-index:2}
+.search{position:sticky;top:0;background:#F8F7F4;padding:14px 0 12px;z-index:5;box-shadow:0 0 0 100vmax #F8F7F4;clip-path:inset(0 -100vmax)}
 .search input{width:100%;border:0;border-bottom:1px solid rgba(0,0,0,.35);background:transparent;font-size:22px;padding:10px 0 12px;outline:none;letter-spacing:-.01em;border-radius:0}
 .search input:focus{border-bottom-color:#191919}
 .search input::placeholder{color:#9a9a9a}
@@ -503,6 +503,7 @@ footer{color:#888;padding:60px 0 40px}
         drawUniverse();
         return;
       }
+      $more.hidden = true;
       drawUniverse();
       return;
     }
