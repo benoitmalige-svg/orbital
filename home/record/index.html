@@ -760,13 +760,13 @@ footer{color:#888;padding:60px 0 40px}
   function buildPath(){
     var q = state.q.trim();
     if (state.focus || mode !== 'meaning' || !lastQv || !q || sem.state !== 'ready' || state.type === 'Book' || state.type === 'Essay'){ path.ids = {}; $path.innerHTML = ''; return; }
-    var key = q + '|' + state.type;
-    if (path.key === key){ if (!$path.firstChild && path.steps.length) drawPath(); return; }
-    path.key = key; path.ids = {}; path.steps = []; $path.innerHTML = '';
-    var my = seq, qv = lastQv;
     var cands = current.filter(function(d){ return !isPrivate(d) && docIdx[d.id] != null; }).slice(0, 45);
     // book and essay passages have no vector in the browser: they join every shortlist and are judged by their sentences
     var priv = current.filter(function(d){ return isPrivate(d) && d._sim != null; }).slice(0, 3);
+    var key = q + '|' + state.type + '|' + priv.map(function(d){ return d.id; }).join(',');
+    if (path.key === key){ if (!$path.firstChild && path.steps.length) drawPath(); return; }
+    path.key = key; path.ids = {}; path.steps = []; $path.innerHTML = '';
+    var my = seq, qv = lastQv;
     if (cands.length < 3) return;
     Promise.all(STAGES.map(function(st){ return embedQuery(st.q + q); })).then(function(svs){
       if (my !== seq || path.key !== key){ if (path.key === key) path.key = null; return; }
