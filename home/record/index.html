@@ -95,11 +95,27 @@ ol.results{list-style:none;margin:0;padding:0}
 .ctr-t{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#F8F7F4;font-size:15px;line-height:1.3;font-family:"Neue Haas Grotesk Text",Geist,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
 .ctr-k{font:9px "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:6px}
 #uni-svg .nd{cursor:pointer;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s;outline:none}
-#uni-svg .nd .dot{fill:#FDFCFA;stroke-width:1.6;transition:stroke-width .2s}
+#uni-svg .nd .dot{stroke:#191919;stroke-width:0;transition:stroke-width .2s}
+#uni-svg .nd .pl{font:10px "Geist Mono",ui-monospace,monospace;fill:#777;letter-spacing:.02em;pointer-events:none}
+#uni-svg .nd .badge circle{fill:#191919;stroke:#F8F7F4;stroke-width:2}
+#uni-svg .nd .badge text{font:600 10px "Geist Mono",ui-monospace,monospace;fill:#fff}
+.path{margin:34px 0 0}
+.path h2{font-size:11px;letter-spacing:.08em;color:#191919;margin:0 0 6px;font-weight:500}
+.path-note{color:#777;font-size:14px;margin:0 0 22px;line-height:1.5}
+.path ol{list-style:none;margin:0;padding:0}
+.path li{display:flex;gap:16px;position:relative;padding-bottom:26px}
+.path li:not(:last-child)::before{content:"";position:absolute;left:13px;top:30px;bottom:2px;border-left:1px dashed #C9C5BC}
+.path .sn{flex:none;width:27px;height:27px;border-radius:50%;background:#191919;color:#fff;font:600 12px "Geist Mono",ui-monospace,monospace;display:flex;align-items:center;justify-content:center}
+.path .sb{min-width:0;flex:1}
+.path .sl{color:#777;font-size:10.5px;letter-spacing:.08em;margin:5px 0 8px}
+.path blockquote{margin:0 0 10px;font-size:20px;line-height:1.4;letter-spacing:-.01em;color:#191919}
+.path .ss{font-size:10px;color:#888}
+.path .ss a,.path .ss button{color:#555;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+@media (max-width:560px){.path blockquote{font-size:17px}}
 #uni-svg .nd .halo{opacity:0;transition:opacity .2s}
 #uni-svg .nd:hover .halo,#uni-svg .nd:focus .halo{opacity:.12}
 #uni-svg .nd.sel .halo{opacity:.2}
-#uni-svg .nd.sel .dot{stroke-width:3}
+#uni-svg .nd.sel .dot{stroke-width:2.5}
 #uni-svg .bob{animation:bob 5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){#uni-svg .bob,#uni-svg .ctr.wait .pulse{animation:none}#uni-svg .nd{transition:none}}
@@ -169,6 +185,7 @@ footer{color:#888;padding:60px 0 40px}
 <div class="legend mono" id="legend"></div>
 </div>
 <div class="pick" id="pick"></div>
+<section class="path" id="path" aria-live="polite"></section>
 <ol class="results" id="results"></ol>
 <button class="loadmore mono" id="more" hidden>Show more</button>
 
@@ -501,7 +518,7 @@ footer{color:#888;padding:60px 0 40px}
     $viewbar.hidden = !q || sem.state === 'failed' || !sem.meta;
     $viewbar.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.view === (universe ? 'universe' : 'list'))); });
     $uni.hidden = !universe; $sort.hidden = universe; $results.hidden = universe;
-    if (!universe){ $pick.innerHTML = ''; hideTip(); }
+    if (!universe){ $pick.innerHTML = ''; $path.innerHTML = ''; hideTip(); }
     if (universe){
       status();
       $more.hidden = true;
@@ -545,21 +562,18 @@ footer{color:#888;padding:60px 0 40px}
   var KORDER = ['article','video','post','book'];
   var SVGNS = 'http://www.w3.org/2000/svg';
   var $uni = document.getElementById('uni'), $svg = document.getElementById('uni-svg'), $tip = document.getElementById('tip'),
-      $trail = document.getElementById('trail'), $pick = document.getElementById('pick'), $viewbar = document.getElementById('viewbar'),
+      $trail = document.getElementById('trail'), $pick = document.getElementById('pick'), $path = document.getElementById('path'), $viewbar = document.getElementById('viewbar'),
       $legend = document.getElementById('legend'), $sort = document.getElementById('sort');
   var uni = {nodes:{}, layout:[], geo:null, sel:null};
+  var path = {key:null, ids:{}, steps:[]};
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function icon(d, k, s){
-    var c = KINDS[k].color, f = (s / 15).toFixed(3);
-    var inner;
-    if (k === 'video') inner = '<path d="M-3.5,-6 L6.5,0 L-3.5,6 Z" fill="' + c + '"/>';
-    else if (k === 'book') inner = '<path d="M-7,-5.5h5a1.8,1.8 0 0 1 1.8,1.8V7a1.6,1.6 0 0 0-1.6-1.6H-7Z M7,-5.5h-5a1.8,1.8 0 0 0-1.8,1.8V7a1.6,1.6 0 0 1 1.6-1.6H7Z" fill="' + c + '"/>';
-    else if (k === 'article') inner = '<path d="M-6,-5H6M-6,0H6M-6,5H2.5" stroke="' + c + '" stroke-width="1.9" stroke-linecap="round" fill="none"/>';
-    else {
-      var g = /^LinkedIn/.test(d.source_type) ? 'in' : d.source_type === 'X post' ? 'X' : 'IG';
-      inner = '<text x="0" y="3.4" text-anchor="middle" font-size="' + (g.length > 1 ? 9 : 10.5) + '" font-family="Geist Mono, ui-monospace, monospace" font-weight="600" fill="' + c + '">' + g + '</text>';
-    }
+    var f = (s / 15).toFixed(3), w = 'stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"', inner;
+    if (k === 'video') inner = '<path d="M-3,-5.6 L6,0 L-3,5.6 Z" fill="#fff"/>';
+    else if (k === 'book') inner = '<path d="M0,-3.6C-2,-5.6 -5,-5.8 -7.2,-5.2V5.2C-5,4.6 -2,4.8 0,6.6C2,4.8 5,4.6 7.2,5.2V-5.2C5,-5.8 2,-5.6 0,-3.6ZM0,-3.6V6.6" ' + w + '/>';
+    else if (k === 'article') inner = '<path d="M-4.8,-6.8H1.6L4.8,-3.6V6.8H-4.8Z M-2.4,-0.6H2.4 M-2.4,2.6H2.4" ' + w + '/>';
+    else inner = '<path d="M-6.6,-5.6H6.6V3.4H-0.6L-4,6.6V3.4H-6.6Z" ' + w + '/>';
     return '<g transform="scale(' + f + ')">' + inner + '</g>';
   }
   function shortText(s, n){ s = s.replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; }
@@ -594,7 +608,7 @@ footer{color:#888;padding:60px 0 40px}
       order.forEach(function(d, j){
         var p = pct(d._sim), s = 12 + 13 * p / 100;
         var th = from + span * (slots[j] + 0.5) / n;
-        out.push({d:d, k:k, p:p, s:s, th:th, r:geo.r(p), lo:from + 4, hi:from + span - 4});
+        out.push({d:d, k:k, p:p, s:s, th:th, r:geo.r(p), lo:from + 4, hi:from + span - 4, t:Math.max(0, Math.min(1, (p - pLo) / (pHi - pLo))), top:list.indexOf(d) < 5});
       });
       a0 += span;
     });
@@ -674,7 +688,9 @@ footer{color:#888;padding:60px 0 40px}
       var dur = 4 + (idx % 5) * 0.9, dl = -(idx * 0.37 % 4);
       el.innerHTML = '<g class="bob" style="animation-duration:' + dur.toFixed(1) + 's;animation-delay:' + dl.toFixed(2) + 's">' +
         '<circle class="halo" r="' + (o.s + 7) + '" fill="' + KINDS[o.k].color + '"/>' +
-        '<circle class="dot" r="' + o.s.toFixed(1) + '" stroke="' + KINDS[o.k].color + '"/>' + icon(o.d, o.k, o.s) + '</g>';
+        '<circle class="dot" r="' + o.s.toFixed(1) + '" fill="' + KINDS[o.k].color + '" fill-opacity="' + (0.38 + 0.62 * o.t).toFixed(2) + '"/>' + icon(o.d, o.k, o.s) +
+        (o.top ? '<text class="pl" y="' + (o.s + 13).toFixed(1) + '" text-anchor="middle">' + o.p + '%</text>' : '') +
+        (path.ids[id] ? '<g class="badge" transform="translate(' + (o.s * 0.72).toFixed(1) + ',' + (-o.s * 0.72).toFixed(1) + ')"><circle r="8"/><text y="3.4" text-anchor="middle">' + path.ids[id] + '</text></g>' : '') + '</g>';
       var to = 'translate(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px)';
       if (fresh && !reduceMotion){
         el.style.transitionDelay = (idx * 18) + 'ms';
@@ -685,12 +701,13 @@ footer{color:#888;padding:60px 0 40px}
 
     $trail.innerHTML = focusDoc ? '<button type="button" id="uback">← Back to “' + esc(shortText(state.q.trim(), 60)) + '”</button>' : '';
     if (focusDoc) document.getElementById('uback').addEventListener('click', function(){ state.focus = null; uni.sel = null; run(); });
-    $legend.innerHTML = KORDER.map(function(k){ return '<span><svg viewBox="-12 -12 24 24" width="16" height="16"><circle r="10" fill="#fff" stroke="' + KINDS[k].color + '" stroke-width="1.5"/>' + icon({source_type: k === 'post' ? 'LinkedIn post' : ''}, k, 11) + '</svg>' + KINDS[k].label + '</span>'; }).join('') +
+    $legend.innerHTML = KORDER.map(function(k){ return '<span><svg viewBox="-12 -12 24 24" width="18" height="18"><circle r="11" fill="' + KINDS[k].color + '"/>' + icon({}, k, 12) + '</svg>' + KINDS[k].label + '</span>'; }).join('') +
       '<span class="meta">Closer to the center = closer in meaning</span>';
     if (mode === 'meaning'){
-      if (!uni.sel || current.indexOf(uni.sel) < 0) select(current[0] || null, false);
+      if (uni.sel && current.indexOf(uni.sel) < 0) select(null, false);
       else renderPick();
-    } else $pick.innerHTML = '';
+      buildPath();
+    } else { $pick.innerHTML = ''; $path.innerHTML = ''; }
   }
 
   function nodeScreen(o){
@@ -726,6 +743,75 @@ footer{color:#888;padding:60px 0 40px}
       var r = $pick.getBoundingClientRect();
       if (r.top > window.innerHeight - 120) $pick.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest'});
     }
+  }
+
+  // A path through the answer: a few of his passages, picked by stage and put in order.
+  // The passages are his exact words; only the step headings are ours.
+  var STAGES = [
+    {label:'Why it happens', q:'Why does this happen, what is really behind it: '},
+    {label:'What to see differently', q:'What belief or way of seeing it has to change: '},
+    {label:'What to do', q:'What is the first concrete step to take: '},
+    {label:'How to keep going', q:'How to keep going and stay with it over time: '}
+  ];
+  function buildPath(){
+    var q = state.q.trim();
+    if (state.focus || mode !== 'meaning' || !lastQv || !q || sem.state !== 'ready' || state.type === 'Book'){ path.ids = {}; $path.innerHTML = ''; return; }
+    var key = q + '|' + state.type;
+    if (path.key === key){ if (!$path.firstChild && path.steps.length) drawPath(); return; }
+    path.key = key; path.ids = {}; path.steps = []; $path.innerHTML = '';
+    var my = seq, qv = lastQv;
+    var cands = current.filter(function(d){ return d.source_type !== 'Book' && docIdx[d.id] != null; }).slice(0, 80);
+    if (cands.length < 3) return;
+    Promise.all(STAGES.map(function(st){ return embedQuery(st.q + q); })).then(function(svs){
+      if (my !== seq || path.key !== key){ if (path.key === key) path.key = null; return; }
+      var used = {}, steps = [];
+      var vecs = cands.map(function(d){ return rowVec(d.id); });
+      STAGES.forEach(function(st, si){
+        var best = -1, bs = -1;
+        cands.forEach(function(d, i){
+          var k = srcKey(d); if (used[k]) return;
+          var sc = 0.55 * dot(svs[si], vecs[i]) + 0.45 * d._sim;
+          if (sc > bs){ bs = sc; best = i; }
+        });
+        if (best < 0) return;
+        used[srcKey(cands[best])] = 1;
+        steps.push({d:cands[best], st:st, v:svs[si]});
+      });
+      // the sentence of each passage that best fits its step
+      var want = [];
+      steps.forEach(function(x){ if (x.d.quote.length >= 220) sentences(x.d.quote).slice(0, 14).forEach(function(t){ if (!sem.scache.has(t) && want.indexOf(t) < 0) want.push(t); }); });
+      return (want.length ? embed(want).then(function(vs){ want.forEach(function(t, i){ sem.scache.set(t, vs[i]); }); }) : Promise.resolve()).then(function(){
+        if (my !== seq || path.key !== key){ if (path.key === key) path.key = null; return; }
+        steps.forEach(function(x, n){
+          x.line = null;
+          if (x.d.quote.length >= 220){
+            var bs = -1;
+            sentences(x.d.quote).slice(0, 14).forEach(function(t){ var v = sem.scache.get(t); if (v){ var sc = 0.5 * dot(x.v, v) + 0.5 * dot(qv, v); if (sc > bs){ bs = sc; x.line = t; } } });
+          }
+          if (!x.line) x.line = x.d.quote;
+          path.ids[x.d.id] = n + 1;
+        });
+        path.steps = steps;
+        drawPath();
+        drawUniverse();
+      });
+    });
+  }
+  function drawPath(){
+    var steps = path.steps;
+    if (!steps.length){ $path.innerHTML = ''; return; }
+    $path.innerHTML = '<h2 class="mono">A path through it</h2>' +
+      '<p class="path-note">' + steps.length + ' things I’ve said, put in an order you can follow. The words are mine, exactly as I said them. The step names were added by the search.</p>' +
+      '<ol>' + steps.map(function(x, n){
+        var d = x.d;
+        return '<li><span class="sn">' + (n + 1) + '</span><div class="sb"><div class="mono sl">' + esc(x.st.label) + '</div>' +
+          '<blockquote>“' + esc(shortText(x.line, 420)) + '”</blockquote>' +
+          '<div class="mono ss"><span style="color:' + KINDS[kindOf(d.source_type)].color + '">' + esc(d.source_type) + '</span> · ' + fmtDate(d.date) +
+          ' · <a href="' + esc(d.url) + '" target="_blank" rel="noopener">Source ↗</a> · <button type="button" data-id="' + esc(d.id) + '">Read the passage</button></div></div></li>';
+      }).join('') + '</ol>';
+    $path.querySelectorAll('button[data-id]').forEach(function(b){
+      b.addEventListener('click', function(){ var d = byId[b.dataset.id]; if (d){ select(d, false); $pick.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'}); } });
+    });
   }
   function renderPick(){
     var d = uni.sel;
