@@ -764,33 +764,43 @@ footer{color:#888;padding:60px 0 40px}
     if (cands.length < 3) return;
     Promise.all(STAGES.map(function(st){ return embedQuery(st.q + q); })).then(function(svs){
       if (my !== seq || path.key !== key){ if (path.key === key) path.key = null; return; }
-      var used = {}, steps = [];
       var vecs = cands.map(function(d){ return rowVec(d.id); });
-      STAGES.forEach(function(st, si){
-        var best = -1, bs = -1;
-        cands.forEach(function(d, i){
-          var k = srcKey(d); if (used[k]) return;
-          var sc = 0.55 * dot(svs[si], vecs[i]) + 0.45 * d._sim;
-          if (sc > bs){ bs = sc; best = i; }
-        });
-        if (best < 0) return;
-        used[srcKey(cands[best])] = 1;
-        steps.push({d:cands[best], st:st, v:svs[si]});
+      // shortlist: the passages that best fit each step, then judge them by their best sentence
+      var short = STAGES.map(function(st, si){
+        return cands.map(function(d, i){ return {d:d, sc:0.7 * dot(svs[si], vecs[i]) + 0.3 * d._sim}; })
+          .sort(function(a, b){ return b.sc - a.sc; }).slice(0, 4).map(function(x){ return x.d; });
       });
-      // the sentence of each passage that best fits its step
+      function lines(d){
+        return sentences(d.quote).slice(0, 16).map(function(t){ return t.replace(/^[-–•*\d.)\s]+/, '').trim(); })
+          .filter(function(t){ return t.split(/\s+/).length >= 8 && !/:$/.test(t) && t !== t.toUpperCase(); });
+      }
       var want = [];
-      steps.forEach(function(x){ if (x.d.quote.length >= 220) sentences(x.d.quote).slice(0, 14).forEach(function(t){ if (!sem.scache.has(t) && want.indexOf(t) < 0) want.push(t); }); });
+      short.forEach(function(l){ l.forEach(function(d){ lines(d).forEach(function(t){ if (!sem.scache.has(t) && want.indexOf(t) < 0) want.push(t); }); }); });
       return (want.length ? embed(want).then(function(vs){ want.forEach(function(t, i){ sem.scache.set(t, vs[i]); }); }) : Promise.resolve()).then(function(){
         if (my !== seq || path.key !== key){ if (path.key === key) path.key = null; return; }
-        steps.forEach(function(x, n){
-          x.line = null;
-          if (x.d.quote.length >= 220){
-            var bs = -1;
-            sentences(x.d.quote).slice(0, 14).forEach(function(t){ var v = sem.scache.get(t); if (v){ var sc = 0.5 * dot(x.v, v) + 0.5 * dot(qv, v); if (sc > bs){ bs = sc; x.line = t; } } });
-          }
-          if (!x.line) x.line = x.d.quote;
-          path.ids[x.d.id] = n + 1;
+        var used = {}, kinds = {}, steps = [];
+        STAGES.forEach(function(st, si){
+          var best = null, bs = -1;
+          short[si].forEach(function(d){
+            var k = srcKey(d), kd = kindOf(d.source_type);
+            if (used[k] || (kinds[kd] || 0) >= 2) return;
+            var ls = lines(d);
+            ls.forEach(function(t, li){
+              var v = sem.scache.get(t); if (!v) return;
+              var sc = 0.6 * dot(svs[si], v) + 0.4 * dot(qv, v);
+              if (sc > bs){
+                bs = sc;
+                var line = t, nx = ls[li + 1];
+                if (nx && (t + ' ' + nx).length < 240 && /\s/.test(d.quote.charAt(d.quote.indexOf(t) + t.length)) && d.quote.indexOf(t) >= 0 && d.quote.replace(/\s+/g, ' ').indexOf(t + ' ' + nx) >= 0) line = t + ' ' + nx;
+                best = {d:d, st:st, line:line};
+              }
+            });
+          });
+          if (!best) return;
+          used[srcKey(best.d)] = 1; kinds[kindOf(best.d.source_type)] = (kinds[kindOf(best.d.source_type)] || 0) + 1;
+          steps.push(best);
         });
+        steps.forEach(function(x, n){ path.ids[x.d.id] = n + 1; });
         path.steps = steps;
         drawPath();
         drawUniverse();
