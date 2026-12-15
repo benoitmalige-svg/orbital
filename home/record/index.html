@@ -301,6 +301,8 @@ footer{color:#888;padding:60px 0 40px}
 
   function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,''); }
   function processTerm(t){ t = norm(t); return (t.length < 2 || STOP.has(t)) ? null : t; }
+  // Books carry only their year; an essay issue carries its month.
+  function dateLabel(d){ if (d.source_type === 'Book') return d.date.slice(0, 4); if (d.source_type === 'Essay'){ var p = d.date.split('-'); return MONTHS[+p[1]-1] + ' ' + p[0]; } return fmtDate(d.date); }
   function fmtDate(iso){ var p = iso.split('-'); return MONTHS[+p[1]-1] + ' ' + (+p[2]) + ', ' + p[0]; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
@@ -488,7 +490,7 @@ footer{color:#888;padding:60px 0 40px}
     var pull = best && d.quote.indexOf(best) > 140 ? best : null;
     li.innerHTML = media(d, k) +
       '<div class="body">' +
-      '<div class="top mono"><span>' + esc(d.source_type) + ' · ' + fmtDate(d.date) + '</span>' +
+      '<div class="top mono"><span>' + esc(d.source_type) + ' · ' + dateLabel(d) + '</span>' +
       (close != null ? '<span class="close" title="How close this passage is in meaning to your search"><i><b style="width:' + close + '%"></b></i>' + close + '%</span>' : '') + '</div>' +
       (title ? '<div class="title">' + esc(title) + '</div>' : '') +
       (pull ? '<p class="pull">“' + esc(pull) + '”</p>' : '') +
@@ -721,7 +723,7 @@ footer{color:#888;padding:60px 0 40px}
   function showTip(o){
     var p = nodeScreen(o), d = o.d;
     var line = d._bestFor === state.q && d._best ? d._best : shortText(d.quote, 150);
-    $tip.innerHTML = '<div class="mono">' + esc(d.source_type) + ' · ' + fmtDate(d.date) + ' · ' + o.p + '%</div><div>“' + esc(line) + '”</div>';
+    $tip.innerHTML = '<div class="mono">' + esc(d.source_type) + ' · ' + dateLabel(d) + ' · ' + o.p + '%</div><div>“' + esc(line) + '”</div>';
     $tip.hidden = false;
     var tw = $tip.offsetWidth, W = $uni.clientWidth;
     $tip.style.left = Math.max(4, Math.min(W - tw - 4, p.x - tw / 2)) + 'px';
@@ -822,7 +824,7 @@ footer{color:#888;padding:60px 0 40px}
         var d = x.d;
         return '<li><span class="sn">' + (n + 1) + '</span><div class="sb"><div class="mono sl">' + esc(x.st.label) + '</div>' +
           '<blockquote>“' + esc(shortText(x.line, 420)) + '”</blockquote>' +
-          '<div class="mono ss"><span style="color:' + KINDS[kindOf(d.source_type)].color + '">' + esc(d.source_type) + '</span> · ' + fmtDate(d.date) +
+          '<div class="mono ss"><span style="color:' + KINDS[kindOf(d.source_type)].color + '">' + esc(d.source_type) + '</span> · ' + dateLabel(d) +
           ' · <a href="' + esc(d.url) + '" target="_blank" rel="noopener">Source ↗</a> · <button type="button" data-id="' + esc(d.id) + '">Read the passage</button></div></div></li>';
       }).join('') + '</ol>';
     $path.querySelectorAll('button[data-id]').forEach(function(b){
