@@ -612,6 +612,8 @@ footer{color:#888;padding:60px 0 40px}
     var R0 = wide ? 84 : 92, R1 = wide ? 352 : 340;
     var list = mode === 'meaning' ? current.slice(0, wide ? 48 : 34) : [];
     var ps = list.map(function(d){ return pct(d._sim); });
+    // the same thought at other times joins the rings even when it is further from the question
+    if (mode === 'meaning' && uni.conn) uni.conn.forEach(function(x){ if (list.indexOf(x) < 0){ list = list.concat([x]); x._extra = true; } });
     var pHi = ps.length ? Math.max.apply(null, ps) : 100, pLo = ps.length ? Math.min.apply(null, ps) : 0;
     if (pHi - pLo < 20) pLo = Math.max(0, pHi - 20);
     var y0 = 9999, y1 = 0;
@@ -622,8 +624,8 @@ footer{color:#888;padding:60px 0 40px}
       ring:function(y){ var k = y - y0; return {r0:R0 + 14 + k * band, r1:R0 + 14 + (k + 1) * band}; }};
     var out = [], nb = 0, books = list.filter(function(d){ return d.source_type === 'Book'; });
     list.forEach(function(d){
-      var k = kindOf(d.source_type), p = pct(d._sim), t = Math.max(0, Math.min(1, (p - pLo) / (pHi - pLo || 1)));
-      var s = 10 + 6 * t, th, r;
+      var k = kindOf(d.source_type), p = d._sim == null || current.indexOf(d) < 0 ? 0 : pct(d._sim), t = Math.max(0, Math.min(1, (p - pLo) / (pHi - pLo || 1)));
+      var s = 11 + 7 * t, th, r;
       if (d.source_type === 'Book'){
         th = 90 + (nb - (books.length - 1) / 2) * 9; nb++;      // bottom, just outside the rings
         r = R1 + 22;
@@ -680,7 +682,13 @@ footer{color:#888;padding:60px 0 40px}
     (uni.links || []).forEach(function(l){
       var a = null, b = null;
       uni.layout.forEach(function(o){ if (o.d === uni.sel) a = o; if (o.d.id === l) b = o; });
-      if (a && b) st += '<path class="link" d="M' + a.x.toFixed(1) + ',' + a.y.toFixed(1) + ' Q' + ((a.x + b.x) / 2 + (g.cx - (a.x + b.x) / 2) * 0.35).toFixed(1) + ',' + ((a.y + b.y) / 2 + (g.cy - (a.y + b.y) / 2) * 0.35).toFixed(1) + ' ' + b.x.toFixed(1) + ',' + b.y.toFixed(1) + '"/>';
+      if (a && b){
+        // bow the line away from the centre so it doesn't cut through the question
+        var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, nx = -(b.y - a.y), ny = b.x - a.x, L = Math.sqrt(nx * nx + ny * ny) || 1;
+        nx /= L; ny /= L; if (nx * (mx - g.cx) + ny * (my - g.cy) < 0){ nx = -nx; ny = -ny; }
+        var bow = 0.28 * Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
+        st += '<path class="link" d="M' + a.x.toFixed(1) + ',' + a.y.toFixed(1) + ' Q' + (mx + nx * bow).toFixed(1) + ',' + (my + ny * bow).toFixed(1) + ' ' + b.x.toFixed(1) + ',' + b.y.toFixed(1) + '"/>';
+      }
     });
     var selItem = null;
     uni.layout.forEach(function(o){ if (uni.sel && o.d === uni.sel) selItem = o; });
@@ -746,7 +754,7 @@ footer{color:#888;padding:60px 0 40px}
   function showTip(o){
     var p = nodeScreen(o), d = o.d;
     var line = d._bestFor === state.q && d._best ? d._best : shortText(d.quote, 150);
-    $tip.innerHTML = '<div class="mono">' + esc(d.source_type) + ' · ' + dateLabel(d) + ' · ' + o.p + '%</div><div>“' + esc(line) + '”</div>';
+    $tip.innerHTML = '<div class="mono">' + esc(d.source_type) + ' · ' + dateLabel(d) + ' · ' + (current.indexOf(d) < 0 ? 'linked thought' : o.p + '%') + '</div><div>“' + esc(line) + '”</div>';
     $tip.hidden = false;
     var tw = $tip.offsetWidth, W = $uni.clientWidth;
     $tip.style.left = Math.max(4, Math.min(W - tw - 4, p.x - tw / 2)) + 'px';
