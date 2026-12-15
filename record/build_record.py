@@ -885,7 +885,22 @@ def hackernoon(earlier_rows):
     return rows, dropped
 
 
-BOOK_PARSERS = {"identity-tax": book_identity_tax, "ufyt": book_ufyt}
+def book_essais(text):
+    """Les Essais issues, cleaned from the PDFs: '# Part' and '## SECTION' lines, blank-line paragraphs."""
+    blocks, part, sec = [], None, None
+    for par in [x.strip() for x in text.split("\n\n") if x.strip()]:
+        if par.startswith("## "):
+            sec = par[3:].strip().capitalize()
+            continue
+        if par.startswith("# "):
+            part, sec = par[2:].strip(), None
+            continue
+        blocks.append(((None, part, sec), par))
+    return blocks
+
+
+BOOK_PARSERS = {"identity-tax": book_identity_tax, "ufyt": book_ufyt,
+                "les-essais-01": book_essais, "les-essais-02": book_essais, "les-essais-03": book_essais}
 
 
 def books():
@@ -910,7 +925,7 @@ def books():
                 "quote": "\n".join(pars),
                 "date": m["date"],
                 "year": int(m["date"][:4]),
-                "source_type": "Book",
+                "source_type": m.get("source_type", "Book"),
                 "source_title": m["title"],
                 "url": m["url"],
                 "locator": locator,
@@ -1019,12 +1034,13 @@ def record_stats(public_rows, book_rows):
                  + (src_dir / "youtube" / "shorts.txt").read_text(encoding="utf-8").count("@@ ")
                  + count("instagram/posts.json", "posts") + count("linkedin/posts.json", "posts")
                  + count("linkedin/articles.json", "articles") + count("x/posts.json", "posts")
-                 + count("hackernoon/articles.json", "articles") + 2)
+                 + count("hackernoon/articles.json", "articles")
+                 + len(json.loads((src_dir / "books.json").read_text(encoding="utf-8"))))
     return {
         "published": published,
         "words": pub_w + book_w,
         "passages": len(public_rows) + len(book_rows),
-        "sources": len(srcs) + 2,
+        "sources": len(srcs) + len({r["source_title"] for r in book_rows}),
         "video_hours": round(secs / 3600, 1),
         "days": len(set(dates)),
         "first": dates[0],

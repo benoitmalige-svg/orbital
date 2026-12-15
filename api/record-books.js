@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import MiniSearch from './_record/minisearch.js';
 
-const MAX_RESULTS = 8;          // passages returned per search
+const MAX_RESULTS = 12;          // passages returned per search
 const MIN_QUERY = 3;            // characters
 
 const STOP = new Set(('a about above after again against all am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers herself him himself his how i if in into is it its itself just me more most my myself no nor not now of off on once only or other our ours ourselves out over own same she should so some such than that the their theirs them themselves then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours yourself yourselves im ive youre dont doesnt isnt its thats').split(' '));
@@ -87,7 +87,7 @@ export default async function handler(req, res) {
   const simOf = new Map(sem.map((s) => [s.id, s.sim]));
   // Closest in meaning first, then the best word matches, never more than MAX_RESULTS.
   const order = [];
-  sem.filter((s) => s.sim >= SEM_MIN).slice(0, 6).forEach((s) => order.push(s.id));
+  sem.filter((s) => s.sim >= SEM_MIN).slice(0, 9).forEach((s) => order.push(s.id));
   found.forEach((h) => { if (order.length < MAX_RESULTS && !order.includes(h.id)) order.push(h.id); });
   const lex = new Map(found.map((h) => [h.id, h]));
   const passages = order.slice(0, MAX_RESULTS).map((id) => {

@@ -71,6 +71,7 @@ ol.results{list-style:none;margin:0;padding:0}
 .thumb.reel{width:74px;height:110px;background:linear-gradient(160deg,#3a2c4a,#191919 70%)}
 .cover{width:62px;height:90px;border-radius:2px 5px 5px 2px;background:#22313f;color:#F8F7F4;padding:8px 7px;font-size:10px;line-height:1.25;font-weight:500;box-shadow:inset 4px 0 0 rgba(255,255,255,.12),0 1px 3px rgba(0,0,0,.2);margin-top:2px;overflow:hidden}
 .cover.alt{background:#7a3b2e}
+.cover.essay{background:#EFE9DC;color:#191919;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.12);font-family:"Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em}
 .glyph{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:11px;color:#444;margin-top:2px}
 .k-article blockquote{font-family:Georgia,"Times New Roman",serif;font-size:18px}
 .k-article blockquote.ctx{font-size:16px}
@@ -152,6 +153,7 @@ footer{color:#888;padding:60px 0 40px}
 <button class="chip" data-type="" aria-pressed="true">All</button>
 <button class="chip" data-type="Letter" aria-pressed="false">Letters</button>
 <button class="chip" data-type="Book" aria-pressed="false">Books</button>
+<button class="chip" data-type="Essay" aria-pressed="false">Essays</button>
 <button class="chip" data-type="YouTube" aria-pressed="false">YouTube</button>
 <button class="chip" data-type="Instagram" aria-pressed="false">Instagram</button>
 <button class="chip" data-type="LinkedIn" aria-pressed="false">LinkedIn</button>
@@ -200,12 +202,13 @@ footer{color:#888;padding:60px 0 40px}
 
   var STOP = new Set(('a about above after again against all am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers herself him himself his how i if in into is it its itself just me more most my myself no nor not now of off on once only or other our ours ourselves out over own same she should so some such than that the their theirs them themselves then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours yourself yourselves im ive youre dont doesnt isnt its thats').split(' '));
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var OPEN_LABEL = {'Letter':'Read the letter','Book':'See the book','YouTube video':'Watch at this moment','Instagram reel':'Watch the reel','Instagram carousel':'Open the carousel','Instagram post':'Open the post','YouTube Short':'Watch the Short','LinkedIn post':'Open the post','X post':'Open the post','LinkedIn article':'Read the article','HackerNoon article':'Read the article'};
+  var OPEN_LABEL = {'Letter':'Read the letter','Book':'See the book','Essay':'About Les Essais','YouTube video':'Watch at this moment','Instagram reel':'Watch the reel','Instagram carousel':'Open the carousel','Instagram post':'Open the post','YouTube Short':'Watch the Short','LinkedIn post':'Open the post','X post':'Open the post','LinkedIn article':'Read the article','HackerNoon article':'Read the article'};
   var PAGE = 20;
   // The Instagram chip covers reels, carousels and posts; the YouTube chip covers videos and Shorts.
+  function isPrivate(d){ return d.source_type === 'Book' || d.source_type === 'Essay'; }
   function isType(d, t){ return !t || d.source_type === t || ((t === 'Instagram' || t === 'YouTube' || t === 'LinkedIn') && d.source_type.indexOf(t) === 0); }
   // How a result looks: something to watch, a book, a piece of writing, or a post.
-  function kindOf(t){ return (/^YouTube/.test(t) || t === 'Instagram reel') ? 'video' : t === 'Book' ? 'book' : (t === 'Letter' || /article$/.test(t)) ? 'article' : 'post'; }
+  function kindOf(t){ return (/^YouTube/.test(t) || t === 'Instagram reel') ? 'video' : (t === 'Book' || t === 'Essay') ? 'book' : (t === 'Letter' || /article$/.test(t)) ? 'article' : 'post'; }
 
   // ---- meaning-based search ----------------------------------------------
   // Every passage has a precomputed embedding (bge-small-en-v1.5, int8) in
@@ -360,7 +363,7 @@ footer{color:#888;padding:60px 0 40px}
   var all = [], books = [];
   // One passage per source (the closest), then spread the top of the list
   // across kinds of source so one series of posts does not fill the page.
-  function srcKey(d){ return d.source_type === 'Book' ? d.source_title + '|' + d.locator : d.url.replace(/[?&]t=\d+s?$/, ''); }
+  function srcKey(d){ return isPrivate(d) ? d.source_title + '|' + d.locator : d.url.replace(/[?&]t=\d+s?$/, ''); }
   function diversify(list){
     var seen = {}, uniq = [];
     list.slice().sort(function(a,b){ return b._rank - a._rank; }).forEach(function(d){
@@ -387,7 +390,7 @@ footer{color:#888;padding:60px 0 40px}
     var merged = all.concat(books);
     if (mode === 'meaning') merged = diversify(merged);
     else merged.forEach(function(d){ d._also = 0; });
-    ['Letter','Book','YouTube','Instagram','LinkedIn','X post','HackerNoon article'].forEach(function(t){
+    ['Letter','Book','Essay','YouTube','Instagram','LinkedIn','X post','HackerNoon article'].forEach(function(t){
       counts[t] = merged.filter(function(d){ return isType(d, t); }).length;
     });
     var list = merged.filter(function(d){ return isType(d, state.type); });
@@ -462,7 +465,7 @@ footer{color:#888;padding:60px 0 40px}
       }
       return '<a class="side thumb reel" href="' + esc(d.url) + '" target="_blank" rel="noopener" aria-label="Watch the reel"><span class="play">▶</span><span class="ts mono">Reel</span></a>';
     }
-    if (k === 'book') return '<div class="side cover' + (/identity/i.test(d.source_title) ? ' alt' : '') + '"><span>' + esc(d.source_title) + '</span></div>';
+    if (k === 'book') return '<div class="side cover' + (d.source_type === 'Essay' ? ' essay' : /identity/i.test(d.source_title) ? ' alt' : '') + '"><span>' + esc(d.source_title) + '</span></div>';
     if (k === 'post'){
       var g = /^LinkedIn/.test(d.source_type) ? 'in' : d.source_type === 'X post' ? '𝕏' : 'IG';
       return '<div class="side glyph mono">' + g + '</div>';
@@ -490,7 +493,7 @@ footer{color:#888;padding:60px 0 40px}
       (title ? '<div class="title">' + esc(title) + '</div>' : '') +
       (pull ? '<p class="pull">“' + esc(pull) + '”</p>' : '') +
       '<blockquote' + (pull ? ' class="ctx" title="Show the whole passage"' : '') + '>' + highlight(d.quote, best) + '</blockquote>' +
-      '<div class="note">' + note + (d._also ? ' · ' + d._also + ' more close passage' + (d._also > 1 ? 's' : '') + ' in this ' + ({'Letter':'letter','Book':'chapter','YouTube video':'video'}[d.source_type] || 'source') : '') + ' · <a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + label + ' ↗</a></div>' +
+      '<div class="note">' + note + (d._also ? ' · ' + d._also + ' more close passage' + (d._also > 1 ? 's' : '') + ' in this ' + ({'Letter':'letter','Book':'chapter','Essay':'essay','YouTube video':'video'}[d.source_type] || 'source') : '') + ' · <a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + label + ' ↗</a></div>' +
       '</div>';
     var bq = li.querySelector('blockquote.ctx');
     if (bq) bq.addEventListener('click', function(){ if (!String(window.getSelection())) bq.classList.toggle('open'); });
@@ -537,7 +540,7 @@ footer{color:#888;padding:60px 0 40px}
     } else status();
     if (!current.length){
       if (!q || !(bookPending || (mode !== 'meaning' && sem.state === 'loading')))
-        $results.innerHTML = '<li class="empty">' + (!q && state.type === 'Book'
+        $results.innerHTML = '<li class="empty">' + (!q && (state.type === 'Book' || state.type === 'Essay')
           ? 'Book passages show up when you search. Type a word or a question above.'
           : 'Nothing in the record is close to that yet. Try other words, or ask it as a question.') + '</li>';
       $more.hidden = true;
@@ -558,7 +561,7 @@ footer{color:#888;padding:60px 0 40px}
   // Closer to the center = closer in meaning. Each kind of source has its own
   // sector, colour and icon. Click a result to read it; "Explore around this"
   // puts that passage at the center instead.
-  var KINDS = {article:{label:'Writing', color:'#191919'}, video:{label:'Videos', color:'#B4532A'}, post:{label:'Posts', color:'#5E6B78'}, book:{label:'Books', color:'#2E4A6B'}};
+  var KINDS = {article:{label:'Writing', color:'#191919'}, video:{label:'Videos', color:'#B4532A'}, post:{label:'Posts', color:'#5E6B78'}, book:{label:'Books & essays', color:'#2E4A6B'}};
   var KORDER = ['article','video','post','book'];
   var SVGNS = 'http://www.w3.org/2000/svg';
   var $uni = document.getElementById('uni'), $svg = document.getElementById('uni-svg'), $tip = document.getElementById('tip'),
@@ -571,6 +574,7 @@ footer{color:#888;padding:60px 0 40px}
   function icon(d, k, s){
     var f = (s / 15).toFixed(3), w = 'stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"', inner;
     if (k === 'video') inner = '<path d="M-3,-5.6 L6,0 L-3,5.6 Z" fill="#fff"/>';
+    else if (k === 'book' && d && d.source_type === 'Essay') inner = '<path d="M-7,-5H7V5H-7Z M-7,-5L0,1L7,-5" ' + w + '/>';
     else if (k === 'book') inner = '<path d="M0,-3.6C-2,-5.6 -5,-5.8 -7.2,-5.2V5.2C-5,4.6 -2,4.8 0,6.6C2,4.8 5,4.6 7.2,5.2V-5.2C5,-5.8 2,-5.6 0,-3.6ZM0,-3.6V6.6" ' + w + '/>';
     else if (k === 'article') inner = '<path d="M-4.8,-6.8H1.6L4.8,-3.6V6.8H-4.8Z M-2.4,-0.6H2.4 M-2.4,2.6H2.4" ' + w + '/>';
     else inner = '<path d="M-6.6,-5.6H6.6V3.4H-0.6L-4,6.6V3.4H-6.6Z" ' + w + '/>';
@@ -755,12 +759,12 @@ footer{color:#888;padding:60px 0 40px}
   ];
   function buildPath(){
     var q = state.q.trim();
-    if (state.focus || mode !== 'meaning' || !lastQv || !q || sem.state !== 'ready' || state.type === 'Book'){ path.ids = {}; $path.innerHTML = ''; return; }
+    if (state.focus || mode !== 'meaning' || !lastQv || !q || sem.state !== 'ready' || state.type === 'Book' || state.type === 'Essay'){ path.ids = {}; $path.innerHTML = ''; return; }
     var key = q + '|' + state.type;
     if (path.key === key){ if (!$path.firstChild && path.steps.length) drawPath(); return; }
     path.key = key; path.ids = {}; path.steps = []; $path.innerHTML = '';
     var my = seq, qv = lastQv;
-    var cands = current.filter(function(d){ return d.source_type !== 'Book' && docIdx[d.id] != null; }).slice(0, 80);
+    var cands = current.filter(function(d){ return !isPrivate(d) && docIdx[d.id] != null; }).slice(0, 80);
     if (cands.length < 3) return;
     Promise.all(STAGES.map(function(st){ return embedQuery(st.q + q); })).then(function(svs){
       if (my !== seq || path.key !== key){ if (path.key === key) path.key = null; return; }
@@ -830,7 +834,7 @@ footer{color:#888;padding:60px 0 40px}
     var li = card(d, -1);
     var wrap = document.createElement('div'); wrap.className = 'pick-in';
     var ol = document.createElement('ol'); ol.className = 'results'; ol.appendChild(li); wrap.appendChild(ol);
-    if (d.source_type !== 'Book' && sem.state === 'ready'){
+    if (!isPrivate(d) && sem.state === 'ready'){
       var b = document.createElement('button'); b.type = 'button'; b.className = 'explore mono';
       b.textContent = 'Explore around this ↻';
       b.addEventListener('click', function(){ state.focus = d.id; uni.sel = null; hideTip(); run(); try{ clarity('event','record_universe_explore'); }catch(_){} $uni.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'}); });
@@ -875,7 +879,7 @@ footer{color:#888;padding:60px 0 40px}
     var $n = document.getElementById('nums');
     if (!st || !$n) return;
     var items = [
-      [st.published, '', 'times published, across 6 platforms and 2 books'],
+      [st.published, '', 'times published, across 6 platforms, 2 books and Les Essais'],
       [st.words, '', 'words of my own, none counted twice'],
       [st.reading_hours, 'h', 'to read it all, non-stop']
     ];
