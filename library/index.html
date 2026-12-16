@@ -142,7 +142,7 @@
   }
 
   fetch('/library/library.json').then(function(r){return r.json()}).then(function(rows){
-    rows=rows.filter(function(d){return !(d.hidden && d.date>new Date().toISOString().slice(0,10)) && !(d.topics.length===1&&d.topics[0]===ANN)}).map(function(d){d.topics=d.topics.filter(function(t){return t!==ANN});if(!d.topics.length)d.topics=['Personal stories'];return d});
+    rows=rows.filter(function(d){return !d.hidden &&  /* campaign letters (hidden) never show in the library, even after they're sent */ !(d.topics.length===1&&d.topics[0]===ANN)}).map(function(d){d.topics=d.topics.filter(function(t){return t!==ANN});if(!d.topics.length)d.topics=['Personal stories'];return d});
     data=rows.map(function(d){ d._title=norm(d.title); d._sum=norm(d.summary); d._text=norm(d.text); d._all=d._title+' '+d._sum+' '+d._text+' '+norm(d.topics.join(' ')); return d; });
     data.sort(function(a,b){return a.date<b.date?1:-1});
     buildChips();
