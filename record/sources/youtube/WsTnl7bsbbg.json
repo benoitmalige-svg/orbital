@@ -1,0 +1,623 @@
+{
+ "id": "WsTnl7bsbbg",
+ "title": "Your unused potential doesn't carry over when you die",
+ "publish": "2026-10-28T13:57:34-07:00",
+ "len": 1177,
+ "desc": "The more capable you are, the harder it is to reach your potential. Learn why your intelligence may be stalling your progress.\n\nThis investigation examines the intelligence paradox, where the ability to foresee outcomes often creates a gap between what we imagine and what we achieve. We analyze the mathematics of unused potential to understand why feeling behind is a common byproduct of high capability.\n\nBy exploring how evolution prioritizes average traits, we can better manage the weight of unrealized goals. Understanding this dynamic helps reconcile the pressure to perform with the reality of living a finite life.\n\nSubscribe for weekly explorations into the psychology of human performance and share your experience with unused potential in the comments.\n\n#Intelligence #Overthinking #HumanPotential\n\nThe complete written investigation, including the mathematical illustrations and diagrams, is available here:\n\nhttps://www.benoitmalige.com/p/unused-potential-does-not-carry-over-when-you-die-it-may-be-time-to-use-it\n\nMore of my writing:\nhttps://benoitmalige.com\n\nThe Identity Tax (my new book)\nhttps://identity-tax.benoitmalige.com\n\nStay curious,\nBenoit\n\n0:00 The Hidden Cost of Unused Potential\n0:35 The Intelligence Paradox\n4:41 The Paralysis of Infinite Possibilities\n8:52 The Algorithm for Effective Action\n12:18 Measuring Life Against Imaginary Versions",
+ "kind": "asr:en",
+ "segs": [
+  [
+   "0:00",
+   "Welcome to today's training. This one's going to sting a bit. Unused potential does not carry over when you die, and it"
+  ],
+  [
+   "0:07",
+   "might be time to use it. This is an essay on why evolution favors the average and the curse of being gifted."
+  ],
+  [
+   "0:15",
+   "Quick overview of what we will be covering today. The intelligence paradox, the prediction gap, the information problem, the mathematics of"
+  ],
+  [
+   "0:24",
+   "potential. Yes, we are going to be using some math."
+  ],
+  [
+   "0:28",
+   "the cost of infinite potential and quick discussion on finite reality. All right, let's jump straight into it."
+  ],
+  [
+   "0:37",
+   "You would think that the more capable you are, the more you should be able to accomplish. And that seems perfectly reasonable, right? Someone who can"
+  ],
+  [
+   "0:45",
+   "recognize more opportunities, anticipate more problems, and imagine more possibilities should have an enormous advantage over someone who can't."
+  ],
+  [
+   "0:54",
+   "Well, evolution is going to disagree with you on that one. And I'll get to that in a second. But the strange thing is that the more capable you are, the"
+  ],
+  [
+   "1:03",
+   "harder it is to live up to your damn potential. If that sounds like I'm describing the most painful part of your existence, then I've got some good news"
+  ],
+  [
+   "1:11",
+   "and some bad news. The bad news is that there is a mathematical explanation for why this might be happening. And the"
+  ],
+  [
+   "1:18",
+   "good news is that there is a mathematical equation that tells you what to do about it. Because I suspect there is a problem that you rarely"
+  ],
+  [
+   "1:26",
+   "account for. Your ability to recognize what you could accomplish can expand much faster than your ability to actually accomplish it. And that raises"
+  ],
+  [
+   "1:34",
+   "the question that I will be spending the next few minutes answering, which is if your intelligence is such an extraordinary advantage, why hasn't"
+  ],
+  [
+   "1:43",
+   "evolution made us all considerably more intelligent on average?"
+  ],
+  [
+   "1:51",
+   "Consider IQ. The average is around 100."
+  ],
+  [
+   "1:55",
+   "It's not 150. It's not 160 or 200. I know the scale is standardized around the"
+  ],
+  [
+   "2:02",
+   "average, so the number itself isn't necessarily relevant."
+  ],
+  [
+   "2:07",
+   "What interests me is why the cognitive abilities that we associate with exceptionally intelligent people aren't simply the norm. If greater intelligence"
+  ],
+  [
+   "2:16",
+   "helps us anticipate danger, solve problems, and make better decisions, why hasn't evolution pushed us all towards the highest possible level of"
+  ],
+  [
+   "2:23",
+   "intelligence? Well, evolution doesn't reward a trait simply because having more of it sounds advantageous. It favors a trait that improves our chances"
+  ],
+  [
+   "2:33",
+   "of surviving and reproducing given the cost and the constraints that are involved. Imagine our ancestors walking"
+  ],
+  [
+   "2:40",
+   "through the wilderness and spotting a lime."
+  ],
+  [
+   "2:43",
+   "The brain recognizes the danger, anticipates what might happen next and produces a solution which is to run. And"
+  ],
+  [
+   "2:52",
+   "the same principle applies today. You notice for example that your expenses are exceeding your income. So you decide to reduce your spending. So you"
+  ],
+  [
+   "3:00",
+   "anticipate a problem. You identify a solution and you act on it. In both cases something important is happening."
+  ],
+  [
+   "3:07",
+   "First there is a prediction of a problem. Second, there is the implementation of a solution. And in these simplified examples, there's a"
+  ],
+  [
+   "3:16",
+   "rather convenient onetoone relationship between the two. One problem anticipated and one solution is implemented. So the"
+  ],
+  [
+   "3:24",
+   "prediction serves a purpose because it leads to something that you can actually do. Imagine what happens when we"
+  ],
+  [
+   "3:31",
+   "increase someone's ability to anticipate problems. So instead of recognizing one potential danger, they can recognize 10."
+  ],
+  [
+   "3:38",
+   "Instead of 10, they can recognize a hundred. They can anticipate consequences, imagine alternative scenarios, and identify everything that"
+  ],
+  [
+   "3:45",
+   "could go wrong, and even predict the problems that might arise from the solution to their original problems. And you would think that this would make them extraordinarily effective."
+  ],
+  [
+   "3:56",
+   "After all, they're seeing problems that other people can't. Except we have only increased one side of the equation."
+  ],
+  [
+   "4:03",
+   "Their ability to anticipate problems has expanded enormously, but their ability to implement solutions hasn't increased with it. They still have 24 hours in a"
+  ],
+  [
+   "4:13",
+   "day. They still have one body. They still have limited resources, limited attention, and a finite amount of energy. And no matter how intelligent"
+  ],
+  [
+   "4:21",
+   "they become, they cannot act on 100 different possibilities simultaneously."
+  ],
+  [
+   "4:26",
+   "So imagine someone capable of anticipating 100 problems and only able to act on 10 of them. That becomes 90"
+  ],
+  [
+   "4:35",
+   "potential problems that their mind can recognize that their life cannot possibly accommodate. And this creates a gap. And the gap is the [clears throat]"
+  ],
+  [
+   "4:43",
+   "distance between what you're capable of anticipating and what you're capable of acting upon."
+  ],
+  [
+   "4:50",
+   "But those 90 problems don't simply disappear because you have recognized them. With that same intelligence that allowed you to anticipate these problems, you can now predict the"
+  ],
+  [
+   "4:58",
+   "consequences of leaving them unresolved and also the consequences of those consequences. So what started as a 100"
+  ],
+  [
+   "5:06",
+   "potential problems can quickly become a thousand possible scenarios. While your capacity to act remains exactly the same, eventually every decision"
+  ],
+  [
+   "5:14",
+   "introduces so many questions that you no longer know where to begin. You can see what might go wrong, what you might regret, and what could happen if you"
+  ],
+  [
+   "5:23",
+   "made the wrong choice. And so what do you do? You keep thinking, hoping to find a solution that accounts for everything until"
+  ],
+  [
+   "5:32",
+   "that moment where you freeze and you do nothing."
+  ],
+  [
+   "5:37",
+   "Meanwhile, the 10 problems that you could have done something about are still waiting for you. You can spend an entire day thinking and planning and"
+  ],
+  [
+   "5:45",
+   "feeling that you have been working incredibly hard. And I mean you have except at the end of the day you've"
+  ],
+  [
+   "5:53",
+   "accomplished almost nothing. Your intelligence has become so occupied with anticipating reality that it is preventing you from participating in it."
+  ],
+  [
+   "6:02",
+   "At first increasing your ability to anticipate problems makes you more effective. You recognize dangers earlier. You prepare for complications"
+  ],
+  [
+   "6:09",
+   "and you make better decisions. But if your ability to anticipate keeps increasing while your ability to act"
+  ],
+  [
+   "6:16",
+   "remains relatively fixed, those additional predictions may eventually stop improving your results. And beyond"
+  ],
+  [
+   "6:23",
+   "a certain point, they may actually make them worse. In other words, there may be a point of diminishing returns to predictive intelligence."
+  ],
+  [
+   "6:33",
+   "And where that point lies could depend on how effectively you're able to turn your predictions into actions. Which brings us back to evolution."
+  ],
+  [
+   "6:41",
+   "Perhaps there is a reason why exceptional intelligence hasn't become the norm. If the evolutionary advantage of intelligence comes from anticipating"
+  ],
+  [
+   "6:50",
+   "problems and responding to them, then maximizing anticipation without a corresponding increase in execution could eventually become a disadvantage."
+  ],
+  [
+   "6:59",
+   "A mind that can recognize one danger and respond effectively may have better chances surviving than one that can anticipate a 100 dangers but become paralyzed by the possibilities."
+  ],
+  [
+   "7:10",
+   "In other words, evolution may have favored a balance between our capacity to predict and our capacity to act. And"
+  ],
+  [
+   "7:17",
+   "this would explain why the very intelligence that makes you capable of accomplishing extraordinary things can also become the reason you accomplish so"
+  ],
+  [
+   "7:26",
+   "little. So we have a problem. Our ability to imagine what could happen can expand much faster than our ability to"
+  ],
+  [
+   "7:33",
+   "do anything about it. And I think we have two ways to approach this in terms of finding a solution."
+  ],
+  [
+   "7:41",
+   "The first is to test our predictions against reality because acting can eliminate problems that thinking alone"
+  ],
+  [
+   "7:47",
+   "would have kept alive. The second is recognizing that just because you're capable of something doesn't mean you're obligated to do it."
+  ],
+  [
+   "7:56",
+   "And so we have aformational correction which would be the first part and the other one is a philosophical"
+  ],
+  [
+   "8:04",
+   "correction and both accomplish the same thing which is to reduce the gap between what your mind can imagine and what your life can"
+  ],
+  [
+   "8:13",
+   "actually accommodate. There's another problem with spending so much time trying to solve these 90 possibilities."
+  ],
+  [
+   "8:19",
+   "[snorts] You're assuming that the problems you've anticipated will still exist by the time you get around to solving them. But predictions are only as good as the information that they're"
+  ],
+  [
+   "8:27",
+   "based on. And reality doesn't stand while you're thinking about it. The moment you act, you interact with"
+  ],
+  [
+   "8:35",
+   "circumstances that may have already changed. You discover things that you could not have known beforehand. And the information changes your predictions"
+  ],
+  [
+   "8:43",
+   "which changes what you decide to do next."
+  ],
+  [
+   "8:47",
+   "And the process repeats. So it's a cycle. There's a principle in engineering that illustrates this cleanly."
+  ],
+  [
+   "8:54",
+   "uh which I love. Elon Musk's describes a five-step algorithm which is question the requirements, delete the unnecessary"
+  ],
+  [
+   "9:01",
+   "parts of the process, simplify and optimize what's left, then you accelerate, and then and only then do you automate. At Tesla, engineers spent"
+  ],
+  [
+   "9:09",
+   "a whole lot of time trying to automate the installation of fiberglass mats in the battery packs. And eventually, they discovered that it was simply not"
+  ],
+  [
+   "9:18",
+   "necessary. And so they had become exceptionally good at solving a problem that should not have existed in the first place. Most of us have done a"
+  ],
+  [
+   "9:26",
+   "quite a version of the same thing. We anticipate a problem, then the problems that might arise from solving it, and then the problems that those solutions"
+  ],
+  [
+   "9:35",
+   "might create. And before long, we've engineered elaborate responses to complications we haven't even confirmed are real. So let's return to the 100 problems that you can anticipate."
+  ],
+  [
+   "9:45",
+   "You can anticipate a hundred, but only act on 10 of them."
+  ],
+  [
+   "9:49",
+   "We've been treating the remaining 90 as fixed obligations."
+  ],
+  [
+   "9:54",
+   "What happens when you just act on two out of the 10 that you could act on?"
+  ],
+  [
+   "9:59",
+   "Those two actions can reveal that several assumptions were wrong, that certain complications were never going to arise, and that other problems depended on circumstances that no longer"
+  ],
+  [
+   "10:08",
+   "exist. And for the sake of this example, let's say that 70% of the original 100 predictions no longer apply. So now"
+  ],
+  [
+   "10:16",
+   "you've taken two actions and instead of 98 problems left, you only have 30. You didn't become more intelligent."
+  ],
+  [
+   "10:24",
+   "You didn't acquire extra hours in the day. Your capacity to anticipate problems has not changed either. What"
+  ],
+  [
+   "10:31",
+   "changed is how many of those anticipated problems still deserve your attention."
+  ],
+  [
+   "10:38",
+   "You simply obtain information that was not available when you made the original predictions. And that information eliminated 70 problems without requiring"
+  ],
+  [
+   "10:46",
+   "you to solve them. Now this doesn't mean thinking is useless. If the next decision involves irreversible consequences or large downside, more"
+  ],
+  [
+   "10:55",
+   "analysis can be the rational move. The question is whether the thinking is producing new information or simply rearranging what you already know."
+  ],
+  [
+   "11:04",
+   "Decision theory has a useful concept for this. It's the expected value of information."
+  ],
+  [
+   "11:11",
+   "Additional information is worth obtaining when the improvement it can bring to your decision exceeds the cost of getting it. So before spending"
+  ],
+  [
+   "11:18",
+   "another afternoon analyzing everything, ask what you actually expect to learn."
+  ],
+  [
+   "11:23",
+   "Is there an assumption that you can test? Is there a fact that you can verify?"
+  ],
+  [
+   "11:28",
+   "Is there a calculation that could change the decision?"
+  ],
+  [
+   "11:32",
+   "Or are you mostly revisiting the same possibilities hoping that one of them will eventually arrive with a guarantee?"
+  ],
+  [
+   "11:39",
+   "Sometimes another hour of research is the right call. Sometimes you need to ask someone who knows more than you do."
+  ],
+  [
+   "11:46",
+   "And sometimes the highest value move is the smallest reasonable action available taken imperfectly. I'm going to repeat"
+  ],
+  [
+   "11:54",
+   "that sentence because this is really really really important."
+  ],
+  [
+   "11:59",
+   "And it's been my experience that it's not sometimes, it's most of the time."
+  ],
+  [
+   "12:03",
+   "Most of the time, the highest value move is the smallest reasonable action available taken"
+  ],
+  [
+   "12:11",
+   "imperfectly because you cannot observe the reality that only exists after you've acted. So,"
+  ],
+  [
+   "12:20",
+   "we've been talking about anticipated problems, but I suspect we've been making the same mistake with something considerably more important, which is our entire lives, your entire existence."
+  ],
+  [
+   "12:31",
+   "Think about what people say or mean when they tell you that you are not living up to your potential. They are suggesting that there's a version of your life you"
+  ],
+  [
+   "12:39",
+   "could be living and that the one you're currently living fall short of it, which is a rather strange way to evaluate or to measure life, considering that the"
+  ],
+  [
+   "12:47",
+   "version you're being compared against doesn't actually exist."
+  ],
+  [
+   "12:52",
+   "What I mean by that is you could have started that business or moved to another country or pursued a different career, married someone else, even made"
+  ],
+  [
+   "13:00",
+   "a thousand different decisions that would have or could have produced a thousand different versions of your life. And the more capable you are of imagining those alternatives, the more"
+  ],
+  [
+   "13:09",
+   "versions of yourself you have available for comparison. Unfortunately, you can only live one of them. All right, time to put some numbers to this."
+  ],
+  [
+   "13:19",
+   "I promised you some math. So, let's get into it. Imagine measuring your potential by taking everything you've actually accomplished and comparing it"
+  ],
+  [
+   "13:27",
+   "to everything you believe that you could have accomplished. So, let's imagine two people. The first person can identify 10"
+  ],
+  [
+   "13:36",
+   "meaningful possibilities for their life and manages to realize five of them. That's 50%."
+  ],
+  [
+   "13:44",
+   "The second can identify a thousand possibilities and manage manages sorry to realize 50 that's 5%."
+  ],
+  [
+   "13:54",
+   "The second person has accomplished 10 times more yet has realized a fraction of what they believe they could have accomplished."
+  ],
+  [
+   "14:02",
+   "Now imagine that person doubles their accomplishments. Let's say we go from a 50. We go from 50 to 100. This is an"
+  ],
+  [
+   "14:12",
+   "extraordinary achievement by almost any measurable standard. But if their imagination has expanded from a thousand possibilities to 10,000 in the meantime,"
+  ],
+  [
+   "14:20",
+   "they've gone from realizing 5% of their potential to down to 1%. So they've accomplished twice as much and somehow"
+  ],
+  [
+   "14:28",
+   "managed to feel five times further behind. And there's no end to it. Like no matter how much you accomplish, your"
+  ],
+  [
+   "14:36",
+   "mind can always come up with more. which means that you could spend your entire life accomplishing extraordinary things and still feel like you've barely scratched the surface of what could have been."
+  ],
+  [
+   "14:46",
+   "And the mathematics will agree with you."
+  ],
+  [
+   "14:49",
+   "So if you've built a business or made money, achieved things that other people dream about, and still go to bed wondering why you haven't done more,"
+  ],
+  [
+   "14:56",
+   "congratulations. You have become ext exceptionally good at making your own accomplishments feel insignificant. But of course, that's what happens when you"
+  ],
+  [
+   "15:05",
+   "measure a finite life against endlessly expanding collection of imaginary ones."
+  ],
+  [
+   "15:11",
+   "If you want the equation to produce a different result, we have two options."
+  ],
+  [
+   "15:14",
+   "We can either accomplish more or stop demanding that you accomplish everything you're capable of. We spent most of our lives trying to fix the first. And I"
+  ],
+  [
+   "15:22",
+   "think it's time to examine the second, which brings me to the cost of infinite potential."
+  ],
+  [
+   "15:30",
+   "Most of the things that you're capable of becoming are the things you will never become."
+  ],
+  [
+   "15:36",
+   "And that's perfectly fine because if you remember the equation from earlier, we spent most of our lives trying to improve it by accomplishing more, by"
+  ],
+  [
+   "15:45",
+   "building another business, by pursuing another opportunity or learning another skill, becoming another version of ourselves. But there's another way to look at the equation."
+  ],
+  [
+   "15:55",
+   "We can stop counting every possibility we can imagine as something that we're supposed to accomplish. Because just because you're capable of something doesn't mean you're obligated to do it."
+  ],
+  [
+   "16:06",
+   "[snorts]"
+  ],
+  [
+   "16:06",
+   "So you could build 10 businesses, it doesn't mean that you should. You could live in 20 different countries. That doesn't mean that your life is incomplete if you only lived in three."
+  ],
+  [
+   "16:16",
+   "Every choice requires giving up on other choices because you cannot spend the same Tuesday building a company in Miami, learning to surf in Bali, and raising a family in the French"
+  ],
+  [
+   "16:25",
+   "countryside. Although, if I dig deep enough into my Google Drive, I'm pretty sure that I could find a spreadsheet where I've attempted exactly that. But"
+  ],
+  [
+   "16:33",
+   "the point is, your actual life involves bills and mistakes and difficult decisions, wasted afternoons, and people who occasionally refuse to behave the"
+  ],
+  [
+   "16:41",
+   "way you prefer. Your imaginary lives on the other hand are under your complete editorial control. You could imagine"
+  ],
+  [
+   "16:49",
+   "what would have happened if you started that business 5 years earlier. You would probably be considerably wealthier by now or maybe you you [clears throat]"
+  ],
+  [
+   "16:58",
+   "would have moved to another country, taken the opportunity or stayed in that specific relationship. Like who knows how wonderful things could have been."
+  ],
+  [
+   "17:06",
+   "But of course, you could have also gone bankrupt, hated the country, or spent the next 5 years arguing about whose turn it is to empty the dishwasher. But"
+  ],
+  [
+   "17:15",
+   "those details tend to receive considerably less attention when we're imagining the lives that we should have lived. Meanwhile, the only life you"
+  ],
+  [
+   "17:23",
+   "actually have evidence about is the one you're currently living."
+  ],
+  [
+   "17:27",
+   "And yet, we keep using imaginary alternatives to judge it. That's a rather extraordinary arrangement. We invent the version of ourselves who is"
+  ],
+  [
+   "17:35",
+   "more successful, happier, wealthier and somehow never makes a bad decision. And we look at our actual life and feel disappointed that we haven't managed to become that person."
+  ],
+  [
+   "17:46",
+   "We have created the competition. We invented the opponent and we declared ourselves the loser. And I suspect a"
+  ],
+  [
+   "17:53",
+   "considerable amount of human suffering comes from doing precisely this. But the mathematics gives us a way out. You don't have to stop imagining"
+  ],
+  [
+   "18:02",
+   "possibilities. You don't have to lower your ambitions. You can still recognize a thousand different things you could do with your life. You simply stop treating all thousand as obligations."
+  ],
+  [
+   "18:15",
+   "And when you choose one possibility, you don't owe the other 999 an apology."
+  ],
+  [
+   "18:21",
+   "In our earlier example, acting on two problems gave us information that eliminated 70 others. We didn't have to"
+  ],
+  [
+   "18:29",
+   "solve them. we discovered that we no longer deserve or that they no longer deserved our attention. The same"
+  ],
+  [
+   "18:36",
+   "principle applies here. Although the correction is philosophical rather than informational, you can recognize a thousand possible lives without trading"
+  ],
+  [
+   "18:44",
+   "999 you're not living as evidence that you're a failure. Every possibility you choose to pursue creates a reality that"
+  ],
+  [
+   "18:51",
+   "did not exist before. And every possibility that you choose to abandon gives you back the attention you would otherwise spend imagining a life that"
+  ],
+  [
+   "18:58",
+   "you're not actually living. If I had to summarize everything that I have been sharing with you until now, it would sound something like this. I find it"
+  ],
+  [
+   "19:06",
+   "extraordinary that we can spend so much of our lives worrying about the things that haven't happened, regretting lives that we haven't lived, and feeling"
+  ],
+  [
+   "19:14",
+   "inadequate because we haven't become people who don't actually exist. All the while having a perfectly real life"
+  ],
+  [
+   "19:22",
+   "available to us. And I suspect the greatest mistake is believing that every possibility we give up represents something we have lost. Because the time"
+  ],
+  [
+   "19:31",
+   "we spent mourning those imaginary lives is time we're taking away from the life that we can actually experience."
+  ]
+ ],
+ "source": "YouTube transcript panel (\"Show transcript\"), read in the browser on 2026-12-14"
+}

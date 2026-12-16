@@ -1,0 +1,3 @@
+record/sources/books/*.txt
+record/.private/
+record/__pycache__/

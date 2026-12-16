@@ -1,0 +1,35 @@
+{
+  "identity-tax": {
+    "title": "The Identity Tax",
+    "date": "2026-01-01",
+    "date_is_placeholder": true,
+    "url": "https://identity-tax.benoitmalige.com/"
+  },
+  "ufyt": {
+    "title": "Unf*ck Your Thinking",
+    "date": "2025-01-01",
+    "date_is_placeholder": true,
+    "url": "https://book.benoitmalige.com/"
+  },
+  "les-essais-01": {
+    "title": "Les Essais No. 01: Cheating",
+    "date": "2026-10-01",
+    "date_note": "issue of October 2026; day of the month not printed",
+    "url": "https://www.benoitmalige.com/les-essais/",
+    "source_type": "Essay"
+  },
+  "les-essais-02": {
+    "title": "Les Essais No. 02: Purpose",
+    "date": "2026-11-01",
+    "date_note": "issue of November 2026; day of the month not printed",
+    "url": "https://www.benoitmalige.com/les-essais/",
+    "source_type": "Essay"
+  },
+  "les-essais-03": {
+    "title": "Les Essais No. 03: Language",
+    "date": "2026-12-01",
+    "date_note": "issue of December 2026; day of the month not printed",
+    "url": "https://www.benoitmalige.com/les-essais/",
+    "source_type": "Essay"
+  }
+}
