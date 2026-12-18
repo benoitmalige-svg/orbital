@@ -174,12 +174,6 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
       <p>If you're ready to start living the life you worked for, I work <span style="white-space:nowrap">one-on-one</span> with a handful of people. <a class="how" href="https://me.benoitmalige.com/advisory/">Here's how &rarr;</a></p>
       <p>Much of my work is public, in different formats. You'll find it below.</p>
     </div>
-    <form class="join" id="join">
-      <input type="email" name="email" placeholder="Your email" required aria-label="Your email">
-      <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off">
-      <button type="submit">Read my letters</button>
-    </form>
-    <p class="note mono" id="note">Free · Unsubscribe anytime</p>
   </div>
 </header>
 </div>
@@ -284,7 +278,7 @@ footer a{margin-right:16px}footer a:hover{color:#191919}
 </div>
 </div>
 <script>
-document.getElementById('join').addEventListener('submit',function(e){
+var __j=document.getElementById('join');if(__j)__j.addEventListener('submit',function(e){
   e.preventDefault();var f=e.target,b=f.querySelector('button'),n=document.getElementById('note');
   b.disabled=true;b.textContent='…';
   fetch('https://me.benoitmalige.com/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,company:f.company.value,source:'newsletter'})})
